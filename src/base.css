@@ -1,5 +1,6 @@
-/* Mosaic base: tokens and one default look per plain HTML element,
-   with no classes and no framework. `pnpm build:base` compiles it to
+/* Mosaic base: tokens and one default look per plain HTML element, with
+   no framework, plus a few opt-in classes for what no element names
+   (surfaces). `pnpm build:base` compiles it to
    dist/base.css for consumers that are not React-on-Tailwind. Every rule
    sits in :where(), including the scope class, so it has zero specificity:
    a consumer's own stylesheet always wins. Opt in with class "mosaic-base"
@@ -16,6 +17,7 @@
 :where(.mosaic-base a:hover) { text-decoration: underline; }
 :where(.mosaic-base nav a) { @apply mosaic-nav-item; }
 :where(.mosaic-base nav a[aria-current]) { @apply mosaic-nav-item-active-tinted; }
+:where(.mosaic-base .glass-surface) { @apply glass-surface; }
 :where(.mosaic-base code, .mosaic-base kbd, .mosaic-base samp, .mosaic-base pre) { font-family: var(--font-mono); font-size: var(--text-subhead); }
 :where(.mosaic-base small) { font-size: var(--text-caption); color: var(--label-secondary); }
 :where(.mosaic-base hr) { border: 0; border-top: 1px solid var(--separator-primary); }

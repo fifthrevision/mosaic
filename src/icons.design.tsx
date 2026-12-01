@@ -14,7 +14,7 @@ import { Menu, MenuItem, MenuSeparator } from "./menu";
 import { SVGIcon } from "./svg-icon";
 
 export const meta = {
-  title: "Icon",
+  title: "Icons",
   group: "Foundations",
   order: 5,
   description:

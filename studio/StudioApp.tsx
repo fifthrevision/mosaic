@@ -5,11 +5,12 @@ import {
   useSyncExternalStore,
   type RefObject,
 } from "react";
-import { Palette } from "lucide-react";
+import { Palette, Search } from "lucide-react";
 import { cn } from "@fifthrevision/mosaic/cn";
 import { ConfirmProvider } from "@fifthrevision/mosaic/confirm-dialog";
 import { FadingScrollArea } from "@fifthrevision/mosaic/fading-scroll-area";
 import { IconToggle } from "@fifthrevision/mosaic/icon-toggle";
+import { Input } from "@fifthrevision/mosaic/input";
 import { NavItem } from "@fifthrevision/mosaic/nav-item";
 import { SectionHeader } from "@fifthrevision/mosaic/section-header";
 import { Select } from "@fifthrevision/mosaic/select";
@@ -173,6 +174,16 @@ function Sidebar({
 }) {
   const [theme, setTheme] = useState(() => currentTheme(modeClasses));
   const [themeColor, setThemeColor] = useState(currentThemeColor);
+  const [filter, setFilter] = useState("");
+  const query = filter.trim().toLowerCase();
+  const matchingEntries = entries.filter((entry) =>
+    entry.name.toLowerCase().includes(query),
+  );
+  const showColors =
+    Boolean(import.meta.env.VITE_DTG_URL) && "colors".includes(query);
+  const foundations = foundationEntries(matchingEntries);
+  const groups = componentGroups(matchingEntries);
+  const hasFoundations = showColors || foundations.length > 0;
 
   return (
     <aside className="fixed top-0 left-0 flex h-full w-56 flex-col gap-4 border-r border-separator-primary bg-surface-shell px-4 pt-5.5 pb-4">
@@ -180,35 +191,52 @@ function Sidebar({
       <h1 className="flex h-8 shrink-0 items-center text-title text-label">
         Mosaic Studio
       </h1>
+      <div className="-mx-2">
+        <Input
+          type="search"
+          icon={Search}
+          placeholder="Filter"
+          aria-label="Filter components"
+          value={filter}
+          onChange={(event) => setFilter(event.target.value)}
+        />
+      </div>
       <FadingScrollArea
         className="-mx-4 min-h-0 flex-1"
         fadeClassName="bg-surface-shell"
       >
         <nav className="flex flex-col gap-4 px-4">
-          <section className="flex flex-col gap-0.5">
-            <SectionHeader title="Foundations" />
-            {import.meta.env.VITE_DTG_URL && (
-              <NavItem
-                variant="tinted"
-                active={activePath === COLORS_PATH}
-                href={`#/${COLORS_PATH}`}
-              >
-                Colors
-              </NavItem>
-            )}
-            {foundationEntries(entries).map((e) => (
-              <NavItem
-                key={e.path}
-                variant="tinted"
-                active={activePath === e.path}
-                href={`#/${e.path}`}
-              >
-                {e.name}
-              </NavItem>
-            ))}
-          </section>
-          <hr className="shrink-0 border-separator-primary" />
-          {componentGroups(entries).map(([group, members]) => (
+          {hasFoundations && (
+            <section className="flex flex-col gap-0.5">
+              <SectionHeader title="Foundations" />
+              {showColors && (
+                <NavItem
+                  variant="tinted"
+                  active={activePath === COLORS_PATH}
+                  href={`#/${COLORS_PATH}`}
+                >
+                  Colors
+                </NavItem>
+              )}
+              {foundations.map((e) => (
+                <NavItem
+                  key={e.path}
+                  variant="tinted"
+                  active={activePath === e.path}
+                  href={`#/${e.path}`}
+                >
+                  {e.name}
+                </NavItem>
+              ))}
+            </section>
+          )}
+          {hasFoundations && groups.length > 0 && (
+            <hr className="shrink-0 border-separator-primary" />
+          )}
+          {!hasFoundations && groups.length === 0 && (
+            <p className="text-body text-label-tertiary">No matches.</p>
+          )}
+          {groups.map(([group, members]) => (
             <section key={group} className="flex flex-col gap-0.5">
               <SectionHeader title={group} />
               {members.map((e) => (

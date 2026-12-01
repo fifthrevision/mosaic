@@ -8,6 +8,7 @@ import {
 import { Palette } from "lucide-react";
 import { cn } from "@fifthrevision/mosaic/cn";
 import { ConfirmProvider } from "@fifthrevision/mosaic/confirm-dialog";
+import { FadingScrollArea } from "@fifthrevision/mosaic/fading-scroll-area";
 import { IconToggle } from "@fifthrevision/mosaic/icon-toggle";
 import { NavItem } from "@fifthrevision/mosaic/nav-item";
 import { SectionHeader } from "@fifthrevision/mosaic/section-header";
@@ -174,39 +175,28 @@ function Sidebar({
   const [themeColor, setThemeColor] = useState(currentThemeColor);
 
   return (
-    <aside className="fixed top-0 left-0 flex h-full w-56 flex-col gap-4 border-r border-separator-primary bg-surface-shell px-6 pt-5.5 pb-4">
+    <aside className="fixed top-0 left-0 flex h-full w-56 flex-col gap-4 border-r border-separator-primary bg-surface-shell px-4 pt-5.5 pb-4">
       {/* 22px above a 32px row puts the title level with the dtg editor's, in the frame beside it. */}
       <h1 className="flex h-8 shrink-0 items-center text-title text-label">
         Mosaic Studio
       </h1>
-      <nav className="-mx-6 flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto px-6">
-        <section className="flex flex-col gap-0.5">
-          <SectionHeader title="Foundations" />
-          {import.meta.env.VITE_DTG_URL && (
-            <NavItem
-              variant="tinted"
-              active={activePath === COLORS_PATH}
-              href={`#/${COLORS_PATH}`}
-            >
-              Colors
-            </NavItem>
-          )}
-          {foundationEntries(entries).map((e) => (
-            <NavItem
-              key={e.path}
-              variant="tinted"
-              active={activePath === e.path}
-              href={`#/${e.path}`}
-            >
-              {e.name}
-            </NavItem>
-          ))}
-        </section>
-        <hr className="shrink-0 border-separator-primary" />
-        {componentGroups(entries).map(([group, members]) => (
-          <section key={group} className="flex flex-col gap-0.5">
-            <SectionHeader title={group} />
-            {members.map((e) => (
+      <FadingScrollArea
+        className="-mx-4 min-h-0 flex-1"
+        fadeClassName="bg-surface-shell"
+      >
+        <nav className="flex flex-col gap-4 px-4">
+          <section className="flex flex-col gap-0.5">
+            <SectionHeader title="Foundations" />
+            {import.meta.env.VITE_DTG_URL && (
+              <NavItem
+                variant="tinted"
+                active={activePath === COLORS_PATH}
+                href={`#/${COLORS_PATH}`}
+              >
+                Colors
+              </NavItem>
+            )}
+            {foundationEntries(entries).map((e) => (
               <NavItem
                 key={e.path}
                 variant="tinted"
@@ -217,8 +207,24 @@ function Sidebar({
               </NavItem>
             ))}
           </section>
-        ))}
-      </nav>
+          <hr className="shrink-0 border-separator-primary" />
+          {componentGroups(entries).map(([group, members]) => (
+            <section key={group} className="flex flex-col gap-0.5">
+              <SectionHeader title={group} />
+              {members.map((e) => (
+                <NavItem
+                  key={e.path}
+                  variant="tinted"
+                  active={activePath === e.path}
+                  href={`#/${e.path}`}
+                >
+                  {e.name}
+                </NavItem>
+              ))}
+            </section>
+          ))}
+        </nav>
+      </FadingScrollArea>
       <div
         role="radiogroup"
         aria-label="Theme color"

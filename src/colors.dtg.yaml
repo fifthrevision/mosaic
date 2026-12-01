@@ -36,7 +36,7 @@ palette:
   # The hues the chromatic scales are built from, judged together. Inputs:
   # the scales publish them as their 500 stops, so they don't emit again.
   hues:
-    emit: false
+    publish: false
     ruby: "#c52e36"
     mandarin: "oklch(0.6834 0.1896 48.97)"
     yellow: "#fead3c"
@@ -78,43 +78,43 @@ systems:
   theme:
     algorithm: scale
     params: { base: hues.blue }
-    emit: [50, 100, 150, 200, 300, 400, 500, 600, 700, 800, 850, 900, 950]
+    publish: [50, 100, 150, 200, 300, 400, 500, 600, 700, 800, 850, 900, 950]
   blue:
     algorithm: scale
     params: { base: hues.blue }
-    emit: [50, 100, 150, 200, 300, 400, 500, 600, 700, 800, 850, 900, 950]
+    publish: [50, 100, 150, 200, 300, 400, 500, 600, 700, 800, 850, 900, 950]
   yellow:
     algorithm: scale
     params: { base: hues.yellow }
-    emit: [50, 100, 150, 200, 300, 400, 500, 600, 700, 800, 850, 900, 950]
+    publish: [50, 100, 150, 200, 300, 400, 500, 600, 700, 800, 850, 900, 950]
   lime:
     algorithm: scale
     params: { base: hues.lime }
-    emit: [50, 100, 150, 200, 300, 400, 500, 600, 700, 800, 850, 900, 950]
+    publish: [50, 100, 150, 200, 300, 400, 500, 600, 700, 800, 850, 900, 950]
   emerald:
     algorithm: scale
     params: { base: hues.emerald }
-    emit: [50, 100, 150, 200, 300, 400, 500, 600, 700, 800, 850, 900, 950]
+    publish: [50, 100, 150, 200, 300, 400, 500, 600, 700, 800, 850, 900, 950]
   ruby:
     algorithm: scale
     params: { base: hues.ruby }
-    emit: [50, 100, 150, 200, 300, 400, 500, 600, 700, 800, 850, 900, 950]
+    publish: [50, 100, 150, 200, 300, 400, 500, 600, 700, 800, 850, 900, 950]
   mandarin:
     algorithm: scale
     params: { base: hues.mandarin }
-    emit: [50, 100, 150, 200, 300, 400, 500, 600, 700, 800, 850, 900, 950]
+    publish: [50, 100, 150, 200, 300, 400, 500, 600, 700, 800, 850, 900, 950]
   teal:
     algorithm: scale
     params: { base: hues.teal }
-    emit: [50, 100, 150, 200, 300, 400, 500, 600, 700, 800, 850, 900, 950]
+    publish: [50, 100, 150, 200, 300, 400, 500, 600, 700, 800, 850, 900, 950]
   purple:
     algorithm: scale
     params: { base: hues.purple }
-    emit: [50, 100, 150, 200, 300, 400, 500, 600, 700, 800, 850, 900, 950]
+    publish: [50, 100, 150, 200, 300, 400, 500, 600, 700, 800, 850, 900, 950]
   magenta:
     algorithm: scale
     params: { base: hues.magenta }
-    emit: [50, 100, 150, 200, 300, 400, 500, 600, 700, 800, 850, 900, 950]
+    publish: [50, 100, 150, 200, 300, 400, 500, 600, 700, 800, 850, 900, 950]
 
   # Pure overlay: color at selector % opacity. Never flattens — that's the
   # algorithm's nature, which is why shadows aren't a tint.
@@ -124,7 +124,7 @@ systems:
   indigo:
     algorithm: scale
     params: { base: hues.indigo }
-    emit: [50, 100, 150, 200, 300, 400, 500, 600, 700, 800, 850, 900, 950]
+    publish: [50, 100, 150, 200, 300, 400, 500, 600, 700, 800, 850, 900, 950]
 
 defaults:
   scale:
@@ -167,11 +167,10 @@ roles:
   label:
     # omit drops the segment: emits --label / Figma "label", beside
     # label-secondary etc.
-    primary:
-      omit: true
+    $root:
       refs: [night(0), sky(0)]
-    secondary: [night(30), sky(40)]
-    tertiary: [night(60), sky(60)]
+    secondary: [night(30), sky(40), sky(44)]
+    tertiary: [night(45), sky(60), sky(65)]
     shimmer: [theme(400), sky(0)]
     theme: [theme(700), theme(150)]
     link: [theme(600), theme(400)]

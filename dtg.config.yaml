@@ -1,5 +1,4 @@
 definitions: src/colors.dtg.yaml
 outputs:
-  css:
+  tailwind:
     path: src/colors.generated.css
-    format: tailwind

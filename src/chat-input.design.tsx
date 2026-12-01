@@ -6,6 +6,7 @@ import { Menu, MenuRadioItem } from "./menu";
 
 export const meta = {
   title: "Chat Input",
+  group: "Forms",
   description:
     "Message composer: auto-growing textarea with send, stop while streaming, attachments, and a leading toolbar slot. Enter sends, Shift+Enter breaks a line.",
 };

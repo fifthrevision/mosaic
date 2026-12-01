@@ -13,6 +13,7 @@ import { useCopyToClipboard } from "./use-copy-to-clipboard";
 
 export const meta = {
   title: "Settings",
+  group: "Layout",
   description:
     "SettingsSection (title, description, a Card of divided rows, capped at 720px) and SettingsRow (label and description on the left, control or value on the right; stacked for wide fields)",
 };

@@ -20,6 +20,7 @@ import { Status } from "./status";
 
 export const meta = {
   title: "Status",
+  group: "Feedback",
   description:
     "The current state of a thing: an indicator and a label. The app maps its states to a tone and indicator.",
 };

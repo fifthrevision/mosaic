@@ -1,13 +1,24 @@
-import { Pencil, Trash2 } from "lucide-react";
-import { ColumnLabel, Example } from "../studio/DesignHelpers";
+import {
+  ChevronRight,
+  CircleCheck,
+  CircleX,
+  Pencil,
+  Plus,
+  Search,
+  Trash2,
+  TriangleAlert,
+} from "lucide-react";
+import { Annotated, ColumnLabel, Example, Rule } from "../studio/DesignHelpers";
 import { Button } from "./button";
 import { Menu, MenuItem, MenuSeparator } from "./menu";
 import { SVGIcon } from "./svg-icon";
 
 export const meta = {
-  title: "SVGIcon",
+  title: "Icon",
+  group: "Foundations",
+  order: 5,
   description:
-    "Renders a raw SVG string at a fixed size, colored by its text color",
+    "Icon colors, and SVGIcon, which renders a raw SVG string at a fixed size, colored by its text color",
 };
 
 const STAR_SVG = `<svg width="100%" height="100%" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`;
@@ -17,6 +28,57 @@ const SPARK_SVG = `<svg width="100%" height="100%" viewBox="0 0 24 24" fill="cur
 const FIXED_SIZE_SVG = `<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.2 6.8L21 11l-6.8 2.2L12 20l-2.2-6.8L3 11l6.8-2.2z"/></svg>`;
 
 const HARDCODED_FILL_SVG = `<svg width="100%" height="100%" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="black"/></svg>`;
+
+export const IconColors = () => (
+  <div className="flex max-w-2xl flex-col gap-4">
+    <Rule>
+      Icons and glyphs take a shape role, not a label role. Success confirms
+      something the user just did, so it takes the theme color; green is for
+      positive status.
+    </Rule>
+    <div className="divide-y divide-separator-secondary">
+      <Annotated role="shape-primary (icons on actions)">
+        <Button icon={Plus}>New agent</Button>
+      </Annotated>
+      <Annotated role="shape-secondary (icons in content)">
+        <span className="flex items-center gap-2 text-body text-label">
+          <Search size={16} className="text-shape-secondary" />
+          Search agents
+        </span>
+      </Annotated>
+      <Annotated role="shape-tertiary (de-emphasized)">
+        <span className="flex items-center gap-2 text-body text-label">
+          Billing
+          <ChevronRight size={16} className="text-shape-tertiary" />
+        </span>
+      </Annotated>
+      <Annotated role="shape-theme (confirmations, checked)">
+        <span className="flex items-center gap-2 text-body text-label">
+          <CircleCheck size={16} className="text-shape-theme" />
+          Changes saved
+        </span>
+      </Annotated>
+      <Annotated role="shape-constructive (positive status)">
+        <span className="flex items-center gap-2 text-body text-label">
+          <CircleCheck size={16} className="text-shape-constructive" />
+          Run passed
+        </span>
+      </Annotated>
+      <Annotated role="shape-warning (needs a look)">
+        <span className="flex items-center gap-2 text-body text-label">
+          <TriangleAlert size={16} className="text-shape-warning" />
+          Configuration changed
+        </span>
+      </Annotated>
+      <Annotated role="shape-destructive (errors)">
+        <span className="flex items-center gap-2 text-body text-label">
+          <CircleX size={16} className="text-shape-destructive" />
+          Run failed
+        </span>
+      </Annotated>
+    </div>
+  </div>
+);
 
 const COLORS = [
   "text-shape-secondary",

@@ -7,6 +7,7 @@ import { Label } from "./label";
 
 export const meta = {
   title: "Checkbox",
+  group: "Forms",
   description:
     "Selection control with checked, indeterminate, and disabled states",
 };

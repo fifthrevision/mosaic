@@ -35,14 +35,8 @@ const metaModules = import.meta.glob<{
   import: "default",
 });
 
-const DEFAULT_GROUP = "Components";
-const GROUP_ORDER = [
-  "Foundations",
-  "Typography",
-  "Buttons",
-  DEFAULT_GROUP,
-  "Hooks",
-];
+const FOUNDATIONS_GROUP = "Foundations";
+const UNGROUPED = "Other";
 
 type DesignEntry = {
   name: string;
@@ -62,7 +56,7 @@ function parseEntries(): DesignEntry[] {
     const urlPath = encodeURIComponent(fileName);
     return {
       name,
-      group: meta?.group ?? DEFAULT_GROUP,
+      group: meta?.group ?? UNGROUPED,
       order: meta?.order ?? Infinity,
       path: urlPath,
       load: load as () => Promise<Record<string, unknown>>,
@@ -70,27 +64,31 @@ function parseEntries(): DesignEntry[] {
   });
 }
 
-function groupEntries(entries: DesignEntry[]): [string, DesignEntry[]][] {
+function byOrderThenName(a: DesignEntry, b: DesignEntry) {
+  return a.order - b.order || a.name.localeCompare(b.name);
+}
+
+function foundationEntries(entries: DesignEntry[]): DesignEntry[] {
+  return entries
+    .filter((entry) => entry.group === FOUNDATIONS_GROUP)
+    .sort(byOrderThenName);
+}
+
+function componentGroups(entries: DesignEntry[]): [string, DesignEntry[]][] {
   const groups = new Map<string, DesignEntry[]>();
   for (const entry of entries) {
+    if (entry.group === FOUNDATIONS_GROUP) continue;
     const members = groups.get(entry.group) ?? [];
     members.push(entry);
     groups.set(entry.group, members);
   }
   for (const members of groups.values()) {
-    members.sort((a, b) => a.order - b.order || a.name.localeCompare(b.name));
+    members.sort(byOrderThenName);
   }
-  return [...groups.entries()].sort(
-    ([a], [b]) => groupRank(a) - groupRank(b) || a.localeCompare(b),
-  );
+  return [...groups.entries()].sort(([a], [b]) => a.localeCompare(b));
 }
 
 const COLORS_PATH = "colors";
-
-function groupRank(group: string) {
-  const index = GROUP_ORDER.indexOf(group);
-  return index === -1 ? GROUP_ORDER.length : index;
-}
 
 function getPath() {
   return window.location.hash.replace(/^#\/?/, "");
@@ -184,19 +182,36 @@ function Sidebar({
   const [themeColor, setThemeColor] = useState(currentThemeColor);
 
   return (
-    <aside className="fixed top-0 left-0 flex h-full w-56 flex-col gap-4 border-r border-separator-primary bg-surface-shell px-6 py-4">
-      <h1 className="text-body font-medium text-label">Studio</h1>
+    <aside className="fixed top-0 left-0 flex h-full w-56 flex-col gap-4 border-r border-separator-primary bg-surface-shell px-6 pt-5.5 pb-4">
+      {/* 22px above a 32px row puts the title level with the dtg editor's, in the frame beside it. */}
+      <h1 className="flex h-8 shrink-0 items-center text-title text-label">
+        Mosaic Studio
+      </h1>
       <nav className="-mx-6 flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto px-6">
-        {import.meta.env.VITE_DTG_URL && (
-          <NavItem
-            variant="tinted"
-            active={activePath === COLORS_PATH}
-            href={`#/${COLORS_PATH}`}
-          >
-            Colors
-          </NavItem>
-        )}
-        {groupEntries(entries).map(([group, members]) => (
+        <section className="flex flex-col gap-0.5">
+          <SectionHeader title="Foundations" />
+          {import.meta.env.VITE_DTG_URL && (
+            <NavItem
+              variant="tinted"
+              active={activePath === COLORS_PATH}
+              href={`#/${COLORS_PATH}`}
+            >
+              Colors
+            </NavItem>
+          )}
+          {foundationEntries(entries).map((e) => (
+            <NavItem
+              key={e.path}
+              variant="tinted"
+              active={activePath === e.path}
+              href={`#/${e.path}`}
+            >
+              {e.name}
+            </NavItem>
+          ))}
+        </section>
+        <hr className="shrink-0 border-separator-primary" />
+        {componentGroups(entries).map(([group, members]) => (
           <section key={group} className="flex flex-col gap-0.5">
             <SectionHeader title={group} />
             {members.map((e) => (
@@ -295,19 +310,28 @@ function DtgFrame({
 
 // The dtg editor posts the CSS for whatever it shows, edits being tried
 // included; laid over the built colors, it re-skins every component live.
-// The page's canvas color goes back to the editor whenever it changes, from
-// an edit or a theme switch, so the docked panel is drawn on the same
-// background as the page beside it.
+// The page's canvas color and selected tint go back to the editor whenever
+// they change, from an edit or a theme switch, so the docked panel is drawn
+// on the same background as the page beside it and selects with its tint.
 function useLiveColors(frameRef: RefObject<HTMLIFrameElement | null>) {
   useEffect(() => {
     const style = document.head.appendChild(document.createElement("style"));
     style.id = "dtg-live";
-    const postBackground = () => {
-      const canvas = getComputedStyle(document.body)
-        .getPropertyValue("--surface-canvas")
-        .trim();
-      frameRef.current?.contentWindow?.postMessage(
-        { type: "dtg:background", color: canvas },
+    const postAppearance = () => {
+      const styles = getComputedStyle(document.body);
+      const editor = frameRef.current?.contentWindow;
+      editor?.postMessage(
+        {
+          type: "dtg:background",
+          color: styles.getPropertyValue("--surface-canvas").trim(),
+        },
+        "*",
+      );
+      editor?.postMessage(
+        {
+          type: "dtg:tint",
+          color: styles.getPropertyValue("--state-selected-tint").trim(),
+        },
         "*",
       );
     };
@@ -316,10 +340,10 @@ function useLiveColors(frameRef: RefObject<HTMLIFrameElement | null>) {
       const data = event.data as { type?: unknown; css?: unknown } | null;
       if (data?.type === "dtg:css" && typeof data.css === "string") {
         style.textContent = data.css;
-        postBackground();
+        postAppearance();
       }
     };
-    const themeObserver = new MutationObserver(postBackground);
+    const themeObserver = new MutationObserver(postAppearance);
     themeObserver.observe(document.documentElement, {
       attributes: true,
       attributeFilter: ["class"],
@@ -335,8 +359,12 @@ function useLiveColors(frameRef: RefObject<HTMLIFrameElement | null>) {
 }
 
 export function StudioApp() {
-  const path = usePath();
   const entries = parseEntries();
+  const firstEntryPath = foundationEntries(entries)[0]?.path ?? "";
+  const landingPath = import.meta.env.VITE_DTG_URL
+    ? COLORS_PATH
+    : firstEntryPath;
+  const path = usePath() || landingPath;
   const entry = path ? entries.find((e) => e.path === path) : null;
   const frameRef = useRef<HTMLIFrameElement>(null);
   useLiveColors(frameRef);
@@ -352,11 +380,6 @@ export function StudioApp() {
           <main
             className={cn("ml-56 flex-1", placement === "panel" && "mr-120")}
           >
-            {!path && (
-              <div className="p-8 text-label-secondary">
-                Select a component from the sidebar.
-              </div>
-            )}
             {path && path !== COLORS_PATH && !entry && (
               <div className="p-8 text-label-secondary">Not found.</div>
             )}

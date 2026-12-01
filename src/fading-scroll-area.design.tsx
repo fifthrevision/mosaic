@@ -6,6 +6,7 @@ import { FadingScrollArea } from "./fading-scroll-area";
 
 export const meta = {
   title: "Fading Scroll Area",
+  group: "Layout",
   description:
     "Scrollable region with fade-out gradients that appear only while there is more content to scroll. Optional sticky footer anchored at the bottom.",
 };

@@ -11,6 +11,7 @@ import { Textarea } from "./textarea";
 
 export const meta = {
   title: "Dialog",
+  group: "Overlays",
   description:
     "Controlled modal built from Header, Title, Description, and Actions. No Cancel button: the close button, overlay click, and Escape all dismiss.",
 };

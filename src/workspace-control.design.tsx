@@ -12,6 +12,7 @@ import { WorkspaceControl } from "./workspace-control";
 
 export const meta = {
   title: "Workspace Control",
+  group: "Navigation",
   description:
     "Sidebar workspace switcher: initials badge, workspace name, and chevron. Use it as a Menu trigger.",
 };

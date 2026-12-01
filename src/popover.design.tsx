@@ -12,6 +12,7 @@ import { Switch } from "./switch";
 
 export const meta = {
   title: "Popover",
+  group: "Overlays",
   description:
     "Small anchored window for controls, dismissed by outside click or Escape. Content brings its own width and padding.",
 };

@@ -15,6 +15,7 @@ import { Tooltip } from "./tooltip";
 
 export const meta = {
   title: "Tooltip",
+  group: "Overlays",
   description:
     "Hover hint. On Button and IconButton pass `title`; wrap anything else in <Tooltip>, which takes one trigger element.",
 };

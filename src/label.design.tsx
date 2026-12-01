@@ -8,8 +8,7 @@ import { ColumnLabel, Example } from "../studio/DesignHelpers";
 
 export const meta = {
   title: "Label",
-  group: "Typography",
-  order: 3,
+  group: "Forms",
   description:
     "Form label. variant: field (above an input, default), inline (beside a toggle), hidden (screen readers only).",
 };

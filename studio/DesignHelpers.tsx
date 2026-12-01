@@ -22,3 +22,22 @@ export function Example({
     </div>
   );
 }
+
+export function Annotated({
+  role,
+  children,
+}: {
+  role: string;
+  children: ReactNode;
+}) {
+  return (
+    <div className="flex items-center justify-between gap-6 py-2">
+      <div className="min-w-0">{children}</div>
+      <ColumnLabel>{role}</ColumnLabel>
+    </div>
+  );
+}
+
+export function Rule({ children }: { children: ReactNode }) {
+  return <p className="text-body text-label-secondary">{children}</p>;
+}

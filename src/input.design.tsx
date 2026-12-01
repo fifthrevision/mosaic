@@ -8,6 +8,7 @@ import { Textarea } from "./textarea";
 
 export const meta = {
   title: "Input & Textarea",
+  group: "Forms",
   description:
     "Single-line Input (with an optional leading icon) and multi-line Textarea, both sunken input wells",
 };

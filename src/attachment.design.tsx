@@ -6,6 +6,7 @@ import { Attachment } from "./attachment";
 
 export const meta = {
   title: "Attachment",
+  group: "Objects",
   description:
     "Compact file reference with upload state, optional download link, and hover-to-remove",
 };

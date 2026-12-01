@@ -20,8 +20,7 @@ import { Menu, MenuItem, MenuSeparator } from "./menu";
 
 export const meta = {
   title: "Icon Button",
-  group: "Buttons",
-  order: 2,
+  group: "Actions",
   description:
     "Icon-only button for actions, square unless it has a dropdown chevron. For on/off, use IconToggle.",
 };

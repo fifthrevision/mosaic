@@ -21,6 +21,7 @@ import type { UIIcon } from "./ui-icon";
 
 export const meta = {
   title: "Command Menu",
+  group: "Overlays",
   description:
     "A search field over a list, floating at the top of the window and opened by a shortcut. The caller decides what the rows are and filters them; the menu handles the window, search field, keyboard, and highlight.",
 };

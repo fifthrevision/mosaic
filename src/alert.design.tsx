@@ -6,6 +6,7 @@ import { Button } from "./button";
 
 export const meta = {
   title: "Alert",
+  group: "Feedback",
   description:
     "Inline alert for navigation outcomes and persistent page state. Use a toast for in-the-moment action feedback instead.",
 };

@@ -3,6 +3,7 @@ import { Avatar } from "./avatar";
 
 export const meta = {
   title: "Avatar",
+  group: "Objects",
   description:
     "User avatar with an image or an initials fallback in a hue derived from the name",
 };

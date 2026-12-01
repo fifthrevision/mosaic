@@ -28,6 +28,7 @@ import {
 
 export const meta = {
   title: "Menu",
+  group: "Overlays",
   description:
     "Dropdown list of actions on a Button or IconButton trigger: items, labels, separators, submenus, radio items, and grids",
 };

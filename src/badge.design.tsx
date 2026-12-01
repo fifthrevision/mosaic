@@ -5,6 +5,7 @@ import { cn } from "./cn";
 
 export const meta = {
   title: "Badge",
+  group: "Objects",
   description:
     "A product annotation beside a name: Beta, New, Deprecated. For the state of a thing, use Status.",
 };

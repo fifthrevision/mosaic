@@ -21,6 +21,7 @@ import { Status } from "./status";
 
 export const meta = {
   title: "Chip",
+  group: "Objects",
   description:
     "A state the view is in, like a review copy or an active filter, with an optional × to leave it",
 };

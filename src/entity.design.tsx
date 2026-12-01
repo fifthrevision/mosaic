@@ -7,8 +7,7 @@ import { SectionHeader } from "./section-header";
 
 export const meta = {
   title: "Entity",
-  group: "Buttons",
-  order: 6,
+  group: "Objects",
   description:
     "A clickable object (a commit, an issue, a status, a person): its identity, not an action. A link with href, a button otherwise, and a menu trigger for picking a value.",
 };

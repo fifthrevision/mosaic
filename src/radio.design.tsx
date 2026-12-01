@@ -5,6 +5,7 @@ import { Radio } from "./radio";
 
 export const meta = {
   title: "Radio",
+  group: "Forms",
   description: "Single-choice control with selected and disabled states",
 };
 

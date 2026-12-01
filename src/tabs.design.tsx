@@ -13,6 +13,7 @@ import { Tabs, TabsList, TabsPanel, TabsTrigger } from "./tabs";
 
 export const meta = {
   title: "Tabs",
+  group: "Navigation",
   description:
     "Pill-style in-page tabs (Radix under the hood), with optional icons and close buttons",
 };

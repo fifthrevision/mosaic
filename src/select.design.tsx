@@ -7,6 +7,7 @@ import { SettingsRow, SettingsSection } from "./settings";
 
 export const meta = {
   title: "Select",
+  group: "Forms",
   description:
     "Styled native <select>. Matches Input styling with a chevron on the right; uses the system dropdown when opened.",
 };

@@ -6,6 +6,7 @@ import { SectionHeader } from "./section-header";
 
 export const meta = {
   title: "NavItem",
+  group: "Navigation",
   description:
     "Sidebar row with an optional icon and an active state: a link, or asChild around a router link or a button",
 };

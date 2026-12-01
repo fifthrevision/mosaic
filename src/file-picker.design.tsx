@@ -6,6 +6,7 @@ import { Label } from "./label";
 
 export const meta = {
   title: "File Picker",
+  group: "Forms",
   description:
     "Click-or-drop zone that lists the files you own as removable chips",
 };

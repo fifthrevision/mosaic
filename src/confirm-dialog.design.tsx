@@ -12,6 +12,7 @@ import { IconButton } from "./icon-button";
 
 export const meta = {
   title: "Confirm Dialog",
+  group: "Overlays",
   description:
     "Imperative dialogs from one provider: useConfirm() asks and returns a Promise<boolean>, useAlert() states and returns a Promise<void>",
 };

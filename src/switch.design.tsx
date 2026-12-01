@@ -6,6 +6,7 @@ import { Switch } from "./switch";
 
 export const meta = {
   title: "Switch",
+  group: "Forms",
   description:
     "Binary on/off control for settings that take effect immediately",
 };

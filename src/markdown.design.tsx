@@ -3,6 +3,7 @@ import { Markdown } from "./markdown";
 
 export const meta = {
   title: "Markdown",
+  group: "Text",
   description:
     "Renders agent text as read-only GitHub-flavored markdown in Mosaic type",
 };

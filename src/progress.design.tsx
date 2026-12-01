@@ -6,6 +6,7 @@ import { Progress } from "./progress";
 
 export const meta = {
   title: "Progress",
+  group: "Feedback",
   description: "A fill on a track, for completion or a proportion",
 };
 

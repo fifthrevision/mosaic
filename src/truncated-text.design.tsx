@@ -5,6 +5,7 @@ import { TruncatedText } from "./truncated-text";
 
 export const meta = {
   title: "TruncatedText",
+  group: "Text",
   description:
     "Clamps content to maxHeight (px) with a bottom fade when it overflows. fadeClassName is a from-* color matching the background.",
 };

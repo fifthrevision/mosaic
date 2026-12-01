@@ -6,6 +6,7 @@ import { Select } from "./select";
 
 export const meta = {
   title: "Segmented Control",
+  group: "Forms",
   description:
     "Mutually exclusive choice across a handful of short options, all visible at once. Use where a Switch can't say enough — three states, or two whose labels aren't obviously on/off. Reach for a Select past ~4 options.",
 };

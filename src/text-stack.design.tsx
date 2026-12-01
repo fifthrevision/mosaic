@@ -5,8 +5,7 @@ import { TextStack } from "./text-stack";
 
 export const meta = {
   title: "TextStack",
-  group: "Typography",
-  order: 2,
+  group: "Text",
   description:
     "Stacks a heading with its description: 4px after the heading, 8px between paragraphs",
 };

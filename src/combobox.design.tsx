@@ -5,6 +5,7 @@ import { Label } from "./label";
 
 export const meta = {
   title: "Combobox",
+  group: "Forms",
   description:
     "Filterable single-select dropdown. Use for lists where a plain Select gets unwieldy (more than ~15 options, or any list users might want to search).",
 };

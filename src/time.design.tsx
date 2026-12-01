@@ -5,6 +5,7 @@ import { Time, type TimeFormat } from "./time";
 
 export const meta = {
   title: "Time",
+  group: "Text",
   description:
     "Hydration-safe timestamp in relative, local, or UTC format, with a fallback for missing values; relative text keeps itself current",
 };

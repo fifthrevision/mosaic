@@ -7,6 +7,7 @@ import { SectionHeader } from "./section-header";
 
 export const meta = {
   title: "EmptyState",
+  group: "Feedback",
   description:
     "Placeholder text for lists and panels with nothing to show. Use plain inside a container that already has a card border.",
 };

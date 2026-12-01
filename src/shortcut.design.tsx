@@ -3,6 +3,7 @@ import { Shortcut } from "./shortcut";
 
 export const meta = {
   title: "Shortcut",
+  group: "Text",
   description:
     "The keys of a keyboard shortcut, one keycap each. The app passes the glyphs, so it decides how keys are named on each platform.",
 };

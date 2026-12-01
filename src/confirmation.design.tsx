@@ -10,8 +10,7 @@ import { useCopyToClipboard } from "./use-copy-to-clipboard";
 
 export const meta = {
   title: "Confirmation",
-  group: "Buttons",
-  order: 5,
+  group: "Actions",
   description:
     "confirmation on Button or IconButton says an invisible action worked (or didn't): a held-open tooltip, plus an icon swap when the button has an icon. The caller owns the timing; useCopyToClipboard supplies it for copy.",
 };

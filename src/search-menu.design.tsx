@@ -11,6 +11,7 @@ import {
 
 export const meta = {
   title: "Search Menu",
+  group: "Overlays",
   description:
     "Searchable menu on any trigger. The caller filters and renders the rows; the menu handles the popover, search input, keyboard, and highlight. Combobox is built on it.",
 };

@@ -9,6 +9,7 @@ import type { UIIcon } from "./ui-icon";
 
 export const meta = {
   title: "Markdown Editor",
+  group: "Forms",
   description:
     "CodeMirror markdown editor with autocomplete for variables ({{) and repos or files (@)",
 };

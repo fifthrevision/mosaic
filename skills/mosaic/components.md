@@ -408,7 +408,7 @@ isn't clickable and doesn't hold user data or state. State is a `Status`.
 | Component           | Path                 | Use                                                                         |
 | ------------------- | -------------------- | --------------------------------------------------------------------------- |
 | `TextStack`         | `text-stack`         | Heading plus description (see [SKILL.md](SKILL.md#spacing))                          |
-| `Card`              | `card`               | Bordered container for a list, table, or panel in a page's text column      |
+| `Card`              | `card`               | Bordered container for a list, table, or panel in a page's text column; `asChild` around a link or button makes it clickable |
 | `SectionHeader`     | `section-header`     | Group label above a list or card: `title`, optional `action`; collapsible with `open` / `onOpenChange` |
 | `SettingsSection`   | `settings`           | A group of settings: `title` (a `SectionHeader`), optional `description`, rows in a `Card`. See below |
 | `SettingsRow`       | `settings`           | One setting: `label`, `description`, `htmlFor`, `layout` `inline` / `stacked`, control or value as children |
@@ -431,7 +431,12 @@ isn't clickable and doesn't hold user data or state. State is a `Status`.
   inside it by at least `px-2`. `Dialog.Body` already leaves room. Tiles
   in a grid (a card per agent, say) aren't `Card`s: the overhang would only
   show at the ends of each row.
-- `SectionHeader` renders a small secondary `h3`. It labels a group; it
+  - With `asChild` the card is your link or button, and gets the clickable
+    treatment: the border and shadow lift on hover, and it takes the focus
+    ring. The child has to spread unknown props and forward its ref. A
+    `button` child only stretches to the card's width inside a flex or grid
+    parent.
+- `SectionHeader` renders a small semibold tertiary `h3`. It labels a group; it
   isn't a page or card title. It has no inset: its text sits on the column
   edge, with the page text, and the `Card` or `NavItem`s below hang outside it.
   With `open` and `onOpenChange` the title becomes a button with a filled

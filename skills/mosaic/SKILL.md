@@ -52,28 +52,32 @@ Use a role:
 | `text-large-title` | 18px | 600    | Page titles                                         |
 | `text-title`       | 16px | medium | Headings in a page; card and dialog titles; stat values |
 | `text-body`        | 14px | —      | Default text                                        |
-| `text-subhead`     | 13px | —      | Dense rows; group labels with `font-medium`         |
+| `text-subhead`     | 13px | —      | Dense rows                                          |
 | `text-caption`     | 12px | —      | Mosaic component internals only **(lint)**          |
 
 - Nothing in an app goes below `text-subhead`. Error messages and help text
-  are sentences people need to read: use `text-body`.
-- Weights are `font-regular` and `font-medium`. `text-title` carries
-  medium; `text-large-title` carries 600 and Inter's Display cut, which
-  needs the optical-size build (see [setup.md](setup.md)). An explicit
-  `font-*` class still overrides the weight.
+  are sentences people need to read: use `text-body`. The one exception is
+  the group label, which `SectionHeader` sets at `text-caption` for you.
+- Weights are `font-regular` and `font-medium`. `SectionHeader` sets its
+  own semibold. `text-title` carries medium; `text-large-title` carries 600
+  and Inter's Display cut, which needs the optical-size build (see
+  [setup.md](setup.md)). An explicit `font-*` class still overrides the
+  weight.
 - Sizes are in `rem`, so browser zoom and the user's default font size scale
   the whole ramp. Don't write sizes in `px` **(lint)**.
 
 ### Line height
 
-Every role inherits one line height (1.5) from `body`. Don't set
+Every role has one line height, 1.5: the headings carry it and the rest
+inherit it from `body`. Don't set
 `leading-*` or a `text-body/5` modifier on individual elements **(lint)**.
 
 ### Reading surfaces
 
 A surface made to be read at length (a generated review, an article, a
 long document) takes `reading-area` on its container. The roles keep their
-names and step up inside it, and the line height loosens to 1.6:
+names and step up inside it. The line height of prose loosens to 1.6, and
+the two headings tighten to 1.25 so a wrapped heading holds together:
 
 | Role               | Interface | Inside `reading-area` |
 | ------------------ | --------- | --------------------- |
@@ -155,7 +159,7 @@ checkbox, radio, or switch), or `hidden` (screen readers only) **(lint)**.
 | ------------------------ | --------------------------------------------------- |
 | `text-label`             | Primary text: content, titles, values               |
 | `text-label-secondary`   | Supporting text people read                         |
-| `text-label-tertiary`    | Placeholders and empty states, rarely               |
+| `text-label-tertiary`    | `SectionHeader` group labels; placeholders, rarely  |
 | `text-label-theme`       | Theme-tinted text: primary button labels, accents   |
 | `text-label-link`        | Links (the saturated theme color)                   |
 | `text-label-destructive` | Destructive actions and error text                  |
@@ -164,10 +168,12 @@ checkbox, radio, or switch), or `hidden` (screen readers only) **(lint)**.
 Secondary vs. tertiary is the choice that goes wrong most:
 
 - **Secondary** is every kind of supporting text: descriptions under a
-  heading, help text under a field, metadata in a row, group labels, table
-  headers, captions, numbers beside a value, timestamps.
-- **Tertiary** is for placeholders and empty states at most, and often not
-  even those. It is never the color of something a person has to read.
+  heading, help text under a field, metadata in a row, table headers,
+  captions, numbers beside a value, timestamps.
+- **Tertiary** is the color of group labels, which `SectionHeader` sets
+  for you and pairs with semibold. Beyond that it is for placeholders and
+  empty states at most, and often not even those. It is never the color of
+  a sentence or a value a person has to read.
 
 Use secondary. Reach for tertiary only when the text's job is to be absent
 until someone looks for it.

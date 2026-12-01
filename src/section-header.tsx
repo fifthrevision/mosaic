@@ -16,11 +16,11 @@ export function SectionHeader({
   return (
     <div className="flex h-8 items-center justify-between gap-2">
       {onOpenChange === undefined ? (
-        <h3 className="min-w-0 flex-1 truncate-fade text-subhead font-medium text-label-secondary">
+        <h3 className="min-w-0 flex-1 truncate-fade text-caption font-semibold text-label-tertiary">
           {title}
         </h3>
       ) : (
-        <h3 className="flex min-w-0 flex-1 text-subhead font-medium text-label-secondary">
+        <h3 className="flex min-w-0 flex-1 text-caption font-semibold text-label-tertiary">
           <button
             type="button"
             aria-expanded={open}

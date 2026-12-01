@@ -21,14 +21,17 @@
   --font-mono:
     "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   /* Role names replace Tailwind's size scale; text-sm/text-base/etc. no
-     longer generate CSS. Line height is inherited from body. */
+     longer generate CSS. Line height is inherited from body, except on the
+     two headings, which carry their own so reading-area can tighten them. */
   --text-*: initial;
   --text-caption: 0.75rem; /* 12px — component internals only */
   --text-subhead: 0.8125rem; /* 13px */
   --text-body: 0.875rem; /* 14px */
   --text-title: 1rem; /* 16px */
+  --text-title--line-height: 1.5;
   --text-title--font-weight: 500;
   --text-large-title: 1.125rem; /* 18px */
+  --text-large-title--line-height: 1.5;
   --text-large-title--font-weight: 600;
 
   /* Dialog widths */
@@ -377,11 +380,15 @@
 }
 /* The type roles read these variables, so every role inside the scope steps
    up together: body takes the title size, and each heading sits 4px above
-   the level below it. Subhead and caption keep their size. */
+   the level below it. Subhead and caption keep their size. Prose loosens to
+   1.6; the headings tighten to 1.25, as a looser line pulls a wrapped
+   heading apart. */
 @utility reading-area {
   --text-body: 1rem; /* 16px */
   --text-title: 1.25rem; /* 20px */
+  --text-title--line-height: 1.25;
   --text-large-title: 1.5rem; /* 24px */
+  --text-large-title--line-height: 1.25;
   line-height: 1.6;
 }
 /* Puts a region inside reading-area back on the interface sizes. The values
@@ -389,7 +396,9 @@
 @utility interface-area {
   --text-body: 0.875rem;
   --text-title: 1rem;
+  --text-title--line-height: 1.5;
   --text-large-title: 1.125rem;
+  --text-large-title--line-height: 1.5;
   line-height: 1.5;
 }
 @utility mosaic-label {

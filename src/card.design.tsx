@@ -3,8 +3,9 @@ import { Card } from "./card";
 
 export const meta = {
   title: "Card",
+  group: "Layout",
   description:
-    "Bordered container for a list, table, or panel in a page's text column. It hangs 8px past the column on each side, so content padded 16px inside lines up 8px in from the text around it.",
+    "Bordered container for a list, table, or panel in a page's text column. It hangs 8px past the column on each side, so content padded 16px inside lines up 8px in from the text around it. With asChild it becomes a link or a button and lifts on hover.",
 };
 
 const MEMBERS: [string, string][] = [
@@ -48,6 +49,35 @@ export const Variants = () => (
           </div>
         </Card>
       </div>
+    </Example>
+  </div>
+);
+
+export const Clickable = () => (
+  <div className="flex w-120 flex-col gap-6 px-4">
+    <Example label="asChild around a link: hover it, then tab to it">
+      <Card asChild className="flex flex-col gap-1 p-4">
+        <a href="#/card">
+          <span className="text-body font-medium text-label">
+            Support Triage
+          </span>
+          <span className="text-body text-label-secondary">
+            Routes incoming tickets to the right queue
+          </span>
+        </a>
+      </Card>
+    </Example>
+    <Example label="asChild around a button">
+      <Card asChild className="flex flex-col gap-1 p-4">
+        <button type="button">
+          <span className="text-body font-medium text-label">
+            Support Triage
+          </span>
+          <span className="text-body text-label-secondary">
+            Routes incoming tickets to the right queue
+          </span>
+        </button>
+      </Card>
     </Example>
   </div>
 );

@@ -7,8 +7,9 @@ import { SectionHeader } from "./section-header";
 
 export const meta = {
   title: "SectionHeader",
+  group: "Navigation",
   description:
-    "Small secondary h3 that labels a group above a list or card, with an optional trailing action; collapsible when given open and onOpenChange",
+    "Small semibold tertiary h3 that labels a group above a list or card, with an optional trailing action; collapsible when given open and onOpenChange",
 };
 
 function CollapsibleSample({

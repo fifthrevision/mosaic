@@ -81,12 +81,20 @@ fixed and name the thing ("Wrap lines"), not the action.
 - A setting in a form or settings list is a `Switch`; picking one of several
   options is a `SegmentedControl`.
 
-**Panel buttons** (sidebar, inspector) are layout chrome and should stay
-quiet: a subtle `IconButton`, not an `IconToggle`. Show the state in the
-glyph: the solid panel icon when open and the dashed one when closed
-(`PanelLeft` / `PanelLeftDashed`, `PanelRight` / `PanelRightDashed`). Keep
-the label fixed ("Sidebar (⌘B)") and pass `aria-pressed`. Don't use the
-chevron icons (`PanelLeftOpen` / `PanelLeftClose`); they're too busy.
+**Buttons that open a docked surface.** How loud the button's on-state is
+depends on how long the surface stays open. Ask: will the user close it when
+they finish what they're doing?
+
+- No, it's a layout preference (sidebar, inspector) that stays open across
+  tasks. It is layout chrome and should stay quiet: a subtle `IconButton`,
+  not an `IconToggle`. Show the state in the glyph: the solid panel icon
+  when open and the dashed one when closed (`PanelLeft` / `PanelLeftDashed`,
+  `PanelRight` / `PanelRightDashed`). Keep the label fixed ("Sidebar (⌘B)")
+  and pass `aria-pressed`. Don't use the chevron icons (`PanelLeftOpen` /
+  `PanelLeftClose`); they're too busy.
+- Yes, it's a task surface (edit colors, filters, find), opened for a job
+  and closed after, like a docked popover. Use an `IconToggle`, so the held
+  state is obvious and the way back out is easy to find.
 
 **Confirmation** (`confirmation`, on `Button` and `IconButton`): says an
 action whose result isn't visible worked, or didn't: copied, sent, saved,
@@ -180,7 +188,7 @@ Pair each with a `Label` (`htmlFor`), stacked with `gap`.
 | `Checkbox`         | `checkbox`          | `checked` (`true` / `false` / `"indeterminate"`), `onCheckedChange(boolean)`      |
 | `Radio`            | `radio`             | Native `<input type="radio">`; group by `name`, listen with `onChange`            |
 | `Switch`           | `switch`            | `checked`, `onCheckedChange(boolean)`                                             |
-| `SegmentedControl` | `segmented-control` | `options` `{ value, label }[]`, `value`, `onChange(value)`, `aria-label`          |
+| `SegmentedControl` | `segmented-control` | `options` `{ value, label, icon? }[]`, `value`, `onChange(value)`, `aria-label`. An option with `icon` shows it alone, `label` as its tooltip |
 | `FilePicker`       | `file-picker`       | Click-or-drop zone. `files`, `onAddFiles(File[])`, `onRemove(id)`, `accept`, `id` (for `Label htmlFor`) |
 | `Attachment`       | `attachment`        | One file: `filename`, `sizeText`, `state` (`ready` / `loading` / `error`), `href`, `onRemove` |
 | `ChatInput`        | `chat-input`        | Message composer. See below                                                       |

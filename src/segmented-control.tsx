@@ -1,9 +1,13 @@
+import type { LucideIcon } from "lucide-react";
 import { useRef } from "react";
 import { cn } from "./cn";
+import { Tooltip } from "./tooltip";
 
 export interface SegmentedOption<T extends string> {
   value: T;
   label: string;
+  /** Shows the icon alone; `label` becomes the tooltip and accessible name. */
+  icon?: LucideIcon;
 }
 
 export function SegmentedControl<T extends string>({
@@ -45,7 +49,8 @@ export function SegmentedControl<T extends string>({
     >
       {options.map((option, index) => {
         const selected = option.value === value;
-        return (
+        const Icon = option.icon;
+        const segment = (
           <button
             key={option.value}
             ref={(el) => {
@@ -54,6 +59,7 @@ export function SegmentedControl<T extends string>({
             type="button"
             role="radio"
             aria-checked={selected}
+            aria-label={Icon ? option.label : undefined}
             disabled={disabled}
             tabIndex={selected ? 0 : -1}
             onClick={() => onChange(option.value)}
@@ -67,14 +73,30 @@ export function SegmentedControl<T extends string>({
               }
             }}
             className={cn(
-              "h-full min-w-0 grow truncate rounded-sm px-2.5 text-body font-medium select-none focus-visible:control-focus-ring disabled:cursor-not-allowed",
+              "h-full min-w-0 grow rounded-h6 text-body font-medium select-none focus-visible:control-focus-ring disabled:cursor-not-allowed",
+              Icon ? "flex w-8 items-center justify-center" : "truncate px-2.5",
               selected
                 ? "bg-state-selected text-label control-shadow"
                 : "text-label-secondary hover:not-disabled:bg-state-hover",
             )}
           >
-            {option.label}
+            {Icon ? (
+              <Icon
+                size={14}
+                className={
+                  selected ? "text-shape-primary" : "text-shape-secondary"
+                }
+              />
+            ) : (
+              option.label
+            )}
           </button>
+        );
+        if (!Icon) return segment;
+        return (
+          <Tooltip key={option.value} content={option.label}>
+            {segment}
+          </Tooltip>
         );
       })}
     </div>

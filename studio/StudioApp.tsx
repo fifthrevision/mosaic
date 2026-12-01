@@ -5,16 +5,13 @@ import {
   useSyncExternalStore,
   type RefObject,
 } from "react";
-import { Palette, X } from "lucide-react";
-import { Button } from "@fifthrevision/mosaic/button";
+import { Palette } from "lucide-react";
 import { cn } from "@fifthrevision/mosaic/cn";
 import { ConfirmProvider } from "@fifthrevision/mosaic/confirm-dialog";
+import { IconToggle } from "@fifthrevision/mosaic/icon-toggle";
 import { NavItem } from "@fifthrevision/mosaic/nav-item";
 import { SectionHeader } from "@fifthrevision/mosaic/section-header";
-import {
-  SegmentedControl,
-  type SegmentedOption,
-} from "@fifthrevision/mosaic/segmented-control";
+import { Select } from "@fifthrevision/mosaic/select";
 import { TooltipProvider } from "@fifthrevision/mosaic/tooltip";
 import generatedColorsCss from "../src/colors.generated.css?raw";
 import { Portfolio } from "./Portfolio";
@@ -105,38 +102,32 @@ const DEFAULT_THEME = "light";
 // The default mode is `:root` in the generated CSS, so only the other modes
 // are discoverable: they're the classes in unindented rules made of `:root`
 // and classes. A mode with no values of its own shares `:root`'s rule.
-const MODE_CLASSES = [
-  ...new Set(
-    [
-      ...generatedColorsCss.matchAll(
-        /^((?::root|\.[\w-]+)(?:,\s*(?::root|\.[\w-]+))*)\s*\{/gm,
-      ),
-    ]
-      .flatMap((match) => match[1].split(","))
-      .map((selector) => selector.trim())
-      .filter((selector) => selector.startsWith("."))
-      .map((selector) => selector.slice(1)),
-  ),
-];
+function modeClassesIn(css: string): string[] {
+  return [
+    ...new Set(
+      [
+        ...css.matchAll(
+          /^((?::root|\.[\w-]+)(?:,\s*(?::root|\.[\w-]+))*)\s*\{/gm,
+        ),
+      ]
+        .flatMap((match) => match[1].split(","))
+        .map((selector) => selector.trim())
+        .filter((selector) => selector.startsWith("."))
+        .map((selector) => selector.slice(1)),
+    ),
+  ];
+}
 
-const THEME_OPTIONS: readonly SegmentedOption<string>[] = [
-  DEFAULT_THEME,
-  ...MODE_CLASSES,
-].map((mode) => ({
-  value: mode,
-  label: mode[0].toUpperCase() + mode.slice(1),
-}));
-
-function currentTheme(): string {
+function currentTheme(modeClasses: string[]): string {
   const classes = document.documentElement.classList;
   return (
-    MODE_CLASSES.findLast((mode) => classes.contains(mode)) ?? DEFAULT_THEME
+    modeClasses.findLast((mode) => classes.contains(mode)) ?? DEFAULT_THEME
   );
 }
 
-function applyTheme(theme: string) {
+function applyTheme(theme: string, modeClasses: string[]) {
   const classes = document.documentElement.classList;
-  classes.remove(...MODE_CLASSES);
+  classes.remove(...modeClasses);
   if (theme !== DEFAULT_THEME) classes.add(theme);
   localStorage.setItem("studio-theme", theme);
 }
@@ -173,11 +164,13 @@ function applyThemeColor(themeColor: string) {
 function Sidebar({
   entries,
   activePath,
+  modeClasses,
 }: {
   entries: DesignEntry[];
   activePath: string;
+  modeClasses: string[];
 }) {
-  const [theme, setTheme] = useState(currentTheme);
+  const [theme, setTheme] = useState(() => currentTheme(modeClasses));
   const [themeColor, setThemeColor] = useState(currentThemeColor);
 
   return (
@@ -251,16 +244,22 @@ function Sidebar({
           />
         ))}
       </div>
-      <SegmentedControl
-        className="-mx-2"
-        aria-label="Theme"
-        options={THEME_OPTIONS}
-        value={theme}
-        onChange={(option) => {
-          applyTheme(option);
-          setTheme(option);
-        }}
-      />
+      <div className="-mx-2">
+        <Select
+          aria-label="Mode"
+          value={theme}
+          onChange={(event) => {
+            applyTheme(event.target.value, modeClasses);
+            setTheme(event.target.value);
+          }}
+        >
+          {[DEFAULT_THEME, ...modeClasses].map((mode) => (
+            <option key={mode} value={mode}>
+              {mode[0].toUpperCase() + mode.slice(1)}
+            </option>
+          ))}
+        </Select>
+      </div>
     </aside>
   );
 }
@@ -312,7 +311,12 @@ function DtgFrame({
 // The page's canvas color and selected tint go back to the editor whenever
 // they change, from an edit or a theme switch, so the docked panel is drawn
 // on the same background as the page beside it and selects with its tint.
-function useLiveColors(frameRef: RefObject<HTMLIFrameElement | null>) {
+function useLiveColors(
+  frameRef: RefObject<HTMLIFrameElement | null>,
+): string[] {
+  const [modeClasses, setModeClasses] = useState(() =>
+    modeClassesIn(generatedColorsCss),
+  );
   useEffect(() => {
     const style = document.head.appendChild(document.createElement("style"));
     style.id = "dtg-live";
@@ -339,6 +343,12 @@ function useLiveColors(frameRef: RefObject<HTMLIFrameElement | null>) {
       const data = event.data as { type?: unknown; css?: unknown } | null;
       if (data?.type === "dtg:css" && typeof data.css === "string") {
         style.textContent = data.css;
+        const liveModeClasses = modeClassesIn(data.css);
+        setModeClasses((previous) =>
+          previous.join() === liveModeClasses.join()
+            ? previous
+            : liveModeClasses,
+        );
         postAppearance();
       }
     };
@@ -355,6 +365,7 @@ function useLiveColors(frameRef: RefObject<HTMLIFrameElement | null>) {
       style.remove();
     };
   }, [frameRef]);
+  return modeClasses;
 }
 
 export function StudioApp() {
@@ -366,7 +377,7 @@ export function StudioApp() {
   const path = usePath() || landingPath;
   const entry = path ? entries.find((e) => e.path === path) : null;
   const frameRef = useRef<HTMLIFrameElement>(null);
-  useLiveColors(frameRef);
+  const modeClasses = useLiveColors(frameRef);
   const [docked, setDocked] = useState(false);
   const placement: FramePlacement =
     path === COLORS_PATH ? "page" : docked ? "panel" : "hidden";
@@ -375,7 +386,11 @@ export function StudioApp() {
     <TooltipProvider>
       <ConfirmProvider>
         <div className="flex min-h-screen">
-          <Sidebar entries={entries} activePath={path} />
+          <Sidebar
+            entries={entries}
+            activePath={path}
+            modeClasses={modeClasses}
+          />
           <main
             className={cn("ml-56 flex-1", placement === "panel" && "mr-120")}
           >
@@ -390,18 +405,17 @@ export function StudioApp() {
           {placement !== "page" && import.meta.env.VITE_DTG_URL && (
             <div
               className={cn(
-                "fixed bottom-4",
-                placement === "panel" ? "right-120" : "right-0",
+                "fixed top-5.5",
+                placement === "panel" ? "right-124" : "right-4",
               )}
             >
-              <Button
-                icon={placement === "panel" ? X : Palette}
-                className="rounded-r-none border-r-0"
-                aria-expanded={placement === "panel"}
-                onClick={() => setDocked(!docked)}
-              >
-                {placement === "panel" ? "Close" : "Edit colors"}
-              </Button>
+              <IconToggle
+                icon={Palette}
+                title="Edit colors"
+                aria-label="Edit colors"
+                pressed={placement === "panel"}
+                onPressedChange={setDocked}
+              />
             </div>
           )}
         </div>

@@ -1,3 +1,4 @@
+import { LayoutGrid, List, Monitor, Moon, Sun } from "lucide-react";
 import { useState } from "react";
 import { ColumnLabel, Example } from "../studio/DesignHelpers";
 import { Label } from "./label";
@@ -22,6 +23,19 @@ const REASONING: SegmentedOption<Reasoning>[] = [
 const LAYOUT: SegmentedOption<"list" | "grid">[] = [
   { value: "list", label: "List" },
   { value: "grid", label: "Grid" },
+];
+
+const LAYOUT_ICONS: SegmentedOption<"list" | "grid">[] = [
+  { value: "list", label: "List", icon: List },
+  { value: "grid", label: "Grid", icon: LayoutGrid },
+];
+
+type DisplayMode = "device" | "light" | "dark";
+
+const DISPLAY_MODE: SegmentedOption<DisplayMode>[] = [
+  { value: "device", label: "Device", icon: Monitor },
+  { value: "light", label: "Light", icon: Sun },
+  { value: "dark", label: "Dark", icon: Moon },
 ];
 
 const noop = () => {};
@@ -101,6 +115,47 @@ export const Controlled = () => (
   <Example label="click or use arrow keys">
     <ControlledReasoning />
   </Example>
+);
+
+function ControlledLayoutIcons() {
+  const [value, setValue] = useState<"list" | "grid">("list");
+  return (
+    <div className="flex items-center gap-3">
+      <SegmentedControl
+        aria-label="Layout"
+        options={LAYOUT_ICONS}
+        value={value}
+        onChange={setValue}
+      />
+      <ColumnLabel>value: {value}</ColumnLabel>
+    </div>
+  );
+}
+
+function ControlledDisplayMode() {
+  const [value, setValue] = useState<DisplayMode>("device");
+  return (
+    <div className="flex items-center gap-3">
+      <SegmentedControl
+        aria-label="Display mode"
+        options={DISPLAY_MODE}
+        value={value}
+        onChange={setValue}
+      />
+      <ColumnLabel>value: {value}</ColumnLabel>
+    </div>
+  );
+}
+
+export const IconOnly = () => (
+  <div className="flex flex-col gap-6">
+    <Example label="an option with an icon shows it alone; the label is the tooltip">
+      <ControlledLayoutIcons />
+    </Example>
+    <Example label="display mode (device, light, dark)">
+      <ControlledDisplayMode />
+    </Example>
+  </div>
 );
 
 const LONG: SegmentedOption<"agent" | "workspace" | "org">[] = [

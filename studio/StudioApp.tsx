@@ -9,7 +9,6 @@ import { Palette, X } from "lucide-react";
 import { Button } from "@fifthrevision/mosaic/button";
 import { cn } from "@fifthrevision/mosaic/cn";
 import { ConfirmProvider } from "@fifthrevision/mosaic/confirm-dialog";
-import { IconButton } from "@fifthrevision/mosaic/icon-button";
 import { NavItem } from "@fifthrevision/mosaic/nav-item";
 import { SectionHeader } from "@fifthrevision/mosaic/section-header";
 import {
@@ -388,21 +387,21 @@ export function StudioApp() {
           {import.meta.env.VITE_DTG_URL && (
             <DtgFrame placement={placement} frameRef={frameRef} />
           )}
-          {placement === "hidden" && import.meta.env.VITE_DTG_URL && (
-            <div className="fixed right-4 bottom-4">
-              <Button icon={Palette} onClick={() => setDocked(true)}>
-                Edit colors
+          {placement !== "page" && import.meta.env.VITE_DTG_URL && (
+            <div
+              className={cn(
+                "fixed bottom-4",
+                placement === "panel" ? "right-120" : "right-0",
+              )}
+            >
+              <Button
+                icon={placement === "panel" ? X : Palette}
+                className="rounded-r-none border-r-0"
+                aria-expanded={placement === "panel"}
+                onClick={() => setDocked(!docked)}
+              >
+                {placement === "panel" ? "Close" : "Edit colors"}
               </Button>
-            </div>
-          )}
-          {placement === "panel" && (
-            <div className="fixed top-4 right-4">
-              <IconButton
-                icon={X}
-                aria-label="Close colors"
-                title="Close colors"
-                onClick={() => setDocked(false)}
-              />
             </div>
           )}
         </div>

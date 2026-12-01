@@ -36,7 +36,7 @@ export function SegmentedControl<T extends string>({
       role="radiogroup"
       aria-label={ariaLabel}
       className={cn(
-        "inline-flex h-8 items-center gap-0.5 rounded-md border border-separator-secondary bg-surface-input p-0.75 input-shadow",
+        "inline-flex h-8 w-fit max-w-full items-center gap-0.5 rounded-md border border-separator-secondary bg-surface-input p-0.75 input-shadow",
         disabled
           ? "cursor-not-allowed opacity-50"
           : "hover:border-separator-input-hover focus-within:border-separator-input-focus",
@@ -67,7 +67,7 @@ export function SegmentedControl<T extends string>({
               }
             }}
             className={cn(
-              "h-full rounded-sm px-2.5 text-body font-medium select-none focus-visible:control-focus-ring disabled:cursor-not-allowed",
+              "h-full min-w-0 grow truncate rounded-sm px-2.5 text-body font-medium select-none focus-visible:control-focus-ring disabled:cursor-not-allowed",
               selected
                 ? "bg-state-selected text-label control-shadow"
                 : "text-label-secondary hover:not-disabled:bg-state-hover",

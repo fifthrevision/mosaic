@@ -111,7 +111,7 @@ const LONG: SegmentedOption<"agent" | "workspace" | "org">[] = [
 
 export const EdgeCases = () => (
   <div className="flex flex-col gap-6">
-    <Example label="long labels (control grows, no truncation)">
+    <Example label="long labels: the control grows to fit, and truncates only past its container">
       <SegmentedControl
         aria-label="Visibility"
         options={LONG}
@@ -119,7 +119,7 @@ export const EdgeCases = () => (
         onChange={noop}
       />
     </Example>
-    <Example label='fixed width (className="w-80"): segments keep their size'>
+    <Example label='fixed width (className="w-80"): segments share the extra space'>
       <SegmentedControl
         aria-label="Layout"
         options={LAYOUT}

@@ -146,7 +146,7 @@ roles:
     stage: [sky(4.5), night(1.5), midnight(3.5)]
     floating: [surface.card, surface.card, surface.card]
     scrim: [shadow(7), shadow(10)]
-    button: [sky(6.5), night(8), midnight(10)]
+    button: [sky(6.5), night(8), midnight(14)]
     input: [sky(1.5 tint), night(2 tint), midnight(4 tint)]
     toggle: [sky(12 tint), night(12 tint), midnight(15 tint)]
     track: [surface.toggle, surface.toggle, surface.toggle]

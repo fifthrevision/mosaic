@@ -253,6 +253,22 @@ function Sidebar({
           ))}
         </nav>
       </FadingScrollArea>
+      <div className="-mx-2">
+        <Select
+          aria-label="Mode"
+          value={theme}
+          onChange={(event) => {
+            applyTheme(event.target.value, modeClasses);
+            setTheme(event.target.value);
+          }}
+        >
+          {[DEFAULT_THEME, ...modeClasses].map((mode) => (
+            <option key={mode} value={mode}>
+              {mode[0].toUpperCase() + mode.slice(1)}
+            </option>
+          ))}
+        </Select>
+      </div>
       <div
         role="radiogroup"
         aria-label="Theme color"
@@ -277,22 +293,6 @@ function Sidebar({
             )}
           />
         ))}
-      </div>
-      <div className="-mx-2">
-        <Select
-          aria-label="Mode"
-          value={theme}
-          onChange={(event) => {
-            applyTheme(event.target.value, modeClasses);
-            setTheme(event.target.value);
-          }}
-        >
-          {[DEFAULT_THEME, ...modeClasses].map((mode) => (
-            <option key={mode} value={mode}>
-              {mode[0].toUpperCase() + mode.slice(1)}
-            </option>
-          ))}
-        </Select>
       </div>
     </aside>
   );

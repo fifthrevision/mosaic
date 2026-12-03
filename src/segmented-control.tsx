@@ -76,7 +76,7 @@ export function SegmentedControl<T extends string>({
               "h-full min-w-0 grow rounded-h6 text-body font-medium select-none focus-visible:control-focus-ring disabled:cursor-not-allowed",
               Icon ? "flex w-8 items-center justify-center" : "truncate px-2.5",
               selected
-                ? "bg-state-selected text-label control-shadow"
+                ? "bg-state-destination text-label control-shadow"
                 : "text-label-secondary hover:not-disabled:bg-state-hover",
             )}
           >

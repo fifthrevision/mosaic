@@ -49,15 +49,32 @@ card or a card region even if `shell` happens to look right.
 | ------------------------ | --------------------------------------------------------------- |
 | `bg-state-hover`         | Hover on flat things: rows, nav items, subtle buttons, menu items |
 | `bg-state-active`        | Pressed or open: `active:` and `data-[state=open]:`             |
-| `bg-state-selected`      | The selected item in a set: current tab, segment, nav item      |
+| `bg-state-destination`   | Where you are: the current tab, segment, or place in the navigation |
+| `bg-state-selected`      | What you picked: one item out of a collection, such as a list or table row |
 
 - `state-hover` is translucent, so it works over any surface.
 - Strips tint, surfaces lift. `state-hover` is for strips: rows, menu
   items, nav items, subtle buttons. A large clickable surface (a card)
   doesn't tint, because a tinted card turns darker than the canvas and
   greys out the controls inside it. Use `card-interactive` instead.
-- Selected reads as raised, not tinted: pair it with `control-shadow` and
-  `text-label` (unselected siblings use `text-label-secondary`).
+- There are two kinds of "current", and they look different. Both take
+  `text-label`; their siblings use `text-label-secondary`.
+  - A destination is where you are: the current tab, segment, or place in
+    the app's navigation. It lifts: `bg-state-destination` with
+    `control-shadow`.
+  - A selection is what you picked: one item out of a collection of the same
+    kind, with the rest of the view showing it (an agent in a list, a row in
+    a table). It tints, with an outline: `bg-state-selected` and a 1px
+    `border-separator-selected`. The fill is light so a large selected area
+    stays quiet; the border is what keeps a small row from disappearing.
+    A free-standing row (a sidebar or tree row) also takes
+    `selection-shadow`. In a table or divided list the border goes on the
+    lines already there: recolor the row's dividers and the container's
+    edge instead of drawing a second line beside them.
+  - To tell them apart: a row that would exist with no data is a
+    destination; a row that is one of the user's things is a selection.
+  - Both can be on screen at once: the Agents section is the destination,
+    the agent picked from its list is the selection.
 
 ### Controls
 
@@ -89,6 +106,7 @@ tuned without moving the others. Use a family's tokens together.
 | `border-separator-secondary`                | Default: card, control, and menu borders; row dividers    |
 | `border-separator-primary`                  | Stronger: checkbox/radio/switch outlines, table header rule |
 | `border-separator-*-translucent`            | Borders on content of unknown color (avatars, images)     |
+| `border-separator-selected`                 | The outline of a selected item, with `bg-state-selected`  |
 | `border-separator-warning`                  | A warning-toned outline: `Chip`'s `warning` tone           |
 | `border-separator-destructive`              | A destructive-toned outline: `Chip`'s `destructive` tone   |
 
@@ -141,7 +159,8 @@ Mosaic's shadow colors deepen in dark mode.
 
 | Utility                 | Use                                                  |
 | ----------------------- | ---------------------------------------------------- |
-| `control-shadow`        | Raised controls; selected tabs, segments, nav items  |
+| `control-shadow`        | Raised controls; the current destination (`bg-state-destination`) |
+| `selection-shadow`      | A free-standing selected row (`bg-state-selected`, `border-separator-selected`): soft, with no hard edge |
 | `control-shadow-active` | A raised control while pressed (`active:`)           |
 | `control-shadow-subtle` | Barely raised markers that aren't controls: `Chip`, `Attachment` |
 | `card-shadow`           | Cards on the canvas                                  |

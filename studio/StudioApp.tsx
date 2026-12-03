@@ -211,7 +211,7 @@ function Sidebar({
               <SectionHeader title="Foundations" />
               {showColors && (
                 <NavItem
-                  variant="tinted"
+                  variant="selection"
                   active={activePath === COLORS_PATH}
                   href={`#/${COLORS_PATH}`}
                 >
@@ -221,7 +221,7 @@ function Sidebar({
               {foundations.map((e) => (
                 <NavItem
                   key={e.path}
-                  variant="tinted"
+                  variant="selection"
                   active={activePath === e.path}
                   href={`#/${e.path}`}
                 >
@@ -242,7 +242,7 @@ function Sidebar({
               {members.map((e) => (
                 <NavItem
                   key={e.path}
-                  variant="tinted"
+                  variant="selection"
                   active={activePath === e.path}
                   href={`#/${e.path}`}
                 >
@@ -367,7 +367,7 @@ function useLiveColors(
       editor?.postMessage(
         {
           type: "dtg:tint",
-          color: styles.getPropertyValue("--state-selected-tint").trim(),
+          color: styles.getPropertyValue("--state-selected").trim(),
         },
         "*",
       );
@@ -402,6 +402,8 @@ function useLiveColors(
   return modeClasses;
 }
 
+const DOCKED_STORAGE_KEY = "studio-colors-docked";
+
 export function StudioApp() {
   const entries = parseEntries();
   const firstEntryPath = foundationEntries(entries)[0]?.path ?? "";
@@ -412,7 +414,13 @@ export function StudioApp() {
   const entry = path ? entries.find((e) => e.path === path) : null;
   const frameRef = useRef<HTMLIFrameElement>(null);
   const modeClasses = useLiveColors(frameRef);
-  const [docked, setDocked] = useState(false);
+  const [docked, setDocked] = useState(
+    () => localStorage.getItem(DOCKED_STORAGE_KEY) === "true",
+  );
+  const dock = (next: boolean) => {
+    setDocked(next);
+    localStorage.setItem(DOCKED_STORAGE_KEY, String(next));
+  };
   const placement: FramePlacement =
     path === COLORS_PATH ? "page" : docked ? "panel" : "hidden";
 
@@ -448,7 +456,7 @@ export function StudioApp() {
                 title="Edit colors"
                 aria-label="Edit colors"
                 pressed={placement === "panel"}
-                onPressedChange={setDocked}
+                onPressedChange={dock}
               />
             </div>
           )}

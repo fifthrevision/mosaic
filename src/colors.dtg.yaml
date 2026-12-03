@@ -157,8 +157,8 @@ roles:
     # solved against the sidebar's lightness step per mode — dark needs the
     # larger step to read the same.
     hover: [sky(3 tint), night(4 tint), midnight(6.5 tint)]
-    selected: [sky(0), night(6.5), midnight(12)]
-    selected-tint: [theme(150), theme(850), theme(900)]
+    destination: [sky(0), night(6.5), midnight(12)]
+    selected: [theme(100), theme(900), theme(950)]
     active: [sky(8), night(8), midnight(16)]
     button-hover: [sky(8.5), night(12), midnight(14)]
 
@@ -198,6 +198,7 @@ roles:
     input-focus: [theme(400), theme(600)]
     toggle-hover: [theme(200), theme(800), ~]
     toggle-selected: [theme(300), theme(700)]
+    selected: [theme(200), theme(800), theme(850)]
     warning: [yellow(300), yellow(800)]
     destructive: [ruby(300), ruby(700)]
 

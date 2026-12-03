@@ -10,18 +10,25 @@ import {
 import { cn } from "./cn";
 import { ScrollingText } from "./scrolling-text";
 
-// The pixel values repeat what mosaic-nav-item sets; ScrollingText needs them
-// as numbers.
+// The pixel values repeat what mosaic-nav-item and its size classes set;
+// ScrollingText needs them as numbers.
 const PADDING_PX = 8;
-const GAP_PX = 12;
+
+const sizeConfig = {
+  sm: { row: "mosaic-nav-item-sm", iconPx: 14, gapPx: 8 },
+  md: { row: "mosaic-nav-item-md", iconPx: 16, gapPx: 12 },
+} as const;
 
 const activeClass = {
   default: "mosaic-nav-item-active",
-  tinted: "mosaic-nav-item-active-tinted",
+  selection: "mosaic-nav-item-active-selection",
 } as const;
 
 type Element =
-  | ({ asChild?: false; href: string } & AnchorHTMLAttributes<HTMLAnchorElement>)
+  | ({
+      asChild?: false;
+      href: string;
+    } & AnchorHTMLAttributes<HTMLAnchorElement>)
   | { asChild: true; href?: undefined };
 
 // With asChild the row is the child element (a router link, a button), which
@@ -30,6 +37,7 @@ type Element =
 export function NavItem({
   active = false,
   variant = "default",
+  size = "md",
   icon: Icon,
   asChild = false,
   className,
@@ -38,11 +46,13 @@ export function NavItem({
 }: Element & {
   active?: boolean;
   variant?: keyof typeof activeClass;
+  size?: keyof typeof sizeConfig;
   icon?: ComponentType<{ width?: number; height?: number; className?: string }>;
   className?: string;
   children: ReactNode;
 }) {
   const Row = asChild ? Slot : "a";
+  const { row, iconPx, gapPx } = sizeConfig[size];
   // With asChild the label lives inside the child element, so that is where
   // the text is read from and put back.
   const child =
@@ -53,7 +63,7 @@ export function NavItem({
   const label =
     typeof content === "string" ? (
       <ScrollingText
-        leadingGapPx={Icon ? GAP_PX : PADDING_PX}
+        leadingGapPx={Icon ? gapPx : PADDING_PX}
         trailingGapPx={PADDING_PX}
       >
         {content}
@@ -69,6 +79,7 @@ export function NavItem({
       aria-current={active ? "page" : undefined}
       className={cn(
         "group/scrolling-text mosaic-nav-item",
+        row,
         active && activeClass[variant],
         className,
       )}
@@ -76,8 +87,8 @@ export function NavItem({
     >
       {Icon && (
         <Icon
-          width={16}
-          height={16}
+          width={iconPx}
+          height={iconPx}
           className={cn(
             "shrink-0",
             active ? "text-theme-primary" : "text-shape-secondary",

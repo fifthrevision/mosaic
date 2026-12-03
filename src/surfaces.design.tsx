@@ -54,9 +54,12 @@ export const Layers = () => (
 export const States = () => (
   <div className="flex flex-col gap-6">
     <Rule>
-      Strips tint: rows, nav items, menu items and subtle buttons. Selected
-      reads as raised, not tinted, so it pairs with control-shadow and the
-      primary label while its siblings stay secondary.
+      Strips tint: rows, nav items, menu items and subtle buttons. A destination
+      (the current tab, segment, or place in the navigation) reads as raised:
+      state-destination with control-shadow. A selection (one item picked from a
+      collection) reads as tinted and outlined: state-selected with a
+      separator-selected border, and selection-shadow on a free-standing row.
+      Both take the primary label while their siblings stay secondary.
     </Rule>
     <div className="flex w-96 flex-col gap-1 rounded-xl bg-surface-shell p-3">
       <div className="flex items-center justify-between rounded-md px-3 py-2">
@@ -77,13 +80,13 @@ export const States = () => (
         </span>
         <ColumnLabel>state-active (pressed or open)</ColumnLabel>
       </div>
-      <div className="flex items-center justify-between rounded-md bg-state-selected px-3 py-2 control-shadow">
+      <div className="flex items-center justify-between rounded-md bg-state-destination px-3 py-2 control-shadow">
         <span className="text-body font-medium text-label">Settings</span>
-        <ColumnLabel>state-selected</ColumnLabel>
+        <ColumnLabel>state-destination (where you are)</ColumnLabel>
       </div>
-      <div className="flex items-center justify-between rounded-md bg-state-selected-tint px-3 py-2 control-shadow">
+      <div className="flex items-center justify-between rounded-md border border-separator-selected bg-state-selected px-3 py-2 selection-shadow">
         <span className="text-body font-medium text-label">Billing</span>
-        <ColumnLabel>state-selected-tint (tinted nav item)</ColumnLabel>
+        <ColumnLabel>state-selected (what you picked)</ColumnLabel>
       </div>
     </div>
   </div>

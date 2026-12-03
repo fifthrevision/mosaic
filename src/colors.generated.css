@@ -216,8 +216,8 @@
   --surface-track: var(--surface-toggle);
   --surface-bubble: var(--color-theme-150);
   --state-hover: rgba(0, 26, 40, 0.03);
-  --state-selected: var(--color-light-0);
-  --state-selected-tint: var(--color-theme-150);
+  --state-destination: var(--color-light-0);
+  --state-selected: var(--color-theme-100);
   --state-active: var(--color-light-8);
   --state-button-hover: var(--color-light-8_5);
   --label: var(--color-dark-0);
@@ -244,6 +244,7 @@
   --separator-input-focus: var(--color-theme-400);
   --separator-toggle-hover: var(--color-theme-200);
   --separator-toggle-selected: var(--color-theme-300);
+  --separator-selected: var(--color-theme-200);
   --separator-warning: var(--color-yellow-300);
   --separator-destructive: var(--color-ruby-300);
   --shadow-1: rgba(0, 0, 0, 0.05);
@@ -273,8 +274,8 @@
   --surface-track: var(--surface-toggle);
   --surface-bubble: var(--color-theme-700);
   --state-hover: rgba(250, 253, 255, 0.04);
-  --state-selected: var(--color-dark-6_5);
-  --state-selected-tint: var(--color-theme-850);
+  --state-destination: var(--color-dark-6_5);
+  --state-selected: var(--color-theme-900);
   --state-active: var(--color-dark-8);
   --state-button-hover: var(--color-dark-12);
   --label: var(--color-light-0);
@@ -301,6 +302,7 @@
   --separator-input-focus: var(--color-theme-600);
   --separator-toggle-hover: var(--color-theme-800);
   --separator-toggle-selected: var(--color-theme-700);
+  --separator-selected: var(--color-theme-800);
   --separator-warning: var(--color-yellow-800);
   --separator-destructive: var(--color-ruby-700);
   --shadow-1: rgba(0, 0, 0, 0.3);
@@ -327,8 +329,8 @@
   --surface-toggle: rgba(250, 253, 255, 0.15);
   --surface-track: var(--surface-toggle);
   --state-hover: rgba(250, 253, 255, 0.065);
-  --state-selected: var(--color-midnight-12);
-  --state-selected-tint: var(--color-theme-900);
+  --state-destination: var(--color-midnight-12);
+  --state-selected: var(--color-theme-950);
   --state-active: var(--color-midnight-16);
   --state-button-hover: var(--color-midnight-14);
   --label-secondary: var(--color-light-44);
@@ -337,6 +339,7 @@
   --separator-primary-translucent: rgba(250, 253, 255, 0.16);
   --separator-secondary: var(--color-midnight-10);
   --separator-secondary-translucent: rgba(250, 253, 255, 0.1);
+  --separator-selected: var(--color-theme-850);
   --shadow-1: rgba(0, 0, 0, 0.4);
   --shadow-2: rgba(0, 0, 0, 0.5);
   --shadow-3: rgba(0, 0, 0, 0.6);
@@ -389,8 +392,8 @@
   --color-surface-track: var(--surface-track);
   --color-surface-bubble: var(--surface-bubble);
   --color-state-hover: var(--state-hover);
+  --color-state-destination: var(--state-destination);
   --color-state-selected: var(--state-selected);
-  --color-state-selected-tint: var(--state-selected-tint);
   --color-state-active: var(--state-active);
   --color-state-button-hover: var(--state-button-hover);
   --color-label: var(--label);
@@ -417,6 +420,7 @@
   --color-separator-input-focus: var(--separator-input-focus);
   --color-separator-toggle-hover: var(--separator-toggle-hover);
   --color-separator-toggle-selected: var(--separator-toggle-selected);
+  --color-separator-selected: var(--separator-selected);
   --color-separator-warning: var(--separator-warning);
   --color-separator-destructive: var(--separator-destructive);
   --color-shadow-1: var(--shadow-1);

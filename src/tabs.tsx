@@ -30,7 +30,7 @@ export function tabClassName(active: boolean): string {
   return cn(
     tabShapeClassName,
     active
-      ? "bg-state-selected text-label control-shadow"
+      ? "bg-state-destination text-label control-shadow"
       : "text-label-secondary hover:bg-state-hover",
   );
 }
@@ -100,7 +100,7 @@ export function TabsTrigger({
         tabShapeClassName,
         triggerSize,
         "text-label-secondary hover:not-data-[state=active]:bg-state-hover",
-        "data-[state=active]:bg-state-selected data-[state=active]:text-label data-[state=active]:control-shadow",
+        "data-[state=active]:bg-state-destination data-[state=active]:text-label data-[state=active]:control-shadow",
         onClose &&
           cn(
             closableTrigger,

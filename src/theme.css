@@ -264,6 +264,10 @@
   box-shadow: 0px 0px 1px var(--color-shadow-4);
 }
 
+@utility selection-shadow {
+  box-shadow: 0px 1px 6px -1px var(--color-shadow-1);
+}
+
 @utility control-shadow-subtle {
   box-shadow:
     0px 1px 1px var(--color-shadow-2),
@@ -413,13 +417,24 @@
 
 /* No w-full: the -mx-2 overhang only widens a row whose width is auto. */
 @utility mosaic-nav-item {
-  @apply -mx-2 flex h-8 min-w-0 shrink-0 items-center gap-3 overflow-hidden rounded-md px-2 text-left text-body font-medium text-label-secondary no-underline hover:bg-state-hover focus-visible:control-focus-ring;
+  @apply -mx-2 flex min-w-0 shrink-0 items-center overflow-hidden px-2 text-left font-medium text-label-secondary no-underline hover:bg-state-hover focus-visible:control-focus-ring;
+}
+@utility mosaic-nav-item-sm {
+  @apply h-6 gap-2 rounded-h6 text-subhead;
+}
+@utility mosaic-nav-item-md {
+  @apply h-8 gap-3 rounded-md text-body;
 }
 @utility mosaic-nav-item-active {
-  @apply bg-state-selected text-label control-shadow hover:bg-state-selected;
+  @apply bg-state-destination text-label control-shadow hover:bg-state-destination;
 }
-@utility mosaic-nav-item-active-tinted {
-  @apply bg-state-selected-tint text-label control-shadow hover:bg-state-selected-tint;
+@utility mosaic-nav-item-active-selection {
+  @apply bg-state-selected text-label hover:bg-state-selected;
+  /* The border is an inset shadow: a real one would shrink the row's content
+     box and shift the label. The second layer repeats selection-shadow. */
+  box-shadow:
+    inset 0 0 0 1px var(--color-separator-selected),
+    0px 1px 6px -1px var(--color-shadow-1);
 }
 
 @utility glass-surface {

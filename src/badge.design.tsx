@@ -61,7 +61,7 @@ export const InContext = () => (
             className={cn(
               "flex h-8 items-center gap-3 rounded-sm px-2 text-body font-medium",
               item.active
-                ? "bg-state-selected text-label control-shadow"
+                ? "bg-state-destination text-label control-shadow"
                 : "text-label-secondary hover:bg-state-hover",
             )}
           >

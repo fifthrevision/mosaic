@@ -169,8 +169,8 @@ left-aligned, with any element in `leading`.
 - `leading` brings its own size: 16px at md, 14px at sm, matching Button's
   icons.
 - `secondary` is muted text after the title; both truncate together.
-- Rows you choose from inside a list (with a selected state) are list
-  items or `NavItem`, not Entities. An Entity points at something elsewhere.
+- Rows you choose from inside a list (with a selected state) are a
+  `NavItem` with `variant="selection"`, not Entities. An Entity points at something elsewhere.
 - Wrap it per object in the app (`CommitEntity`, `UserEntity`); Mosaic only
   ships the container.
 
@@ -420,7 +420,7 @@ isn't clickable and doesn't hold user data or state. State is a `Status`.
 | `SectionHeader`     | `section-header`     | Group label above a list or card: `title`, optional `action`; collapsible with `open` / `onOpenChange` |
 | `SettingsSection`   | `settings`           | A group of settings: `title` (a `SectionHeader`), optional `description`, rows in a `Card`. See below |
 | `SettingsRow`       | `settings`           | One setting: `label`, `description`, `htmlFor`, `layout` `inline` / `stacked`, control or value as children |
-| `NavItem`           | `nav-item`           | Sidebar row: `href`, `active`, optional `icon`, `variant` `default` / `tinted`; `asChild` around your router link |
+| `NavItem`           | `nav-item`           | Sidebar row: `href`, `active`, optional `icon`, `variant` `default` / `selection`, `size` `md` (32px, default) / `sm` (24px); `asChild` around your router link |
 | `Tabs`              | `tabs`               | In-page tabs. See below                                                     |
 | `Alert`             | `alert`              | Inline message: `variant` `info` (default) / `success` / `error`, `onDismiss` |
 | `Progress`          | `progress`           | A fill on a track: `value` 0–1, width from `className`. Give it `aria-label`, or `aria-hidden` when the value is already shown as text |
@@ -476,8 +476,10 @@ isn't clickable and doesn't hold user data or state. State is a `Status`.
   pass through `className` and `aria-current`. A sidebar action that goes
   nowhere, a toggle say, is `asChild` around a `<button>`. `active` comes
   from your router. `icon` takes any SVG icon component, Lucide or not. `default`
-  lifts the active row to a lighter surface, for a sidebar on the shell;
-  `tinted` colors it with the theme instead, for a sidebar on the canvas. Rows hang
+  is a destination, a place in the app: it lifts the active row to a lighter
+  surface. `selection` is one item picked from a list of the same kind (an
+  agent, a document): it tints and outlines the active row with the theme instead. The
+  rule is in [tokens.md](tokens.md#states). Rows hang
   8px past the sidebar column on each side, so the label lines up with a
   `SectionHeader` above them; the sidebar needs at least 8px of padding
   beyond its column (`px-4` works). In a horizontal bar give them `mx-0`.

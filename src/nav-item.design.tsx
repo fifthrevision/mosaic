@@ -8,7 +8,7 @@ export const meta = {
   title: "NavItem",
   group: "Navigation",
   description:
-    "Sidebar row with an optional icon and an active state: a link, or asChild around a router link or a button",
+    "Sidebar row with an optional icon and an active state: a link, or render a router link or a button",
 };
 
 const SIZES = ["md", "sm"] as const;
@@ -42,10 +42,8 @@ export const Content = () => (
     <Example label="no icon">
       <NavItem href="#">Agents</NavItem>
     </Example>
-    <Example label="asChild (a router link, or a button for an action)">
-      <NavItem asChild>
-        <button type="button">Agents</button>
-      </NavItem>
+    <Example label="render (a router link, or a button for an action)">
+      <NavItem render={<button type="button" />}>Agents</NavItem>
     </Example>
     <Example label="long label (fades, scrolls on hover)">
       <NavItem href="#" icon={Bot}>

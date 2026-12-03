@@ -46,8 +46,8 @@ export function Chip({
   const labelId = useId();
   const removeId = useId();
 
-  // Menu and Popover triggers (Radix asChild) pass aria-haspopup but no
-  // onClick: they open from their own pointer and key handlers.
+  // Menu and Popover triggers (Base UI render) pass aria-haspopup; whether
+  // they also pass onClick is internal to Base UI.
   const interactive =
     props.href !== undefined ||
     props.onClick !== undefined ||

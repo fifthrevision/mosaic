@@ -1,17 +1,18 @@
-import * as TabsPrimitive from "@radix-ui/react-tabs";
+import { Tabs as BaseTabs } from "@base-ui/react/tabs";
 import { X, type LucideIcon } from "lucide-react";
 import { cn } from "./cn";
 import { IconButton } from "./icon-button";
 import { ScrollingText } from "./scrolling-text";
 
-export const Tabs = TabsPrimitive.Root;
+export const Tabs = BaseTabs.Root;
 
 export function TabsList({
   className,
   ...props
-}: React.ComponentProps<typeof TabsPrimitive.List>) {
+}: React.ComponentProps<typeof BaseTabs.List> & { className?: string }) {
   return (
-    <TabsPrimitive.List
+    <BaseTabs.List
+      activateOnFocus
       {...props}
       // The padding/negative margin pair keeps overflow-x from clipping
       // control-shadow and focus rings on the triggers.
@@ -84,7 +85,12 @@ export function TabsTrigger({
   children: React.ReactNode;
   size?: keyof typeof sizeConfig;
   onClose?: () => void;
-} & React.ComponentProps<typeof TabsPrimitive.Trigger>) {
+} & Omit<
+  React.ComponentProps<typeof BaseTabs.Tab>,
+  "className" | "children"
+> & {
+    className?: string;
+  }) {
   const {
     trigger: triggerSize,
     closableTrigger,
@@ -94,17 +100,17 @@ export function TabsTrigger({
   } = sizeConfig[size];
 
   const trigger = (
-    <TabsPrimitive.Trigger
+    <BaseTabs.Tab
       {...props}
       className={cn(
         tabShapeClassName,
         triggerSize,
-        "text-label-secondary hover:not-data-[state=active]:bg-state-hover",
-        "data-[state=active]:bg-state-destination data-[state=active]:text-label data-[state=active]:control-shadow",
+        "text-label-secondary hover:not-data-active:bg-state-hover",
+        "data-active:bg-state-destination data-active:text-label data-active:control-shadow",
         onClose &&
           cn(
             closableTrigger,
-            "group-hover/closable:not-data-[state=active]:bg-state-hover",
+            "group-hover/closable:not-data-active:bg-state-hover",
           ),
         className,
       )}
@@ -112,7 +118,7 @@ export function TabsTrigger({
       {Icon && (
         <Icon
           size={16}
-          className="shrink-0 text-shape-secondary group-data-[state=active]:text-shape-theme"
+          className="shrink-0 text-shape-secondary group-data-active:text-shape-theme"
         />
       )}
       <TabLabel
@@ -120,7 +126,7 @@ export function TabsTrigger({
       >
         {children}
       </TabLabel>
-    </TabsPrimitive.Trigger>
+    </BaseTabs.Tab>
   );
 
   if (!onClose) {
@@ -146,4 +152,4 @@ export function TabsTrigger({
   );
 }
 
-export const TabsPanel = TabsPrimitive.Content;
+export const TabsPanel = BaseTabs.Panel;

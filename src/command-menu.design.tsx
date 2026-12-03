@@ -108,6 +108,20 @@ function EntryRow({
   );
 }
 
+function EntryRows({
+  entries,
+  onPick,
+}: {
+  entries: Entry[];
+  onPick: (value: string) => void;
+}) {
+  if (entries.length === 0)
+    return <CommandMenuMessage>No matches</CommandMenuMessage>;
+  return entries.map((entry) => (
+    <EntryRow key={entry.value} entry={entry} onPick={onPick} />
+  ));
+}
+
 function Picked({ value }: { value: string }) {
   return (
     <span className="text-subhead text-label-secondary">
@@ -118,16 +132,19 @@ function Picked({ value }: { value: string }) {
 
 export const OpenedByShortcut = () => {
   const [open, setOpen] = useState(false);
+  const [search, setSearch] = useState("");
   const [picked, setPicked] = useState("");
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key !== "k" || !(event.metaKey || event.ctrlKey)) return;
       event.preventDefault();
-      setOpen((isOpen) => !isOpen);
+      if (!open) setSearch("");
+      setOpen(!open);
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, []);
+  }, [open]);
+  const visible = rankBySearch(MIXED, search, (entry) => entry.title);
   return (
     <div className="flex flex-col items-start gap-2">
       <span className="flex items-center gap-2 text-body text-label-secondary">
@@ -138,15 +155,11 @@ export const OpenedByShortcut = () => {
         onOpenChange={setOpen}
         label="Command menu"
         placeholder="Search commands, files, and symbols…"
+        search={search}
+        onSearchChange={setSearch}
+        values={visible.map((entry) => entry.value)}
       >
-        {(search) => {
-          const visible = rankBySearch(MIXED, search, (entry) => entry.title);
-          if (visible.length === 0)
-            return <CommandMenuMessage>No matches</CommandMenuMessage>;
-          return visible.map((entry) => (
-            <EntryRow key={entry.value} entry={entry} onPick={setPicked} />
-          ));
-        }}
+        <EntryRows entries={visible} onPick={setPicked} />
       </CommandMenu>
       <Picked value={picked} />
     </div>
@@ -197,10 +210,19 @@ const ROW_SHAPES: Entry[] = [
 
 export const Rows = () => {
   const [open, setOpen] = useState(false);
+  const [search, setSearch] = useState("");
   const [picked, setPicked] = useState("");
+  const visible = rankBySearch(ROW_SHAPES, search, (entry) => entry.title);
   return (
     <div className="flex flex-col items-start gap-2">
-      <Button variant="default" size="sm" onClick={() => setOpen(true)}>
+      <Button
+        variant="default"
+        size="sm"
+        onClick={() => {
+          setSearch("");
+          setOpen(true);
+        }}
+      >
         Show row shapes
       </Button>
       <CommandMenu
@@ -208,14 +230,13 @@ export const Rows = () => {
         onOpenChange={setOpen}
         label="Row shapes"
         placeholder="Filter row shapes…"
+        search={search}
+        onSearchChange={setSearch}
+        values={visible.map((entry) => entry.value)}
       >
-        {(search) =>
-          rankBySearch(ROW_SHAPES, search, (entry) => entry.title).map(
-            (entry) => (
-              <EntryRow key={entry.value} entry={entry} onPick={setPicked} />
-            ),
-          )
-        }
+        {visible.map((entry) => (
+          <EntryRow key={entry.value} entry={entry} onPick={setPicked} />
+        ))}
       </CommandMenu>
       <Picked value={picked} />
     </div>
@@ -254,10 +275,20 @@ const LONG_LIST: Entry[] = [
 
 export const LongList = () => {
   const [open, setOpen] = useState(false);
+  const [search, setSearch] = useState("");
+  const [highlighted, setHighlighted] = useState("");
   const [picked, setPicked] = useState("");
+  const visible = rankBySearch(LONG_LIST, search, (entry) => entry.title);
   return (
     <div className="flex flex-col items-start gap-2">
-      <Button variant="default" size="sm" onClick={() => setOpen(true)}>
+      <Button
+        variant="default"
+        size="sm"
+        onClick={() => {
+          setSearch("");
+          setOpen(true);
+        }}
+      >
         Go to file ({LONG_LIST.length} files)
       </Button>
       <CommandMenu
@@ -265,20 +296,16 @@ export const LongList = () => {
         onOpenChange={setOpen}
         label="Go to file"
         placeholder="Go to file…"
+        search={search}
+        onSearchChange={setSearch}
+        values={visible.map((entry) => entry.value)}
+        onHighlightChange={setHighlighted}
       >
-        {(search) => {
-          const visible = rankBySearch(
-            LONG_LIST,
-            search,
-            (entry) => entry.title,
-          );
-          if (visible.length === 0)
-            return <CommandMenuMessage>No matches</CommandMenuMessage>;
-          return visible.map((entry) => (
-            <EntryRow key={entry.value} entry={entry} onPick={setPicked} />
-          ));
-        }}
+        <EntryRows entries={visible} onPick={setPicked} />
       </CommandMenu>
+      <span className="text-subhead text-label-secondary">
+        highlighted: {highlighted || "—"}
+      </span>
       <Picked value={picked} />
     </div>
   );
@@ -293,13 +320,7 @@ const SYMBOLS = MIXED.filter((entry) => entry.detail !== undefined).concat(
 
 // Earlier results stay up until the next ones arrive, so the list doesn't
 // blank on every keystroke.
-function AsyncSymbols({
-  search,
-  onPick,
-}: {
-  search: string;
-  onPick: (value: string) => void;
-}) {
+function useAsyncSymbols(search: string) {
   const [results, setResults] = useState<AsyncResults>({
     status: "searching",
   });
@@ -312,21 +333,26 @@ function AsyncSymbols({
     }, 300);
     return () => clearTimeout(timer);
   }, [search]);
-  if (results.status === "searching")
-    return <CommandMenuMessage>Searching…</CommandMenuMessage>;
-  if (results.entries.length === 0)
-    return <CommandMenuMessage>No matching symbols</CommandMenuMessage>;
-  return results.entries.map((entry) => (
-    <EntryRow key={entry.value} entry={entry} onPick={onPick} />
-  ));
+  return results;
 }
 
 export const AsyncSearch = () => {
   const [open, setOpen] = useState(false);
+  const [search, setSearch] = useState("");
+  const [highlighted, setHighlighted] = useState("");
   const [picked, setPicked] = useState("");
+  const results = useAsyncSymbols(search);
+  const entries = results.status === "loaded" ? results.entries : [];
   return (
     <div className="flex flex-col items-start gap-2">
-      <Button variant="default" size="sm" onClick={() => setOpen(true)}>
+      <Button
+        variant="default"
+        size="sm"
+        onClick={() => {
+          setSearch("");
+          setOpen(true);
+        }}
+      >
         Search symbols (300 ms)
       </Button>
       <CommandMenu
@@ -334,9 +360,24 @@ export const AsyncSearch = () => {
         onOpenChange={setOpen}
         label="Go to symbol"
         placeholder="Go to symbol…"
+        search={search}
+        onSearchChange={setSearch}
+        values={entries.map((entry) => entry.value)}
+        onHighlightChange={setHighlighted}
       >
-        {(search) => <AsyncSymbols search={search} onPick={setPicked} />}
+        {results.status === "searching" ? (
+          <CommandMenuMessage>Searching…</CommandMenuMessage>
+        ) : entries.length === 0 ? (
+          <CommandMenuMessage>No matching symbols</CommandMenuMessage>
+        ) : (
+          entries.map((entry) => (
+            <EntryRow key={entry.value} entry={entry} onPick={setPicked} />
+          ))
+        )}
       </CommandMenu>
+      <span className="text-subhead text-label-secondary">
+        highlighted: {highlighted || "—"}
+      </span>
       <Picked value={picked} />
     </div>
   );
@@ -351,12 +392,18 @@ const FILES = MIXED.filter(
 // ">" switches between files and commands without reopening.
 export const OpenedWithPrefix = () => {
   const [open, setOpen] = useState(false);
-  const [initialSearch, setInitialSearch] = useState("");
+  const [search, setSearch] = useState("");
   const [picked, setPicked] = useState("");
-  function openWith(search: string) {
-    setInitialSearch(search);
+  function openWith(initialSearch: string) {
+    setSearch(initialSearch);
     setOpen(true);
   }
+  const isCommand = search.startsWith(">");
+  const visible = rankBySearch(
+    isCommand ? COMMANDS : FILES,
+    isCommand ? search.slice(1) : search,
+    (entry) => entry.title,
+  );
   return (
     <div className="flex flex-col items-start gap-2">
       <div className="flex gap-2">
@@ -372,21 +419,11 @@ export const OpenedWithPrefix = () => {
         onOpenChange={setOpen}
         label="Command palette"
         placeholder="Go to file (> for commands)…"
-        initialSearch={initialSearch}
+        search={search}
+        onSearchChange={setSearch}
+        values={visible.map((entry) => entry.value)}
       >
-        {(search) => {
-          const isCommand = search.startsWith(">");
-          const visible = rankBySearch(
-            isCommand ? COMMANDS : FILES,
-            isCommand ? search.slice(1) : search,
-            (entry) => entry.title,
-          );
-          if (visible.length === 0)
-            return <CommandMenuMessage>No matches</CommandMenuMessage>;
-          return visible.map((entry) => (
-            <EntryRow key={entry.value} entry={entry} onPick={setPicked} />
-          ));
-        }}
+        <EntryRows entries={visible} onPick={setPicked} />
       </CommandMenu>
       <Picked value={picked} />
     </div>
@@ -395,6 +432,7 @@ export const OpenedWithPrefix = () => {
 
 function MessageMenu({ label, message }: { label: string; message: string }) {
   const [open, setOpen] = useState(false);
+  const [search, setSearch] = useState("");
   return (
     <>
       <Button variant="default" size="sm" onClick={() => setOpen(true)}>
@@ -405,8 +443,11 @@ function MessageMenu({ label, message }: { label: string; message: string }) {
         onOpenChange={setOpen}
         label={label}
         placeholder="Go to symbol…"
+        search={search}
+        onSearchChange={setSearch}
+        values={[]}
       >
-        {() => <CommandMenuMessage>{message}</CommandMenuMessage>}
+        <CommandMenuMessage>{message}</CommandMenuMessage>
       </CommandMenu>
     </>
   );

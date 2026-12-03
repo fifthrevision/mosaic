@@ -353,7 +353,7 @@
   @apply h-8 gap-1.75 px-3 text-body;
 }
 @utility mosaic-button-default {
-  @apply border border-separator-secondary bg-surface-button text-label control-shadow hover:not-disabled:bg-state-button-hover active:not-disabled:control-shadow-active active:not-disabled:translate-y-px data-[state=open]:control-shadow-active data-[state=open]:translate-y-px data-[state=open]:bg-state-button-hover;
+  @apply border border-separator-secondary bg-surface-button text-label control-shadow hover:not-disabled:bg-state-button-hover active:not-disabled:control-shadow-active active:not-disabled:translate-y-px data-pressed:control-shadow-active data-pressed:translate-y-px data-pressed:bg-state-button-hover;
 }
 @utility mosaic-button-primary {
   @apply mosaic-button-default text-label-theme;
@@ -365,7 +365,7 @@
   @apply border border-separator-secondary bg-surface-button control-shadow;
 }
 @utility mosaic-split-half-default {
-  @apply text-label hover:not-disabled:bg-state-button-hover active:not-disabled:bg-state-button-hover data-[state=open]:bg-state-button-hover;
+  @apply text-label hover:not-disabled:bg-state-button-hover active:not-disabled:bg-state-button-hover data-pressed:bg-state-button-hover;
 }
 @utility mosaic-split-half-primary {
   @apply mosaic-split-half-default text-label-theme;
@@ -374,7 +374,7 @@
   @apply mosaic-split-half-default text-label-destructive;
 }
 @utility mosaic-button-subtle {
-  @apply text-label hover:not-disabled:bg-state-hover data-[state=open]:bg-state-hover;
+  @apply text-label hover:not-disabled:bg-state-hover data-pressed:bg-state-hover;
 }
 
 /* "opsz" needs Inter's optical-size build (@fontsource-variable/inter/opsz.css);

@@ -25,22 +25,21 @@ const sizeConfig = {
 const variantConfig = {
   default: {
     container:
-      "border border-separator-secondary bg-surface-button control-shadow hover:not-disabled:bg-state-button-hover active:not-disabled:control-shadow-active active:not-disabled:translate-y-px data-[state=open]:control-shadow-active data-[state=open]:translate-y-px data-[state=open]:bg-state-button-hover",
+      "border border-separator-secondary bg-surface-button control-shadow hover:not-disabled:bg-state-button-hover active:not-disabled:control-shadow-active active:not-disabled:translate-y-px data-pressed:control-shadow-active data-pressed:translate-y-px data-pressed:bg-state-button-hover",
     icon: "text-shape-primary",
   },
   primary: {
     container:
-      "border border-separator-secondary bg-surface-button control-shadow hover:not-disabled:bg-state-button-hover active:not-disabled:control-shadow-active active:not-disabled:translate-y-px data-[state=open]:control-shadow-active data-[state=open]:translate-y-px data-[state=open]:bg-state-button-hover",
+      "border border-separator-secondary bg-surface-button control-shadow hover:not-disabled:bg-state-button-hover active:not-disabled:control-shadow-active active:not-disabled:translate-y-px data-pressed:control-shadow-active data-pressed:translate-y-px data-pressed:bg-state-button-hover",
     icon: "text-shape-theme",
   },
   subtle: {
-    container:
-      "hover:not-disabled:bg-state-hover data-[state=open]:bg-state-hover",
+    container: "hover:not-disabled:bg-state-hover data-pressed:bg-state-hover",
     icon: "text-shape-primary",
   },
   destructive: {
     container:
-      "border border-separator-secondary bg-surface-button control-shadow hover:not-disabled:bg-state-button-hover active:not-disabled:control-shadow-active active:not-disabled:translate-y-px data-[state=open]:control-shadow-active data-[state=open]:translate-y-px data-[state=open]:bg-state-button-hover",
+      "border border-separator-secondary bg-surface-button control-shadow hover:not-disabled:bg-state-button-hover active:not-disabled:control-shadow-active active:not-disabled:translate-y-px data-pressed:control-shadow-active data-pressed:translate-y-px data-pressed:bg-state-button-hover",
     icon: "text-shape-destructive",
   },
 } as const;

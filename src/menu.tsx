@@ -1,4 +1,4 @@
-import * as DropdownMenu from "@radix-ui/react-dropdown-menu";
+import { Menu as BaseMenu } from "@base-ui/react/menu";
 import { Check, ChevronRight } from "lucide-react";
 import { cn } from "./cn";
 import type { UIIcon } from "./ui-icon";
@@ -9,27 +9,23 @@ export function Menu({
   disabled = false,
   children,
 }: {
-  trigger: React.ReactNode;
+  trigger: React.ReactElement;
   align?: "start" | "center" | "end";
-  /** Radix opens the menu from its own pointer handler, so a disabled trigger element alone still opens it. */
+  /** Disables the trigger through the menu; pass this rather than only disabling the trigger element. */
   disabled?: boolean;
   children: React.ReactNode;
 }) {
   return (
-    <DropdownMenu.Root>
-      <DropdownMenu.Trigger asChild disabled={disabled}>
-        {trigger}
-      </DropdownMenu.Trigger>
-      <DropdownMenu.Portal>
-        <DropdownMenu.Content
-          align={align}
-          sideOffset={4}
-          className="z-50 min-w-50 rounded-md border border-separator-secondary menu-surface p-1 overlay-shadow origin-(--radix-dropdown-menu-content-transform-origin) data-[state=open]:animate-[menu-in_150ms_ease-out] data-[state=closed]:animate-[menu-out_100ms_ease-in]"
-        >
-          {children}
-        </DropdownMenu.Content>
-      </DropdownMenu.Portal>
-    </DropdownMenu.Root>
+    <BaseMenu.Root>
+      <BaseMenu.Trigger render={trigger} disabled={disabled} />
+      <BaseMenu.Portal>
+        <BaseMenu.Positioner align={align} sideOffset={4} className="z-50">
+          <BaseMenu.Popup className="min-w-50 rounded-md border border-separator-secondary menu-surface p-1 overlay-shadow outline-none origin-(--transform-origin) data-open:animate-[menu-in_150ms_ease-out] data-closed:animate-[menu-out_100ms_ease-in]">
+            {children}
+          </BaseMenu.Popup>
+        </BaseMenu.Positioner>
+      </BaseMenu.Portal>
+    </BaseMenu.Root>
   );
 }
 
@@ -48,14 +44,14 @@ export function MenuItem({
 }) {
   const isDestructive = variant === "destructive";
   return (
-    <DropdownMenu.Item
+    <BaseMenu.Item
       disabled={disabled}
       className={
         isDestructive
           ? "flex h-8 items-center gap-3 rounded-sm px-2 py-2.5 text-body text-label-destructive outline-none select-none cursor-default data-highlighted:bg-state-hover data-disabled:opacity-50 data-disabled:pointer-events-none"
           : "flex h-8 items-center gap-3 rounded-sm px-2 py-2.5 text-body text-label outline-none select-none cursor-default data-highlighted:bg-state-hover data-disabled:opacity-50 data-disabled:pointer-events-none"
       }
-      onSelect={onSelect}
+      onClick={onSelect}
     >
       {Icon && (
         <Icon
@@ -66,21 +62,19 @@ export function MenuItem({
         />
       )}
       {children}
-    </DropdownMenu.Item>
+    </BaseMenu.Item>
   );
 }
 
 export function MenuSeparator() {
-  return (
-    <DropdownMenu.Separator className="my-1 h-px bg-separator-secondary" />
-  );
+  return <BaseMenu.Separator className="my-1 h-px bg-separator-secondary" />;
 }
 
 export function MenuLabel({ children }: { children: React.ReactNode }) {
   return (
-    <DropdownMenu.Label className="px-2 pt-1.5 pb-1 text-caption font-medium text-label-secondary select-none">
+    <div className="px-2 pt-1.5 pb-1 text-caption font-medium text-label-secondary select-none">
       {children}
-    </DropdownMenu.Label>
+    </div>
   );
 }
 
@@ -94,22 +88,20 @@ export function SubMenu({
   children: React.ReactNode;
 }) {
   return (
-    <DropdownMenu.Sub>
-      <DropdownMenu.SubTrigger className="flex h-8 items-center gap-3 rounded-sm px-2 py-2.5 text-body text-label outline-none select-none cursor-default data-highlighted:bg-state-hover data-[state=open]:bg-state-hover">
+    <BaseMenu.SubmenuRoot closeParentOnEsc>
+      <BaseMenu.SubmenuTrigger className="flex h-8 items-center gap-3 rounded-sm px-2 py-2.5 text-body text-label outline-none select-none cursor-default data-highlighted:bg-state-hover data-popup-open:bg-state-hover">
         {Icon && <Icon size={16} className="text-shape-secondary" />}
         <span className="flex-1">{label}</span>
         <ChevronRight size={16} className="text-shape-secondary" />
-      </DropdownMenu.SubTrigger>
-      <DropdownMenu.Portal>
-        <DropdownMenu.SubContent
-          sideOffset={4}
-          alignOffset={-4}
-          className="z-50 min-w-46 max-w-72 rounded-md border border-separator-secondary menu-surface p-1 overlay-shadow data-[state=open]:animate-[menu-in_150ms_ease-out] data-[state=closed]:animate-[menu-out_100ms_ease-in]"
-        >
-          {children}
-        </DropdownMenu.SubContent>
-      </DropdownMenu.Portal>
-    </DropdownMenu.Sub>
+      </BaseMenu.SubmenuTrigger>
+      <BaseMenu.Portal>
+        <BaseMenu.Positioner sideOffset={4} alignOffset={-4} className="z-50">
+          <BaseMenu.Popup className="min-w-46 max-w-72 rounded-md border border-separator-secondary menu-surface p-1 overlay-shadow outline-none data-open:animate-[menu-in_150ms_ease-out] data-closed:animate-[menu-out_100ms_ease-in]">
+            {children}
+          </BaseMenu.Popup>
+        </BaseMenu.Positioner>
+      </BaseMenu.Portal>
+    </BaseMenu.SubmenuRoot>
   );
 }
 
@@ -123,9 +115,9 @@ export function MenuRadioItem({
   onSelect?: () => void;
 }) {
   return (
-    <DropdownMenu.Item
+    <BaseMenu.Item
       className="flex h-8 items-center gap-3 rounded-sm px-2 py-2.5 text-body text-label outline-none select-none cursor-default data-highlighted:bg-state-hover"
-      onSelect={onSelect}
+      onClick={onSelect}
     >
       <Check
         size={16}
@@ -135,7 +127,7 @@ export function MenuRadioItem({
         )}
       />
       <span className="min-w-0 truncate">{children}</span>
-    </DropdownMenu.Item>
+    </BaseMenu.Item>
   );
 }
 
@@ -147,12 +139,12 @@ export function MenuGrid({
   children: React.ReactNode;
 }) {
   return (
-    <DropdownMenu.Group
+    <BaseMenu.Group
       className="grid gap-0.5 px-1 py-0.5"
       style={{ gridTemplateColumns: `repeat(${columns}, minmax(2rem, 1fr))` }}
     >
       {children}
-    </DropdownMenu.Group>
+    </BaseMenu.Group>
   );
 }
 
@@ -170,16 +162,16 @@ export function MenuGridItem({
   disabled?: boolean;
 }) {
   return (
-    <DropdownMenu.Item
+    <BaseMenu.Item
       aria-label={label}
       disabled={disabled}
       className={cn(
         "flex h-8 items-center justify-center rounded-sm text-body text-label outline-none select-none cursor-default data-highlighted:bg-state-hover data-disabled:opacity-50 data-disabled:pointer-events-none",
         selected && "ring-1 ring-shape-theme ring-inset",
       )}
-      onSelect={onSelect}
+      onClick={onSelect}
     >
       {children}
-    </DropdownMenu.Item>
+    </BaseMenu.Item>
   );
 }

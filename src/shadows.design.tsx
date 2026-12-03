@@ -41,7 +41,7 @@ export const Cards = () => (
   <div className="flex flex-col gap-4">
     <Rule>
       A card takes card-shadow when it sits on the canvas. A clickable card adds
-      a hover lift: Card with asChild.
+      a hover lift: Card with render.
     </Rule>
     <div className="rounded-xl bg-surface-canvas p-8">
       <div className="flex w-80 flex-col gap-2 rounded-md border border-separator-secondary bg-surface-card p-6 card-shadow">

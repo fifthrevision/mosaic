@@ -62,7 +62,7 @@ pnpm add "@fifthrevision/mosaic@file:../mosaic"
 ```
 
 pnpm copies the package into the app and installs its dependencies there,
-so React and Radix are shared with the app. The copy doesn't follow edits:
+so React and Base UI are shared with the app. The copy doesn't follow edits:
 run `pnpm install` in the app after changing Mosaic. If the app runs in
 Docker, mount the checkout where the relative path resolves inside the
 container.

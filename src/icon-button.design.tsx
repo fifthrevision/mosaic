@@ -64,7 +64,7 @@ export const States = () => (
         <IconButton
           icon={Ellipsis}
           variant={variant}
-          data-state="open"
+          data-pressed
           aria-label="More"
         />
         <IconButton

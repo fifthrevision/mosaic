@@ -1,4 +1,4 @@
-import * as RadixDialog from "@radix-ui/react-dialog";
+import { Dialog as BaseDialog } from "@base-ui/react/dialog";
 import { X } from "lucide-react";
 import React from "react";
 import { cn } from "./cn";
@@ -6,7 +6,7 @@ import { FadingScrollArea } from "./fading-scroll-area";
 import { IconButton } from "./icon-button";
 import { TextStack } from "./text-stack";
 
-export const DialogClose = RadixDialog.Close;
+export const DialogClose = BaseDialog.Close;
 
 const sizeClass = {
   small: "w-dialog-small",
@@ -21,7 +21,7 @@ interface DialogProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   onClosed?: () => void;
-  onOpenAutoFocus?: (event: Event) => void;
+  initialFocus?: BaseDialog.Popup.Props["initialFocus"];
   children: React.ReactNode;
   className?: string;
   size?: DialogSize;
@@ -39,9 +39,10 @@ function DialogTitle({
   ...props
 }: React.HTMLAttributes<HTMLHeadingElement>) {
   return (
-    <RadixDialog.Title asChild>
-      <h2 className={cn("text-title text-label", className)} {...props} />
-    </RadixDialog.Title>
+    <BaseDialog.Title
+      className={cn("text-title text-label", className)}
+      {...props}
+    />
   );
 }
 
@@ -51,16 +52,14 @@ function DialogDescription({
   ...props
 }: React.HTMLAttributes<HTMLParagraphElement> & { visuallyHidden?: boolean }) {
   return (
-    <RadixDialog.Description asChild>
-      <p
-        className={cn(
-          "text-body text-label-secondary",
-          visuallyHidden && "sr-only",
-          className,
-        )}
-        {...props}
-      />
-    </RadixDialog.Description>
+    <BaseDialog.Description
+      className={cn(
+        "text-body text-label-secondary",
+        visuallyHidden && "sr-only",
+        className,
+      )}
+      {...props}
+    />
   );
 }
 
@@ -106,43 +105,45 @@ const DialogImpl = ({
   open,
   onOpenChange,
   onClosed,
-  onOpenAutoFocus,
+  initialFocus,
   children,
   className,
   size = "medium",
 }: DialogProps) => {
   return (
-    <RadixDialog.Root open={open} onOpenChange={onOpenChange}>
-      <RadixDialog.Portal>
-        <RadixDialog.Overlay className="fixed inset-0 z-50 bg-surface-scrim backdrop-blur-xs data-[state=open]:animate-[dialog-overlay-in_150ms_ease-out] data-[state=closed]:animate-[dialog-overlay-out_100ms_ease-in]" />
-        <RadixDialog.Content
-          onOpenAutoFocus={onOpenAutoFocus}
-          onAnimationEnd={(e) => {
-            if (
-              e.target === e.currentTarget &&
-              e.currentTarget.dataset.state === "closed"
-            ) {
-              onClosed?.();
-            }
-          }}
+    <BaseDialog.Root
+      open={open}
+      onOpenChange={onOpenChange}
+      onOpenChangeComplete={(isOpen) => {
+        // Runs before Base UI returns focus, which it does in a microtask
+        // after this; the timeout lets onClosed take focus and keep it.
+        if (!isOpen && onClosed !== undefined) setTimeout(onClosed, 0);
+      }}
+    >
+      <BaseDialog.Portal>
+        <BaseDialog.Backdrop className="fixed inset-0 z-50 bg-surface-scrim backdrop-blur-xs data-open:animate-[dialog-overlay-in_150ms_ease-out] data-closed:animate-[dialog-overlay-out_100ms_ease-in]" />
+        <BaseDialog.Popup
+          initialFocus={initialFocus}
           className={cn(
-            "fixed top-1/2 left-1/2 z-50 flex max-h-[90vh] max-w-[calc(100vw-32px)] -translate-1/2 flex-col overflow-y-auto rounded-xl border border-separator-secondary bg-surface-dialog p-6 dialog-shadow focus:outline-none data-[state=open]:animate-[dialog-content-in_150ms_ease-out] data-[state=closed]:animate-[dialog-content-out_100ms_ease-in]",
+            "fixed top-1/2 left-1/2 z-50 flex max-h-[90vh] max-w-[calc(100vw-32px)] -translate-1/2 flex-col overflow-y-auto rounded-xl border border-separator-secondary bg-surface-dialog p-6 dialog-shadow focus:outline-none data-open:animate-[dialog-content-in_150ms_ease-out] data-closed:animate-[dialog-content-out_100ms_ease-in]",
             sizeClass[size],
             className,
           )}
         >
-          <RadixDialog.Close asChild>
-            <IconButton
-              icon={X}
-              variant="subtle"
-              aria-label="Close"
-              className="absolute top-4 right-4"
-            />
-          </RadixDialog.Close>
+          <BaseDialog.Close
+            render={
+              <IconButton
+                icon={X}
+                variant="subtle"
+                aria-label="Close"
+                className="absolute top-4 right-4"
+              />
+            }
+          />
           {children}
-        </RadixDialog.Content>
-      </RadixDialog.Portal>
-    </RadixDialog.Root>
+        </BaseDialog.Popup>
+      </BaseDialog.Portal>
+    </BaseDialog.Root>
   );
 };
 

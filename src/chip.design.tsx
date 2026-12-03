@@ -328,7 +328,12 @@ export const Clickable = () => {
           <Chip onClick={() => setOpened("Edit author filter")}>
             Author: chong
           </Chip>
-          <Chip tone="warning" icon={History} onClick={() => {}} onRemove={() => {}}>
+          <Chip
+            tone="warning"
+            icon={History}
+            onClick={() => {}}
+            onRemove={() => {}}
+          >
             Review copy, Nov 13
           </Chip>
           <Chip tone="destructive" onClick={() => {}} onRemove={() => {}}>

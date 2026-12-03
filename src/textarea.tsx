@@ -4,10 +4,5 @@ export function Textarea({
   className,
   ...props
 }: React.ComponentProps<"textarea">) {
-  return (
-    <textarea
-      {...props}
-      className={cn("mosaic-textarea", className)}
-    />
-  );
+  return <textarea {...props} className={cn("mosaic-textarea", className)} />;
 }

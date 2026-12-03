@@ -32,9 +32,7 @@ export const Placements = () => (
         {SIDES.map((side) => (
           <div key={side}>
             <Popover>
-              <PopoverTrigger asChild>
-                <Button size="sm">Open</Button>
-              </PopoverTrigger>
+              <PopoverTrigger render={<Button size="sm">Open</Button>} />
               <PopoverContent side={side} align={align} className="w-56 p-3">
                 <p className="text-body text-label-secondary">
                   side {side}, align {align}
@@ -61,11 +59,13 @@ export const Controlled = () => {
           if (next) setDraft(limit);
         }}
       >
-        <PopoverTrigger asChild>
-          <Button icon={Settings2} dropdown>
-            Max steps: {limit}
-          </Button>
-        </PopoverTrigger>
+        <PopoverTrigger
+          render={
+            <Button icon={Settings2} dropdown>
+              Max steps: {limit}
+            </Button>
+          }
+        />
         <PopoverContent align="start" className="flex w-64 flex-col gap-3 p-3">
           <div className="flex flex-col gap-2">
             <Label htmlFor="popover-max-steps">Max steps per run</Label>
@@ -99,9 +99,7 @@ export const EdgeCases = () => (
     <Example label="tall content (scrolls within the available height)">
       <div>
         <Popover>
-          <PopoverTrigger asChild>
-            <Button size="sm">Run log</Button>
-          </PopoverTrigger>
+          <PopoverTrigger render={<Button size="sm">Run log</Button>} />
           <PopoverContent
             align="start"
             className="flex w-72 flex-col gap-2 p-3"
@@ -118,9 +116,7 @@ export const EdgeCases = () => (
     <Example label="no className (no width or padding of its own)">
       <div>
         <Popover>
-          <PopoverTrigger asChild>
-            <Button size="sm">Bare</Button>
-          </PopoverTrigger>
+          <PopoverTrigger render={<Button size="sm">Bare</Button>} />
           <PopoverContent align="start">
             <p className="text-body text-label-secondary">Unpadded content</p>
           </PopoverContent>
@@ -130,9 +126,7 @@ export const EdgeCases = () => (
     <Example label="long unbroken text in a fixed width">
       <div>
         <Popover>
-          <PopoverTrigger asChild>
-            <Button size="sm">Webhook</Button>
-          </PopoverTrigger>
+          <PopoverTrigger render={<Button size="sm">Webhook</Button>} />
           <PopoverContent align="start" className="w-64 p-3">
             <p className="text-body break-all text-label">
               https://hooks.sunnyday.dev/agents/pr-summarizer/runs/7f3a9c2e41b84d0f9a1e
@@ -155,14 +149,16 @@ function ScheduleRow() {
         </span>
       </div>
       <Popover>
-        <PopoverTrigger asChild>
-          <IconButton
-            icon={Clock}
-            variant="subtle"
-            title="Edit schedule"
-            aria-label="Edit schedule"
-          />
-        </PopoverTrigger>
+        <PopoverTrigger
+          render={
+            <IconButton
+              icon={Clock}
+              variant="subtle"
+              title="Edit schedule"
+              aria-label="Edit schedule"
+            />
+          }
+        />
         <PopoverContent side="left" align="start" className="w-64 p-3">
           <div className="flex flex-col gap-3">
             <div className="flex items-center justify-between">
@@ -198,11 +194,13 @@ function RunFilter() {
   const [selected, setSelected] = useState<string[]>(["Failed"]);
   return (
     <Popover>
-      <PopoverTrigger asChild>
-        <Button size="sm" icon={Filter} dropdown>
-          Status{selected.length > 0 ? ` (${selected.length})` : ""}
-        </Button>
-      </PopoverTrigger>
+      <PopoverTrigger
+        render={
+          <Button size="sm" icon={Filter} dropdown>
+            Status{selected.length > 0 ? ` (${selected.length})` : ""}
+          </Button>
+        }
+      />
       <PopoverContent align="start" className="flex w-52 flex-col gap-2 p-3">
         {STATUSES.map((status) => (
           <div key={status} className="flex items-center gap-2">

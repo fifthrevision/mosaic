@@ -1,5 +1,5 @@
-import * as TooltipPrimitive from "@radix-ui/react-tooltip";
-import { createContext, useContext, useState } from "react";
+import { Tooltip as BaseTooltip } from "@base-ui/react/tooltip";
+import { createContext, useContext, useId, useState } from "react";
 
 type CollisionPadding =
   number | Partial<Record<"top" | "right" | "bottom" | "left", number>>;
@@ -20,7 +20,7 @@ export function TooltipProvider({
 }) {
   const [announcement, setAnnouncement] = useState("");
   return (
-    <TooltipPrimitive.Provider delayDuration={delayDuration}>
+    <BaseTooltip.Provider delay={delayDuration}>
       <CollisionPaddingContext.Provider value={collisionPadding}>
         <AnnounceContext.Provider value={setAnnouncement}>
           {children}
@@ -29,7 +29,7 @@ export function TooltipProvider({
           </span>
         </AnnounceContext.Provider>
       </CollisionPaddingContext.Provider>
-    </TooltipPrimitive.Provider>
+    </BaseTooltip.Provider>
   );
 }
 
@@ -50,23 +50,42 @@ export function Tooltip({
   align?: "start" | "center" | "end";
   /** `true` holds it open, `false` keeps it shut, `undefined` opens on hover. */
   open?: boolean;
-  children: React.ReactNode;
+  children: React.ReactElement;
 }) {
   const collisionPadding = useContext(CollisionPaddingContext);
+  const popupId = useId();
+  const [isOpenFromInteraction, setIsOpenFromInteraction] = useState(false);
+  const isOpen = open ?? isOpenFromInteraction;
+  const triggerLabel = (children.props as { "aria-label"?: unknown })[
+    "aria-label"
+  ];
+  // Base UI never links the popup to its trigger for assistive technology.
+  const describesTrigger = isOpen && content !== triggerLabel;
   return (
-    <TooltipPrimitive.Root open={open}>
-      <TooltipPrimitive.Trigger asChild>{children}</TooltipPrimitive.Trigger>
-      <TooltipPrimitive.Portal>
-        <TooltipPrimitive.Content
+    <BaseTooltip.Root open={open} onOpenChange={setIsOpenFromInteraction}>
+      <BaseTooltip.Trigger
+        aria-describedby={describesTrigger ? popupId : undefined}
+        render={children}
+      />
+      <BaseTooltip.Portal>
+        <BaseTooltip.Positioner
           side={side}
           align={align}
           sideOffset={6}
           collisionPadding={collisionPadding}
-          className="z-50 max-w-64 rounded-sm border border-separator-primary-translucent glass-surface px-2 py-1 text-caption text-label select-none overlay-shadow data-[state=delayed-open]:animate-[menu-in_150ms_ease-out] data-[state=closed]:animate-[menu-out_100ms_ease-in]"
+          className="z-50"
         >
-          {content}
-        </TooltipPrimitive.Content>
-      </TooltipPrimitive.Portal>
-    </TooltipPrimitive.Root>
+          {/* data-instant is set when the tooltip opens from focus or from
+              an adjacent tooltip within the provider's timeout. */}
+          <BaseTooltip.Popup
+            id={popupId}
+            role="tooltip"
+            className="max-w-64 rounded-sm border border-separator-primary-translucent glass-surface px-2 py-1 text-caption text-label select-none overlay-shadow data-open:not-data-instant:animate-[menu-in_150ms_ease-out] data-closed:animate-[menu-out_100ms_ease-in]"
+          >
+            {content}
+          </BaseTooltip.Popup>
+        </BaseTooltip.Positioner>
+      </BaseTooltip.Portal>
+    </BaseTooltip.Root>
   );
 }

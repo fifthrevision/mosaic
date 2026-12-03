@@ -104,9 +104,7 @@ function designMeta(): Plugin {
 }
 
 function dtgCli() {
-  return createRequire(import.meta.url).resolve(
-    "@fifthrevision/dtg/cli",
-  );
+  return createRequire(import.meta.url).resolve("@fifthrevision/dtg/cli");
 }
 
 function freePort(): Promise<number> {

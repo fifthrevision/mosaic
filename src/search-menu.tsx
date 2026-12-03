@@ -1,12 +1,8 @@
-import * as Popover from "@radix-ui/react-popover";
-import { Command, defaultFilter } from "cmdk";
-import { createContext, useContext, useState } from "react";
+import { Autocomplete } from "@base-ui/react/autocomplete";
+import { Popover as BasePopover } from "@base-ui/react/popover";
+import { createContext, useContext } from "react";
 import { cn } from "./cn";
-import {
-  RowRegistryProvider,
-  useCommandHighlight,
-  useRegisteredRow,
-} from "./command-highlight";
+import { commandScore } from "./command-score";
 
 const CloseSearchMenuContext = createContext<() => void>(() => {});
 
@@ -15,82 +11,78 @@ export function SearchMenu({
   open,
   onOpenChange,
   placeholder = "Search…",
+  search,
+  onSearchChange,
+  values,
   onHighlightChange,
   align = "start",
   className,
   children,
 }: {
-  trigger: React.ReactNode;
+  trigger: React.ReactElement;
   open: boolean;
   onOpenChange: (open: boolean) => void;
   placeholder?: string;
+  search: string;
+  onSearchChange: (search: string) => void;
+  /** Every row's value, in the order the rows render. A row missing from it,
+   * or out of order, is highlighted wrongly without an error. */
+  values: readonly string[];
   onHighlightChange?: (value: string) => void;
   align?: "start" | "center" | "end";
   className?: string;
-  children: (search: string) => React.ReactNode;
+  children: React.ReactNode;
 }) {
   return (
-    <Popover.Root open={open} onOpenChange={onOpenChange}>
-      <Popover.Trigger asChild>{trigger}</Popover.Trigger>
-      <Popover.Portal>
-        <Popover.Content
+    <BasePopover.Root open={open} onOpenChange={onOpenChange}>
+      <BasePopover.Trigger render={trigger} />
+      <BasePopover.Portal>
+        <BasePopover.Positioner
           align={align}
           sideOffset={4}
           collisionPadding={8}
-          className={cn(
-            "z-50 min-w-50 rounded-md border border-separator-secondary menu-surface p-1 overlay-shadow origin-(--radix-popover-content-transform-origin) data-[state=open]:animate-[menu-in_150ms_ease-out] data-[state=closed]:animate-[menu-out_100ms_ease-in]",
-            className,
-          )}
+          // Base UI's default moves a popup that fits neither above nor below
+          // to the left or right; this keeps it on the axis.
+          collisionAvoidance={{ fallbackAxisSide: "none" }}
+          className="z-50"
         >
-          <CloseSearchMenuContext.Provider value={() => onOpenChange(false)}>
-            <SearchMenuCommand
-              placeholder={placeholder}
-              onHighlightChange={onHighlightChange}
-            >
-              {children}
-            </SearchMenuCommand>
-          </CloseSearchMenuContext.Provider>
-        </Popover.Content>
-      </Popover.Portal>
-    </Popover.Root>
-  );
-}
-
-// Mounted only while the menu is open, so the search and highlight start
-// fresh each time it opens.
-function SearchMenuCommand({
-  placeholder,
-  onHighlightChange,
-  children,
-}: {
-  placeholder: string;
-  onHighlightChange?: (value: string) => void;
-  children: (search: string) => React.ReactNode;
-}) {
-  const [search, setSearch] = useState("");
-  const { highlighted, highlight, registerRow } =
-    useCommandHighlight(onHighlightChange);
-
-  return (
-    <Command
-      label={placeholder}
-      shouldFilter={false}
-      value={highlighted}
-      onValueChange={highlight}
-      className="flex flex-col gap-1"
-    >
-      <Command.Input
-        value={search}
-        onValueChange={setSearch}
-        placeholder={placeholder}
-        className="h-8 w-full rounded-sm border border-separator-secondary bg-surface-input px-2 text-body font-medium text-label placeholder:text-label-tertiary placeholder:font-regular outline-none focus:border-separator-input-focus"
-      />
-      <Command.List className="max-h-80 overflow-y-auto">
-        <RowRegistryProvider value={registerRow}>
-          {children(search)}
-        </RowRegistryProvider>
-      </Command.List>
-    </Command>
+          <BasePopover.Popup
+            className={cn(
+              "min-w-50 rounded-md border border-separator-secondary menu-surface p-1 overlay-shadow origin-(--transform-origin) outline-none data-open:animate-[menu-in_150ms_ease-out] data-closed:animate-[menu-out_100ms_ease-in]",
+              className,
+            )}
+          >
+            <CloseSearchMenuContext.Provider value={() => onOpenChange(false)}>
+              <Autocomplete.Root
+                inline
+                open
+                mode="none"
+                autoHighlight="always"
+                keepHighlight
+                loopFocus={false}
+                filteredItems={values}
+                value={search}
+                onValueChange={onSearchChange}
+                onItemHighlighted={(value: string | undefined) =>
+                  onHighlightChange?.(value ?? "")
+                }
+              >
+                <div className="flex flex-col gap-1">
+                  <Autocomplete.Input
+                    aria-label={placeholder}
+                    placeholder={placeholder}
+                    className="h-8 w-full rounded-sm border border-separator-secondary bg-surface-input px-2 text-body font-medium text-label placeholder:text-label-tertiary placeholder:font-regular outline-none focus:border-separator-input-focus"
+                  />
+                  <Autocomplete.List className="max-h-80 overflow-y-auto">
+                    {children}
+                  </Autocomplete.List>
+                </div>
+              </Autocomplete.Root>
+            </CloseSearchMenuContext.Provider>
+          </BasePopover.Popup>
+        </BasePopover.Positioner>
+      </BasePopover.Portal>
+    </BasePopover.Root>
   );
 }
 
@@ -106,20 +98,18 @@ export function SearchMenuItem({
   children: React.ReactNode;
 }) {
   const close = useContext(CloseSearchMenuContext);
-  const rowRef = useRegisteredRow(value, disabled ?? false);
   return (
-    <Command.Item
-      ref={rowRef}
+    <Autocomplete.Item
       value={value}
       disabled={disabled}
-      onSelect={() => {
+      onClick={() => {
         onSelect();
         close();
       }}
-      className="flex h-8 items-center gap-2 rounded-sm px-2 text-body text-label outline-none select-none cursor-default data-[selected=true]:bg-state-hover data-[disabled=true]:opacity-50 data-[disabled=true]:pointer-events-none"
+      className="flex h-8 items-center gap-2 rounded-sm px-2 text-body text-label outline-none select-none cursor-default data-highlighted:bg-state-hover data-disabled:opacity-50 data-disabled:pointer-events-none"
     >
       {children}
-    </Command.Item>
+    </Autocomplete.Item>
   );
 }
 
@@ -139,7 +129,7 @@ export function rankBySearch<T>(
   const needle = search.trim();
   if (needle === "") return [...items];
   return items
-    .map((item) => ({ item, score: defaultFilter(text(item), needle) }))
+    .map((item) => ({ item, score: commandScore(text(item), needle) }))
     .filter(({ score }) => score > 0)
     .sort((a, b) => b.score - a.score)
     .map(({ item }) => item);

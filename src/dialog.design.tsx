@@ -240,11 +240,13 @@ function RunWithInputsDialog() {
           </div>
         </Dialog.Body>
         <Dialog.Actions>
-          <DialogClose asChild>
-            <Button variant="primary" icon={Play}>
-              Start run
-            </Button>
-          </DialogClose>
+          <DialogClose
+            render={
+              <Button variant="primary" icon={Play}>
+                Start run
+              </Button>
+            }
+          />
         </Dialog.Actions>
       </Dialog>
     </>

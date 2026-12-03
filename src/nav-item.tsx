@@ -1,10 +1,7 @@
-import { Slot, Slottable } from "@radix-ui/react-slot";
+import { useRender } from "@base-ui/react/use-render";
 import {
-  cloneElement,
-  isValidElement,
   type AnchorHTMLAttributes,
   type ComponentType,
-  type ReactElement,
   type ReactNode,
 } from "react";
 import { cn } from "./cn";
@@ -26,20 +23,21 @@ const activeClass = {
 
 type Element =
   | ({
-      asChild?: false;
       href: string;
+      render?: undefined;
     } & AnchorHTMLAttributes<HTMLAnchorElement>)
-  | { asChild: true; href?: undefined };
+  | { render: useRender.RenderProp; href?: undefined };
 
-// With asChild the row is the child element (a router link, a button), which
-// receives the classes and aria-current, so it has to spread unknown props and
-// forward its ref, or the row silently loses its look.
+// With render the row is the rendered element (a router link, a button), which
+// receives the classes, aria-current and the icon and label as children, so it
+// has to spread unknown props and forward its ref, and must not have children
+// of its own, or the row silently loses its look or its content.
 export function NavItem({
   active = false,
   variant = "default",
   size = "md",
   icon: Icon,
-  asChild = false,
+  render,
   className,
   children,
   ...props
@@ -51,51 +49,43 @@ export function NavItem({
   className?: string;
   children: ReactNode;
 }) {
-  const Row = asChild ? Slot : "a";
   const { row, iconPx, gapPx } = sizeConfig[size];
-  // With asChild the label lives inside the child element, so that is where
-  // the text is read from and put back.
-  const child =
-    asChild && isValidElement<{ children?: ReactNode }>(children)
-      ? children
-      : null;
-  const content = child ? child.props.children : children;
-  const label =
-    typeof content === "string" ? (
-      <ScrollingText
-        leadingGapPx={Icon ? gapPx : PADDING_PX}
-        trailingGapPx={PADDING_PX}
-      >
-        {content}
-      </ScrollingText>
-    ) : (
-      content
-    );
-  const body: ReactNode = child
-    ? cloneElement(child as ReactElement, undefined, label)
-    : label;
-  return (
-    <Row
-      aria-current={active ? "page" : undefined}
-      className={cn(
+  return useRender({
+    defaultTagName: "a",
+    render,
+    props: {
+      "aria-current": active ? "page" : undefined,
+      ...props,
+      className: cn(
         "group/scrolling-text mosaic-nav-item",
         row,
         active && activeClass[variant],
         className,
-      )}
-      {...props}
-    >
-      {Icon && (
-        <Icon
-          width={iconPx}
-          height={iconPx}
-          className={cn(
-            "shrink-0",
-            active ? "text-theme-primary" : "text-shape-secondary",
+      ),
+      children: (
+        <>
+          {Icon && (
+            <Icon
+              width={iconPx}
+              height={iconPx}
+              className={cn(
+                "shrink-0",
+                active ? "text-theme-primary" : "text-shape-secondary",
+              )}
+            />
           )}
-        />
-      )}
-      <Slottable>{body}</Slottable>
-    </Row>
-  );
+          {typeof children === "string" ? (
+            <ScrollingText
+              leadingGapPx={Icon ? gapPx : PADDING_PX}
+              trailingGapPx={PADDING_PX}
+            >
+              {children}
+            </ScrollingText>
+          ) : (
+            children
+          )}
+        </>
+      ),
+    },
+  });
 }

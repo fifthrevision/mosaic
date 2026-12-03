@@ -8,10 +8,7 @@ export function Select({
 }: React.SelectHTMLAttributes<HTMLSelectElement>) {
   return (
     <div className="relative w-full">
-      <select
-        {...props}
-        className={cn("mosaic-select", className)}
-      >
+      <select {...props} className={cn("mosaic-select", className)}>
         {children}
       </select>
       <ChevronDown

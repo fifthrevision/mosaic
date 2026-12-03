@@ -32,7 +32,7 @@ export const States = () => (
       <div key={label} className="contents">
         <ColumnLabel>{label}</ColumnLabel>
         <WorkspaceControl name={name} />
-        <WorkspaceControl name={name} data-state="open" />
+        <WorkspaceControl name={name} data-pressed />
         <WorkspaceControl name={name} disabled />
       </div>
     ))}

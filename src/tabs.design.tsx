@@ -15,7 +15,7 @@ export const meta = {
   title: "Tabs",
   group: "Navigation",
   description:
-    "Pill-style in-page tabs (Radix under the hood), with optional icons and close buttons",
+    "Pill-style in-page tabs (Base UI under the hood), with optional icons and close buttons",
 };
 
 const SIZES = ["md", "sm"] as const;

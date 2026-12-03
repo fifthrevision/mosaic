@@ -43,6 +43,12 @@ export function Combobox({
   className,
 }: ComboboxProps) {
   const [open, setOpen] = useState(false);
+  const [search, setSearch] = useState("");
+  const visible = rankBySearch(
+    options,
+    search,
+    (option) => `${option.label} ${option.value}`,
+  );
 
   const selected = options.find((o) => o.value === value);
   const triggerLabel = loading ? "Loading…" : (selected?.label ?? placeholder);
@@ -50,9 +56,15 @@ export function Combobox({
   return (
     <SearchMenu
       open={open}
-      onOpenChange={setOpen}
+      onOpenChange={(isOpen) => {
+        if (isOpen) setSearch("");
+        setOpen(isOpen);
+      }}
       placeholder={searchPlaceholder}
-      className="w-(--radix-popover-trigger-width)"
+      search={search}
+      onSearchChange={setSearch}
+      values={visible.map((option) => option.value)}
+      className="w-(--anchor-width)"
       trigger={
         <button
           id={id}
@@ -75,15 +87,10 @@ export function Combobox({
         </button>
       }
     >
-      {(search) => {
-        const visible = rankBySearch(
-          options,
-          search,
-          (option) => `${option.label} ${option.value}`,
-        );
-        if (visible.length === 0)
-          return <SearchMenuMessage>{emptyMessage}</SearchMenuMessage>;
-        return visible.map((option) => (
+      {visible.length === 0 ? (
+        <SearchMenuMessage>{emptyMessage}</SearchMenuMessage>
+      ) : (
+        visible.map((option) => (
           <SearchMenuItem
             key={option.value}
             value={option.value}
@@ -104,8 +111,8 @@ export function Combobox({
               </span>
             ) : null}
           </SearchMenuItem>
-        ));
-      }}
+        ))
+      )}
     </SearchMenu>
   );
 }

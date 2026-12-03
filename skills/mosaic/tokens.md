@@ -48,7 +48,7 @@ card or a card region even if `shell` happens to look right.
 | Token                    | Use                                                             |
 | ------------------------ | --------------------------------------------------------------- |
 | `bg-state-hover`         | Hover on flat things: rows, nav items, subtle buttons, menu items |
-| `bg-state-active`        | Pressed or open: `active:` and `data-[state=open]:`             |
+| `bg-state-active`        | Pressed or open: `active:` and `data-pressed:` (a `Menu` or `Popover` trigger while open) |
 | `bg-state-destination`   | Where you are: the current tab, segment, or place in the navigation |
 | `bg-state-selected`      | What you picked: one item out of a collection, such as a list or table row |
 

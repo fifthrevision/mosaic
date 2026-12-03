@@ -40,20 +40,48 @@ function SymbolRow({ symbol }: { symbol: CodeSymbol }) {
   );
 }
 
+function SymbolRows({
+  symbols,
+  onPick,
+}: {
+  symbols: CodeSymbol[];
+  onPick: (name: string) => void;
+}) {
+  if (symbols.length === 0)
+    return <SearchMenuMessage>No matches</SearchMenuMessage>;
+  return symbols.map((symbol) => (
+    <SearchMenuItem
+      key={symbol.name}
+      value={symbol.name}
+      onSelect={() => onPick(symbol.name)}
+    >
+      <SymbolRow symbol={symbol} />
+    </SearchMenuItem>
+  ));
+}
+
 function SymbolMenu({
   filter,
 }: {
   filter: (symbols: CodeSymbol[], search: string) => CodeSymbol[];
 }) {
   const [open, setOpen] = useState(false);
+  const [search, setSearch] = useState("");
   const [highlighted, setHighlighted] = useState("");
   const [picked, setPicked] = useState("");
+  const visible = filter(SYMBOLS, search);
   return (
     <div className="flex flex-col items-start gap-2">
       <SearchMenu
         open={open}
-        onOpenChange={setOpen}
+        onOpenChange={(isOpen) => {
+          if (isOpen) setSearch("");
+          setOpen(isOpen);
+        }}
         placeholder="Go to symbol…"
+        search={search}
+        onSearchChange={setSearch}
+        values={visible.map((symbol) => symbol.name)}
         onHighlightChange={setHighlighted}
         className="w-80"
         trigger={
@@ -62,20 +90,7 @@ function SymbolMenu({
           </Button>
         }
       >
-        {(search) => {
-          const visible = filter(SYMBOLS, search);
-          if (visible.length === 0)
-            return <SearchMenuMessage>No matches</SearchMenuMessage>;
-          return visible.map((symbol) => (
-            <SearchMenuItem
-              key={symbol.name}
-              value={symbol.name}
-              onSelect={() => setPicked(symbol.name)}
-            >
-              <SymbolRow symbol={symbol} />
-            </SearchMenuItem>
-          ));
-        }}
+        <SymbolRows symbols={visible} onPick={setPicked} />
       </SearchMenu>
       <span className="text-subhead text-label-secondary">
         highlighted: {highlighted || "—"} · picked: {picked || "—"}
@@ -105,10 +120,14 @@ export const Filtering = () => (
 
 function MessageMenu({ label, message }: { label: string; message: string }) {
   const [open, setOpen] = useState(false);
+  const [search, setSearch] = useState("");
   return (
     <SearchMenu
       open={open}
       onOpenChange={setOpen}
+      search={search}
+      onSearchChange={setSearch}
+      values={[]}
       className="w-80"
       trigger={
         <Button variant="subtle" size="sm" dropdown>
@@ -116,7 +135,7 @@ function MessageMenu({ label, message }: { label: string; message: string }) {
         </Button>
       }
     >
-      {() => <SearchMenuMessage>{message}</SearchMenuMessage>}
+      <SearchMenuMessage>{message}</SearchMenuMessage>
     </SearchMenu>
   );
 }
@@ -134,13 +153,7 @@ type SymbolResults =
 
 // Earlier results stay up until the next ones arrive, so the list doesn't
 // blank on every keystroke.
-function AsyncSymbols({
-  search,
-  onPick,
-}: {
-  search: string;
-  onPick: (name: string) => void;
-}) {
+function useAsyncSymbols(search: string) {
   const [results, setResults] = useState<SymbolResults>({
     status: "searching",
   });
@@ -150,31 +163,30 @@ function AsyncSymbols({
     }, 300);
     return () => clearTimeout(timer);
   }, [search]);
-  if (results.status === "searching")
-    return <SearchMenuMessage>Searching…</SearchMenuMessage>;
-  if (results.symbols.length === 0)
-    return <SearchMenuMessage>No matches</SearchMenuMessage>;
-  return results.symbols.map((symbol) => (
-    <SearchMenuItem
-      key={symbol.name}
-      value={symbol.name}
-      onSelect={() => onPick(symbol.name)}
-    >
-      <SymbolRow symbol={symbol} />
-    </SearchMenuItem>
-  ));
+  return results;
 }
 
 export const AsyncResults = () => {
   const [open, setOpen] = useState(false);
+  const [search, setSearch] = useState("");
+  const [highlighted, setHighlighted] = useState("");
   const [picked, setPicked] = useState("");
+  const results = useAsyncSymbols(search);
+  const symbols = results.status === "loaded" ? results.symbols : [];
   return (
     <Example label="results arrive 300 ms after typing; Enter picks the first new row">
       <div className="flex flex-col items-start gap-2">
         <SearchMenu
           open={open}
-          onOpenChange={setOpen}
+          onOpenChange={(isOpen) => {
+            if (isOpen) setSearch("");
+            setOpen(isOpen);
+          }}
           placeholder="Go to symbol…"
+          search={search}
+          onSearchChange={setSearch}
+          values={symbols.map((symbol) => symbol.name)}
+          onHighlightChange={setHighlighted}
           className="w-80"
           trigger={
             <Button icon={Braces} variant="subtle" size="sm" dropdown>
@@ -182,10 +194,56 @@ export const AsyncResults = () => {
             </Button>
           }
         >
-          {(search) => <AsyncSymbols search={search} onPick={setPicked} />}
+          {results.status === "searching" ? (
+            <SearchMenuMessage>Searching…</SearchMenuMessage>
+          ) : (
+            <SymbolRows symbols={symbols} onPick={setPicked} />
+          )}
         </SearchMenu>
         <span className="text-subhead text-label-secondary">
-          picked: {picked || "—"}
+          highlighted: {highlighted || "—"} · picked: {picked || "—"}
+        </span>
+      </div>
+    </Example>
+  );
+};
+
+const MANY_SYMBOLS: CodeSymbol[] = Array.from({ length: 100 }, (_, i) => ({
+  name: `${["parse", "render", "format", "resolve", "load"][i % 5]}Symbol${i}`,
+  line: i * 10 + 1,
+}));
+
+export const LongList = () => {
+  const [open, setOpen] = useState(false);
+  const [search, setSearch] = useState("");
+  const [highlighted, setHighlighted] = useState("");
+  const [picked, setPicked] = useState("");
+  const visible = byFuzzyRank(MANY_SYMBOLS, search);
+  return (
+    <Example label="100 rows; arrow down, then type to filter">
+      <div className="flex flex-col items-start gap-2">
+        <SearchMenu
+          open={open}
+          onOpenChange={(isOpen) => {
+            if (isOpen) setSearch("");
+            setOpen(isOpen);
+          }}
+          placeholder="Go to symbol…"
+          search={search}
+          onSearchChange={setSearch}
+          values={visible.map((symbol) => symbol.name)}
+          onHighlightChange={setHighlighted}
+          className="w-80"
+          trigger={
+            <Button icon={Braces} variant="subtle" size="sm" dropdown>
+              {MANY_SYMBOLS.length} symbols
+            </Button>
+          }
+        >
+          <SymbolRows symbols={visible} onPick={setPicked} />
+        </SearchMenu>
+        <span className="text-subhead text-label-secondary">
+          highlighted: {highlighted || "—"} · picked: {picked || "—"}
         </span>
       </div>
     </Example>

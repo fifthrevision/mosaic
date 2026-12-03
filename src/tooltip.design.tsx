@@ -98,7 +98,12 @@ export const EdgeCases = () => (
             tabIndex={0}
             className="inline-flex focus-visible:control-focus-ring"
           >
-            <Button size="sm" icon={Play} disabled>
+            <Button
+              size="sm"
+              icon={Play}
+              disabled
+              className="pointer-events-none"
+            >
               Run
             </Button>
           </span>

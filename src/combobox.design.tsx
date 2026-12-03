@@ -121,6 +121,23 @@ export const EdgeCases = () => (
   </div>
 );
 
+export const Labelled = () => {
+  const [branch, setBranch] = useState("main");
+  return (
+    <Example label="id on the trigger, Label htmlFor points at it">
+      <div className="flex w-80 flex-col gap-1.5">
+        <Label htmlFor="combobox-labelled-branch">Branch</Label>
+        <Combobox
+          id="combobox-labelled-branch"
+          value={branch}
+          onValueChange={setBranch}
+          options={BRANCHES}
+        />
+      </div>
+    </Example>
+  );
+};
+
 export const InContext = () => {
   const [branch, setBranch] = useState("main");
   const [agent, setAgent] = useState("");

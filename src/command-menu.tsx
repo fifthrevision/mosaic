@@ -1,12 +1,7 @@
-import * as RadixDialog from "@radix-ui/react-dialog";
-import { Command } from "cmdk";
-import { createContext, useContext, useRef, useState } from "react";
+import { Autocomplete } from "@base-ui/react/autocomplete";
+import { Dialog as BaseDialog } from "@base-ui/react/dialog";
+import { createContext, useContext, useRef } from "react";
 import { cn } from "./cn";
-import {
-  RowRegistryProvider,
-  useCommandHighlight,
-  useRegisteredRow,
-} from "./command-highlight";
 import { Shortcut } from "./shortcut";
 import type { UIIcon } from "./ui-icon";
 
@@ -17,7 +12,9 @@ export function CommandMenu({
   onOpenChange,
   label,
   placeholder = "Search…",
-  initialSearch = "",
+  search,
+  onSearchChange,
+  values,
   onHighlightChange,
   onClosed,
   className,
@@ -27,34 +24,39 @@ export function CommandMenu({
   onOpenChange: (open: boolean) => void;
   label: string;
   placeholder?: string;
-  initialSearch?: string;
+  search: string;
+  onSearchChange: (search: string) => void;
+  /** Every row's value, in the order the rows render. A row missing from it,
+   * or out of order, is highlighted wrongly without an error. */
+  values: readonly string[];
   onHighlightChange?: (value: string) => void;
   onClosed?: () => void;
   className?: string;
-  children: (search: string) => React.ReactNode;
+  children: React.ReactNode;
 }) {
   const inputRef = useRef<HTMLInputElement>(null);
   return (
-    <RadixDialog.Root open={open} onOpenChange={onOpenChange}>
-      <RadixDialog.Portal>
-        <RadixDialog.Content
-          aria-describedby={undefined}
-          // Radix focuses with the text selected, which would make the first
-          // keystroke replace an initial search such as a ">" prefix.
-          onOpenAutoFocus={(event) => {
-            event.preventDefault();
+    <BaseDialog.Root
+      open={open}
+      onOpenChange={onOpenChange}
+      onOpenChangeComplete={(isOpen) => {
+        // Runs before Base UI returns focus, which it does in a microtask
+        // after this; the timeout lets onClosed take focus and keep it.
+        if (!isOpen && onClosed !== undefined) setTimeout(onClosed, 0);
+      }}
+    >
+      <BaseDialog.Portal>
+        <BaseDialog.Popup
+          // Places the caret after an initial search such as a ">" prefix,
+          // so the first keystroke does not replace it.
+          initialFocus={() => {
             const input = inputRef.current;
-            if (input === null) return;
-            input.focus();
+            if (input === null) return true;
             input.setSelectionRange(input.value.length, input.value.length);
-          }}
-          // Radix returns focus right after this event, so a later task is
-          // the first moment work started here can take focus and keep it.
-          onCloseAutoFocus={() => {
-            if (onClosed !== undefined) setTimeout(onClosed, 0);
+            return input;
           }}
           className={cn(
-            "fixed top-20 left-1/2 z-50 w-dialog-medium max-w-[calc(100vw-32px)] -translate-x-1/2 overflow-hidden rounded-xl border border-separator-primary-translucent glass-surface command-shadow origin-top focus:outline-none data-[state=open]:animate-[menu-in_150ms_ease-out] data-[state=closed]:animate-[menu-out_100ms_ease-in]",
+            "fixed top-20 left-1/2 z-50 w-dialog-medium max-w-[calc(100vw-32px)] -translate-x-1/2 overflow-hidden rounded-xl border border-separator-primary-translucent glass-surface command-shadow origin-top focus:outline-none data-open:animate-[menu-in_150ms_ease-out] data-closed:animate-[menu-out_100ms_ease-in]",
             className,
           )}
         >
@@ -62,66 +64,36 @@ export function CommandMenu({
             aria-hidden
             className="pointer-events-none absolute inset-x-0 top-0 h-0.5 bg-[radial-gradient(ellipse_50%_100%_at_50%_0,white,transparent)] dark:opacity-60"
           />
-          <RadixDialog.Title className="sr-only">{label}</RadixDialog.Title>
+          <BaseDialog.Title className="sr-only">{label}</BaseDialog.Title>
           <CloseCommandMenuContext.Provider value={() => onOpenChange(false)}>
-            <CommandMenuCommand
-              label={label}
-              placeholder={placeholder}
-              initialSearch={initialSearch}
-              inputRef={inputRef}
-              onHighlightChange={onHighlightChange}
+            <Autocomplete.Root
+              inline
+              open
+              mode="none"
+              autoHighlight="always"
+              keepHighlight
+              loopFocus={false}
+              filteredItems={values}
+              value={search}
+              onValueChange={onSearchChange}
+              onItemHighlighted={(value: string | undefined) =>
+                onHighlightChange?.(value ?? "")
+              }
             >
-              {children}
-            </CommandMenuCommand>
+              <Autocomplete.Input
+                ref={inputRef}
+                aria-label={label}
+                placeholder={placeholder}
+                className="h-13 w-full bg-transparent px-4 text-title font-regular text-label placeholder:text-label-tertiary outline-none"
+              />
+              <Autocomplete.List className="max-h-96 overflow-y-auto px-2 pb-2 empty:hidden">
+                {children}
+              </Autocomplete.List>
+            </Autocomplete.Root>
           </CloseCommandMenuContext.Provider>
-        </RadixDialog.Content>
-      </RadixDialog.Portal>
-    </RadixDialog.Root>
-  );
-}
-
-// Mounted only while the menu is open, so the search and highlight start
-// fresh each time it opens.
-function CommandMenuCommand({
-  label,
-  placeholder,
-  initialSearch,
-  inputRef,
-  onHighlightChange,
-  children,
-}: {
-  label: string;
-  placeholder: string;
-  initialSearch: string;
-  inputRef: React.RefObject<HTMLInputElement | null>;
-  onHighlightChange?: (value: string) => void;
-  children: (search: string) => React.ReactNode;
-}) {
-  const [search, setSearch] = useState(initialSearch);
-  const { highlighted, highlight, registerRow } =
-    useCommandHighlight(onHighlightChange);
-
-  return (
-    <Command
-      label={label}
-      shouldFilter={false}
-      value={highlighted}
-      onValueChange={highlight}
-      className="flex flex-col"
-    >
-      <Command.Input
-        ref={inputRef}
-        value={search}
-        onValueChange={setSearch}
-        placeholder={placeholder}
-        className="h-13 w-full bg-transparent px-4 text-title font-regular text-label placeholder:text-label-tertiary outline-none"
-      />
-      <Command.List className="max-h-96 overflow-y-auto px-2 pb-2 empty:hidden">
-        <RowRegistryProvider value={registerRow}>
-          {children(search)}
-        </RowRegistryProvider>
-      </Command.List>
-    </Command>
+        </BaseDialog.Popup>
+      </BaseDialog.Portal>
+    </BaseDialog.Root>
   );
 }
 
@@ -145,17 +117,15 @@ export function CommandMenuItem({
   shortcut?: readonly string[];
 }) {
   const close = useContext(CloseCommandMenuContext);
-  const rowRef = useRegisteredRow(value, disabled ?? false);
   return (
-    <Command.Item
-      ref={rowRef}
+    <Autocomplete.Item
       value={value}
       disabled={disabled}
-      onSelect={() => {
+      onClick={() => {
         onSelect();
         close();
       }}
-      className="flex min-h-9 items-center gap-3 rounded-md px-2 py-1.5 outline-none select-none cursor-default data-[selected=true]:bg-state-hover data-[disabled=true]:opacity-50 data-[disabled=true]:pointer-events-none"
+      className="flex min-h-9 items-center gap-3 rounded-md px-2 py-1.5 outline-none select-none cursor-default data-highlighted:bg-state-hover data-disabled:opacity-50 data-disabled:pointer-events-none"
     >
       {Icon && <Icon size={16} className="shrink-0 text-shape-secondary" />}
       <span className="flex min-w-0 flex-1 flex-col">
@@ -172,7 +142,7 @@ export function CommandMenuItem({
         </span>
       )}
       {shortcut !== undefined && <Shortcut keys={shortcut} />}
-    </Command.Item>
+    </Autocomplete.Item>
   );
 }
 

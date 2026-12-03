@@ -228,6 +228,7 @@ Gotchas:
 | A task with its own form or content         | `Dialog`                  |
 | A list of actions from a trigger            | `Menu`                    |
 | A searchable list opened by a shortcut      | `CommandMenu`             |
+| A searchable list from a trigger            | `SearchMenu`              |
 | A small anchored panel with controls        | `Popover`                 |
 | A hint on hover                             | `Tooltip` (or `title`)    |
 | Transient feedback after something happens  | `toast`                   |
@@ -269,20 +270,19 @@ animation, the place to reset form state. Build it from its parts:
   the primary action goes first. `Dialog.Actions.Secondary` pins its
   buttons to the left.
 - The close button, overlay click, and Escape all dismiss, so no Cancel
-  button is needed. `DialogClose` (`asChild`) makes another button close it.
-- `autoFocus` on a child is lost when the dialog opens from a `MenuItem`: the
-  menu's focus trap rejects it, and focus lands on the close button. Use
-  `onOpenAutoFocus` instead, with a ref to the element:
+  button is needed. `DialogClose` makes another button close it: pass the
+  button as `render`, with its label inside the element
+  (`<DialogClose render={<Button variant="primary">Start run</Button>} />`).
+- On open, focus goes to the first tabbable element, usually the close
+  button. To focus something else, pass `initialFocus` a ref to it, not
+  `autoFocus` on the child (the dialog places focus itself, so `autoFocus`
+  can be lost, for example when the dialog opens from a `MenuItem`).
+  `initialFocus` also takes `false` (focus nothing), or a function
+  `(openType) => element | boolean`. On close, focus returns to the element
+  that had it before the dialog opened.
 
   ```tsx
-  <Dialog
-    open={open}
-    onOpenChange={setOpen}
-    onOpenAutoFocus={(event) => {
-      event.preventDefault();
-      textareaRef.current?.focus();
-    }}
-  >
+  <Dialog open={open} onOpenChange={setOpen} initialFocus={textareaRef}>
   ```
 
 **`useConfirm` / `useAlert`** (`confirm-dialog`) need `ConfirmProvider`.
@@ -304,8 +304,10 @@ dismissed; use it for a statement with nothing to decide. Description
 newlines are kept. Opening a second dialog resolves the first as `false`.
 
 **`Menu`** (`menu`): `<Menu trigger={…} align>`, `align` defaulting to
-`"end"`. The trigger is one element that accepts a ref and props (`Button`,
-`IconButton`, a native `<button>`). Children:
+`"end"`. The trigger is a single element (not a fragment or text) that
+accepts a ref and props (`Button`, `IconButton`, a native `<button>`); the
+menu renders it as its trigger and adds its own props and handlers. To
+disable the trigger, pass `disabled` to `Menu`. Children:
 
 - `MenuItem`: `icon` (required), `onSelect`, `disabled`,
   `variant="destructive"`. Put destructive items last, after a
@@ -321,15 +323,51 @@ component.
 **`CommandMenu`** (`command-menu`): a search field over a list, floating at
 the top of the window with no backdrop. It has no trigger: the app opens it
 from a shortcut through `open` and `onOpenChange`. `label` names it for
-screen readers. The search starts as `initialSearch` (empty by default)
-each time it opens, so one menu can open in a mode its search prefix picks,
-such as `>` for commands. The caller
-filters and renders the rows from `children(search)` (`rankBySearch` from
-`search-menu` sorts by fuzzy match); `onHighlightChange` reports the
-highlighted row's `value`. `onClosed` runs once the menu has closed and
-focus has returned, so a row that starts something taking focus (a find bar,
-another dialog) should defer it to `onClosed` rather than doing it in
-`onSelect`.
+screen readers. The caller owns the search text and the rows: `search` and
+`onSearchChange` hold the text, and the children are the rows already
+filtered for it (`rankBySearch` from `search-menu` sorts by fuzzy match).
+`values` lists the `value` of every rendered row, in render order. The
+highlight keeps its position, not its row: typing moves it to the first row,
+and when the rows change without typing (polled or streamed results that
+prepend or reorder rows) it stays at the same index, which can now be a
+different row. `onHighlightChange` reports the highlighted row's `value`.
+`onClosed` runs once the menu has closed and focus has returned, so a row
+that starts something taking focus (a find bar, another dialog) should defer
+it to `onClosed` rather than doing it in `onSelect`.
+
+```tsx
+const [search, setSearch] = useState("");
+const visible = rankBySearch(files, search, (file) => file.title);
+
+<CommandMenu
+  open={open}
+  onOpenChange={setOpen}
+  label="Go to file"
+  search={search}
+  onSearchChange={setSearch}
+  values={visible.map((file) => file.path)}
+>
+  {visible.length === 0 ? (
+    <CommandMenuMessage>No matches</CommandMenuMessage>
+  ) : (
+    visible.map((file) => (
+      <CommandMenuItem
+        key={file.path}
+        value={file.path}
+        title={file.title}
+        onSelect={() => openFile(file.path)}
+      />
+    ))
+  )}
+</CommandMenu>;
+```
+
+- Set `search` when you open the menu: `""` for a fresh search, or a prefix
+  that picks a mode, such as `">"` for commands. The caret lands after it.
+- A row missing from `values`, or listed out of order, gets the wrong
+  highlight with no error. Build `values` from the same array you render.
+  With only a `CommandMenuMessage` showing, pass `[]`.
+- Disabled rows can take the keyboard highlight; Enter on one does nothing.
 
 - `CommandMenuItem`: `value`, `onSelect` (selecting closes the menu),
   `disabled`, and the row's parts, all but `title` optional: `icon`
@@ -338,17 +376,68 @@ another dialog) should defer it to `onClosed` rather than doing it in
   only the parts the row has; one or two lines follows from `subtitle`.
 - `CommandMenuMessage`: loading, empty, and error lines in place of rows.
 
+**`SearchMenu`** (`search-menu`): the same search-over-rows pattern as
+`CommandMenu`, as a dropdown from a trigger. `Combobox` is built on it; use
+`SearchMenu` directly when the rows aren't a value to pick (jump to a
+symbol, insert a variable). `trigger` is a single element that accepts a ref
+and props, as for `Menu`. It is controlled: `open`, `onOpenChange`, and
+`search`, `onSearchChange`, `values` as on `CommandMenu`, with the same
+rule that `values` lists every rendered row in order. `placeholder`,
+`onHighlightChange`, `align` (`start` default, `center`, `end`), and
+`className` for its width (`w-80`). Reset the search when it opens:
+
+```tsx
+<SearchMenu
+  trigger={<Button icon={Braces} variant="subtle" dropdown>Symbols</Button>}
+  open={open}
+  onOpenChange={(isOpen) => {
+    if (isOpen) setSearch("");
+    setOpen(isOpen);
+  }}
+  search={search}
+  onSearchChange={setSearch}
+  values={visible.map((symbol) => symbol.name)}
+>
+  {visible.map((symbol) => (
+    <SearchMenuItem
+      key={symbol.name}
+      value={symbol.name}
+      onSelect={() => jumpTo(symbol)}
+    >
+      {symbol.name}
+    </SearchMenuItem>
+  ))}
+</SearchMenu>
+```
+
+- `SearchMenuItem`: `value`, `onSelect` (selecting closes the menu),
+  `disabled`, and the row's content as children.
+- `SearchMenuMessage`: loading, empty, and error lines in place of rows.
+- `rankBySearch(items, search, (item) => text)` returns the items that match,
+  best first, or all of them in order for an empty search.
+
 **`Shortcut`** (`shortcut`): `keys` (`["⌘", "K"]`), one keycap each. The app
 passes the glyphs for its platform.
 
-**`Popover`** (`popover`): `Popover`, `PopoverTrigger` (`asChild`),
-`PopoverContent` (Radix content props: `side`, `align`, `sideOffset`). The
-content is a small window (canvas surface, `dialog-shadow`) with a border
-and radius but no width or padding: add them (`className="w-64 p-3"`). A
-list of choices is a `Menu` or `Combobox`, not a `Popover`.
+**`Popover`** (`popover`): `Popover` (`open`, `onOpenChange`, or
+uncontrolled), `PopoverTrigger`, `PopoverContent`. `PopoverTrigger` takes
+the button as `render`, with its label inside the element:
+`<PopoverTrigger render={<Button dropdown>Filters</Button>} />`.
+`PopoverContent` places itself with `side`, `align`, `sideOffset` (default
+4), `alignOffset`, and `collisionPadding` (default 8); its other props, such
+as `initialFocus`, go to the popup. The content is a small window (canvas
+surface, `dialog-shadow`) with a border and radius but no width or padding:
+add them (`className="w-64 p-3"`). It caps its height to the space
+available and scrolls. A list of choices is a `Menu` or `Combobox`, not a
+`Popover`.
 
 **`Tooltip`** (`tooltip`): `<Tooltip content side align>` wrapping one
-trigger element. On `Button` and `IconButton`, use `title` instead.
+trigger element, a single element (not a fragment or text) that accepts a
+ref and props. While open, its content is the trigger's accessible
+description, unless it is the same string as the trigger's `aria-label`. A
+disabled element fires no hover events: wrap it in a `<span tabIndex={0}>`
+as the trigger and give the element `pointer-events-none`. On `Button` and `IconButton`, use `title` instead;
+they do this for you.
 
 **`toast`** (`toaster`): `toast.success(…)`, `toast.error(…)`, `toast(…)`.
 Import it from `@fifthrevision/mosaic/toaster`, not `sonner`. For a
@@ -416,11 +505,11 @@ isn't clickable and doesn't hold user data or state. State is a `Status`.
 | Component           | Path                 | Use                                                                         |
 | ------------------- | -------------------- | --------------------------------------------------------------------------- |
 | `TextStack`         | `text-stack`         | Heading plus description (see [SKILL.md](SKILL.md#spacing))                          |
-| `Card`              | `card`               | Bordered container for a list, table, or panel in a page's text column; `asChild` around a link or button makes it clickable |
+| `Card`              | `card`               | Bordered container for a list, table, or panel in a page's text column; `render` a link or button to make it clickable |
 | `SectionHeader`     | `section-header`     | Group label above a list or card: `title`, optional `action`; collapsible with `open` / `onOpenChange` |
 | `SettingsSection`   | `settings`           | A group of settings: `title` (a `SectionHeader`), optional `description`, rows in a `Card`. See below |
 | `SettingsRow`       | `settings`           | One setting: `label`, `description`, `htmlFor`, `layout` `inline` / `stacked`, control or value as children |
-| `NavItem`           | `nav-item`           | Sidebar row: `href`, `active`, optional `icon`, `variant` `default` / `selection`, `size` `md` (32px, default) / `sm` (24px); `asChild` around your router link |
+| `NavItem`           | `nav-item`           | Sidebar row: `href`, `active`, optional `icon`, `variant` `default` / `selection`, `size` `md` (32px, default) / `sm` (24px); `render` your router link |
 | `Tabs`              | `tabs`               | In-page tabs. See below                                                     |
 | `Alert`             | `alert`              | Inline message: `variant` `info` (default) / `success` / `error`, `onDismiss` |
 | `Progress`          | `progress`           | A fill on a track: `value` 0–1, width from `className`. Give it `aria-label`, or `aria-hidden` when the value is already shown as text |
@@ -439,11 +528,14 @@ isn't clickable and doesn't hold user data or state. State is a `Status`.
   inside it by at least `px-2`. `Dialog.Body` already leaves room. Tiles
   in a grid (a card per agent, say) aren't `Card`s: the overhang would only
   show at the ends of each row.
-  - With `asChild` the card is your link or button, and gets the clickable
+  - With `render` the card is your link or button, and gets the clickable
     treatment: the border and shadow lift on hover, and it takes the focus
-    ring. The child has to spread unknown props and forward its ref. A
-    `button` child only stretches to the card's width inside a flex or grid
-    parent.
+    ring. `<Card render={<Link to="/runs" />} className="p-4">…</Card>`:
+    the content stays the card's children and classes go on the `Card`, not
+    the rendered element (the element's own `className` is appended
+    without resolving conflicts). The element has to spread unknown props
+    and forward its ref. A `button` only stretches to the card's width
+    inside a flex or grid parent.
 - `SectionHeader` renders a small semibold tertiary `h3`. It labels a group; it
   isn't a page or card title. It has no inset: its text sits on the column
   edge, with the page text, and the `Card` or `NavItem`s below hang outside it.
@@ -472,9 +564,12 @@ isn't clickable and doesn't hold user data or state. State is a `Status`.
   - Text as children is a read-only value and renders secondary. Put a
     copy `IconButton` (`subtle`, `sm`) after an ID people paste elsewhere.
 - `NavItem` is a link: it renders an `<a>` and takes `href`. With a
-  router, pass `asChild` and its link as the one child; the child has to
-  pass through `className` and `aria-current`. A sidebar action that goes
-  nowhere, a toggle say, is `asChild` around a `<button>`. `active` comes
+  router, pass its link as `render`, with no children of its own:
+  `<NavItem icon={Bot} render={<Link to="/agents" />}>Agents</NavItem>`.
+  Children on the element replace the icon and label. The element has to
+  pass through `className` and `aria-current` and forward its ref; classes
+  go on the `NavItem`. A sidebar action that goes nowhere, a toggle say, is
+  `render={<button type="button" />}`. `active` comes
   from your router. `icon` takes any SVG icon component, Lucide or not. `default`
   is a destination, a place in the app: it lifts the active row to a lighter
   surface. `selection` is one item picked from a list of the same kind (an
@@ -495,9 +590,10 @@ isn't clickable and doesn't hold user data or state. State is a `Status`.
   matching what's behind it (`from-surface-card`). Not the same convention
   as `FadingScrollArea`.
 
-**`Tabs`** wraps Radix: `Tabs` (`value` / `defaultValue` / `onValueChange`),
+**`Tabs`** wraps Base UI: `Tabs` (`value` / `defaultValue` / `onValueChange`),
 `TabsList`, `TabsTrigger` (`value`, `icon`, `size` `md` | `sm`, `onClose`
-adds a close button), `TabsPanel`. Tabs cap at 240px (override with `className`); a label that
+adds a close button), `TabsPanel` (`value`). A tab activates when it
+receives focus, so arrow keys switch panels. Tabs cap at 240px (override with `className`); a label that
 doesn't fit fades out, and scrolls to show the rest on hover or focus (a
 tooltip instead, under reduced motion). For tabs that
 are routes, don't use `Tabs`: put the exported recipes on your links, and

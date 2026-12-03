@@ -58,16 +58,8 @@ const components: Components = {
       </table>
     </div>
   ),
-  th: ({ children }) => (
-    <th className="mosaic-th">
-      {children}
-    </th>
-  ),
-  td: ({ children }) => (
-    <td className="mosaic-td">
-      {children}
-    </td>
-  ),
+  th: ({ children }) => <th className="mosaic-th">{children}</th>,
+  td: ({ children }) => <td className="mosaic-td">{children}</td>,
 };
 
 export function Markdown({ text }: { text: string }) {

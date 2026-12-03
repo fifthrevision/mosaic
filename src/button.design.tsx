@@ -48,7 +48,7 @@ export const Medium = () => (
         <Button variant={variant} loading>
           Saving…
         </Button>
-        <Button variant={variant} dropdown data-state="open">
+        <Button variant={variant} dropdown data-pressed>
           {labelFor(variant)}
         </Button>
       </div>

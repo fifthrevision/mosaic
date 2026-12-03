@@ -1,4 +1,4 @@
-import * as AlertDialog from "@radix-ui/react-alert-dialog";
+import { AlertDialog } from "@base-ui/react/alert-dialog";
 import type { LucideIcon } from "lucide-react";
 import {
   createContext,
@@ -106,8 +106,8 @@ export function ConfirmProvider({ children }: { children: React.ReactNode }) {
         }}
       >
         <AlertDialog.Portal>
-          <AlertDialog.Overlay className="fixed inset-0 z-50 bg-surface-scrim backdrop-blur-xs data-[state=open]:animate-[dialog-overlay-in_150ms_ease-out] data-[state=closed]:animate-[dialog-overlay-out_100ms_ease-in]" />
-          <AlertDialog.Content className="fixed top-1/2 left-1/2 z-50 w-dialog-small max-w-[calc(100vw-32px)] -translate-1/2 rounded-xl border border-separator-secondary bg-surface-dialog p-6 dialog-shadow focus:outline-none data-[state=open]:animate-[dialog-content-in_150ms_ease-out] data-[state=closed]:animate-[dialog-content-out_100ms_ease-in]">
+          <AlertDialog.Backdrop className="fixed inset-0 z-50 bg-surface-scrim backdrop-blur-xs data-open:animate-[dialog-overlay-in_150ms_ease-out] data-closed:animate-[dialog-overlay-out_100ms_ease-in]" />
+          <AlertDialog.Popup className="fixed top-1/2 left-1/2 z-50 w-dialog-small max-w-[calc(100vw-32px)] -translate-1/2 rounded-xl border border-separator-secondary bg-surface-dialog p-6 dialog-shadow focus:outline-none data-open:animate-[dialog-content-in_150ms_ease-out] data-closed:animate-[dialog-content-out_100ms_ease-in]">
             <AlertDialog.Title className="text-title text-label">
               {visibleOptions?.title}
             </AlertDialog.Title>
@@ -118,40 +118,34 @@ export function ConfirmProvider({ children }: { children: React.ReactNode }) {
             ) : null}
             <div className="mt-6 flex justify-end gap-3">
               {visibleOptions?.mode === "alert" ? (
-                <AlertDialog.Action asChild>
-                  <Button
-                    variant="primary"
-                    icon={visibleOptions.dismiss?.icon}
-                    onClick={() => resolve(true)}
-                  >
-                    {visibleOptions.dismiss?.label ?? "OK"}
-                  </Button>
-                </AlertDialog.Action>
+                <Button
+                  variant="primary"
+                  icon={visibleOptions.dismiss?.icon}
+                  onClick={() => resolve(true)}
+                >
+                  {visibleOptions.dismiss?.label ?? "OK"}
+                </Button>
               ) : (
                 <>
-                  <AlertDialog.Cancel asChild>
-                    <Button
-                      icon={visibleOptions?.cancel?.icon}
-                      onClick={() => resolve(false)}
-                    >
-                      {visibleOptions?.cancel?.label ?? "Cancel"}
-                    </Button>
-                  </AlertDialog.Cancel>
-                  <AlertDialog.Action asChild>
-                    <Button
-                      variant={
-                        visibleOptions?.destructive ? "destructive" : "primary"
-                      }
-                      icon={visibleOptions?.confirm?.icon}
-                      onClick={() => resolve(true)}
-                    >
-                      {visibleOptions?.confirm?.label ?? "Confirm"}
-                    </Button>
-                  </AlertDialog.Action>
+                  <Button
+                    icon={visibleOptions?.cancel?.icon}
+                    onClick={() => resolve(false)}
+                  >
+                    {visibleOptions?.cancel?.label ?? "Cancel"}
+                  </Button>
+                  <Button
+                    variant={
+                      visibleOptions?.destructive ? "destructive" : "primary"
+                    }
+                    icon={visibleOptions?.confirm?.icon}
+                    onClick={() => resolve(true)}
+                  >
+                    {visibleOptions?.confirm?.label ?? "Confirm"}
+                  </Button>
                 </>
               )}
             </div>
-          </AlertDialog.Content>
+          </AlertDialog.Popup>
         </AlertDialog.Portal>
       </AlertDialog.Root>
     </DialogContext.Provider>

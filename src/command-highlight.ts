@@ -73,6 +73,19 @@ export function useCommandHighlight(
     [highlight],
   );
 
+  // When a search change moves the highlight, cmdk scrolls the row that was
+  // highlighted before into view, leaving the list scrolled away from the new
+  // one. A row under the pointer was highlighted by hovering, which must not
+  // scroll.
+  useLayoutEffect(() => {
+    for (const [element, row] of rowsRef.current) {
+      if (row.value !== highlighted) continue;
+      if (!element.matches(":hover"))
+        element.scrollIntoView({ block: "nearest" });
+      return;
+    }
+  }, [highlighted]);
+
   return { highlighted, highlight, registerRow };
 }
 

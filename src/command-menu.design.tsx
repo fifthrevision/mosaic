@@ -222,6 +222,68 @@ export const Rows = () => {
   );
 };
 
+const LONG_LIST: Entry[] = [
+  "alert",
+  "avatar",
+  "badge",
+  "button",
+  "card",
+  "checkbox",
+  "chip",
+  "combobox",
+  "dialog",
+  "input",
+  "label",
+  "menu",
+  "popover",
+  "progress",
+  "radio",
+  "select",
+  "switch",
+  "tabs",
+  "textarea",
+  "tooltip",
+].flatMap((name) =>
+  ["tsx", "design.tsx", "test.tsx", "css", "md"].map((extension) => ({
+    value: `${name}.${extension}`,
+    icon: FileText,
+    title: `${name}.${extension}`,
+    subtitle: "src",
+  })),
+);
+
+export const LongList = () => {
+  const [open, setOpen] = useState(false);
+  const [picked, setPicked] = useState("");
+  return (
+    <div className="flex flex-col items-start gap-2">
+      <Button variant="default" size="sm" onClick={() => setOpen(true)}>
+        Go to file ({LONG_LIST.length} files)
+      </Button>
+      <CommandMenu
+        open={open}
+        onOpenChange={setOpen}
+        label="Go to file"
+        placeholder="Go to file…"
+      >
+        {(search) => {
+          const visible = rankBySearch(
+            LONG_LIST,
+            search,
+            (entry) => entry.title,
+          );
+          if (visible.length === 0)
+            return <CommandMenuMessage>No matches</CommandMenuMessage>;
+          return visible.map((entry) => (
+            <EntryRow key={entry.value} entry={entry} onPick={setPicked} />
+          ));
+        }}
+      </CommandMenu>
+      <Picked value={picked} />
+    </div>
+  );
+};
+
 type AsyncResults =
   { status: "searching" } | { status: "loaded"; entries: Entry[] };
 

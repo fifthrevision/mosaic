@@ -1,9 +1,12 @@
-import { Check, Copy } from "lucide-react";
-import { useState } from "react";
+import { Check, Copy, Plus, Trash2 } from "lucide-react";
+import { useRef, useState } from "react";
 import { Example } from "../studio/DesignHelpers";
 import { Avatar } from "./avatar";
+import { Button } from "./button";
+import { Dialog } from "./dialog";
 import { IconButton } from "./icon-button";
 import { Input } from "./input";
+import { Label } from "./label";
 import { SegmentedControl } from "./segmented-control";
 import { Select } from "./select";
 import { SettingsRow, SettingsSection } from "./settings";
@@ -15,7 +18,7 @@ export const meta = {
   title: "Settings",
   group: "Layout",
   description:
-    "SettingsSection (title, description, a Card of divided rows, capped at 720px) and SettingsRow (label and description on the left, control or value on the right; stacked for wide fields)",
+    "SettingsSection (heading, description, an optional action, a Card of divided rows, capped at 720px) and SettingsRow (label and description on the left, control or value on the right; stacked for wide fields)",
 };
 
 const APPEARANCE_OPTIONS = [
@@ -166,6 +169,114 @@ export const EdgeCases = () => (
   </div>
 );
 
+function AddHostDialog({
+  open,
+  onOpenChange,
+  onAdd,
+}: {
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+  onAdd: (host: string) => void;
+}) {
+  const [draft, setDraft] = useState("");
+  const inputRef = useRef<HTMLInputElement>(null);
+  const host = draft.trim();
+  const submit = () => {
+    if (host === "") return;
+    onAdd(host);
+    onOpenChange(false);
+  };
+  return (
+    <Dialog
+      open={open}
+      onOpenChange={onOpenChange}
+      onClosed={() => setDraft("")}
+      size="small"
+      initialFocus={inputRef}
+    >
+      <Dialog.Header>
+        <Dialog.Title>Add a host</Dialog.Title>
+        <Dialog.Description>
+          Readview has to be running on that machine.
+        </Dialog.Description>
+      </Dialog.Header>
+      <Dialog.Body className="flex flex-col gap-2">
+        <Label htmlFor="settings-add-host">Host</Label>
+        <Input
+          ref={inputRef}
+          id="settings-add-host"
+          placeholder="Host name, user@host, or socket path"
+          value={draft}
+          onChange={(e) => setDraft(e.target.value)}
+          onKeyDown={(e) => e.key === "Enter" && submit()}
+        />
+      </Dialog.Body>
+      <Dialog.Actions>
+        <Button variant="primary" disabled={host === ""} onClick={submit}>
+          Add host
+        </Button>
+      </Dialog.Actions>
+    </Dialog>
+  );
+}
+
+function RemoteHosts() {
+  const [hosts, setHosts] = useState([
+    "studio.local",
+    "chong@build-01.sunnyday.dev",
+    "/var/run/readview/readview.sock",
+  ]);
+  const [adding, setAdding] = useState(false);
+  return (
+    <div className="flex flex-col gap-6">
+      <h1 className="text-large-title text-label">Remote Hosts</h1>
+      <SettingsSection
+        title="Known Hosts"
+        description="Other machines whose codebases this one can open."
+        action={
+          <Button icon={Plus} size="sm" onClick={() => setAdding(true)}>
+            Add host
+          </Button>
+        }
+      >
+        {hosts.length === 0 ? (
+          <p className="px-4 py-3 text-body text-label-secondary">
+            No remote hosts yet.
+          </p>
+        ) : (
+          hosts.map((host) => (
+            <div
+              key={host}
+              className="flex h-10 items-center justify-between gap-4 px-4"
+            >
+              <span className="truncate font-mono text-subhead text-label">
+                {host}
+              </span>
+              <IconButton
+                icon={Trash2}
+                size="sm"
+                variant="subtle"
+                bleed="end"
+                aria-label={`Remove ${host}`}
+                onClick={() =>
+                  setHosts(hosts.filter((other) => other !== host))
+                }
+              />
+            </div>
+          ))
+        )}
+      </SettingsSection>
+      <AddHostDialog
+        open={adding}
+        onOpenChange={setAdding}
+        onAdd={(host) =>
+          setHosts(hosts.includes(host) ? hosts : [...hosts, host])
+        }
+      />
+    </div>
+  );
+}
+
 export const InContext = () => (
   <div className="flex w-200 flex-col gap-8 px-4">
     <Example label="profile page (editable and read-only rows)">
@@ -187,6 +298,9 @@ export const InContext = () => (
           </SettingsRow>
         </SettingsSection>
       </div>
+    </Example>
+    <Example label="a list with an action on the heading (add in a dialog; remove them all for the empty state)">
+      <RemoteHosts />
     </Example>
     <Example label="several sections on a page">
       <div className="flex flex-col gap-8">

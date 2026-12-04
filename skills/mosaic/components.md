@@ -519,7 +519,7 @@ isn't clickable and doesn't hold user data or state. State is a `Status`.
 | `TextStack`         | `text-stack`         | Heading plus description (see [SKILL.md](SKILL.md#spacing))                          |
 | `Card`              | `card`               | Bordered container for a list, table, or panel in a page's text column; `render` a link or button to make it clickable |
 | `SectionHeader`     | `section-header`     | Group label above a list or card: `title`, optional `action`; collapsible with `open` / `onOpenChange` |
-| `SettingsSection`   | `settings`           | A group of settings: `title` (a `SectionHeader`), optional `description`, rows in a `Card`. See below |
+| `SettingsSection`   | `settings`           | A group of settings: `title`, optional `description` and `action`, rows in a `Card`. See below |
 | `SettingsRow`       | `settings`           | One setting: `label`, `description`, `htmlFor`, `layout` `inline` / `stacked`, control or value as children |
 | `NavItem`           | `nav-item`           | Sidebar row: `href`, `active`, optional `icon`, `variant` `default` / `selection`, `size` `md` (32px, default) / `sm` (24px); `render` your router link |
 | `Tabs`              | `tabs`               | In-page tabs. See below                                                     |
@@ -559,6 +559,13 @@ isn't clickable and doesn't hold user data or state. State is a `Status`.
 - `SettingsSection` and `SettingsRow` lay out label and control side by
   side. They don't decide when a value is saved: a control can save on
   change, a row can hold a Save button, or sections can sit in a `<form>`.
+  - The section's `title` is a 14px medium primary heading, with the
+    `description` in 13px secondary right under it. It isn't a
+    `SectionHeader`: that small grey label is too weak to sit above a
+    description.
+  - `action` sits at the right of the heading. Use it for the one action
+    on the section's list, such as a `sm` `Button` with a `Plus` icon that
+    opens a `Dialog` to add a row. The card then holds only the rows.
   - The section caps itself at 720px, so the gap between a label and
     its control never opens up. Don't widen it; put sections in a column
     of their own and let them be narrower than the page if they have to.

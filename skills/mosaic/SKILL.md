@@ -234,8 +234,9 @@ Build settings pages from `SettingsSection` and `SettingsRow`
 </SettingsSection>
 ```
 
-- The page is a page title over sections, `gap-8` apart. Section titles
-  are group labels (`SectionHeader`), so the page needs no `h2` level.
+- The page is a page title over sections, `gap-8` apart. Each section
+  draws its own heading (14px medium) with the description under it and
+  an optional `action` at the right, so the page needs no `h2` level.
 - Labels on the left, controls on the right, as on macOS and iOS. The
   row fixes field widths and the section caps its width at 720px; don't
   override either to fill a wider page.

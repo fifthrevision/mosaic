@@ -2,28 +2,33 @@ import { cloneElement, isValidElement, useId } from "react";
 import { Card } from "./card";
 import { cn } from "./cn";
 import { Label } from "./label";
-import { SectionHeader } from "./section-header";
 
 export function SettingsSection({
   title,
   description,
+  action,
   children,
   className,
 }: {
   title: string;
   description?: React.ReactNode;
+  /** Sits at the right of the heading, e.g. a `sm` Button that adds a row. */
+  action?: React.ReactNode;
   children: React.ReactNode;
   className?: string;
 }) {
   return (
-    <section className={cn("flex max-w-180 flex-col gap-1", className)}>
-      <SectionHeader title={title} />
-      <div className="flex flex-col gap-3">
-        {description !== undefined && (
-          <p className="text-subhead text-label-secondary">{description}</p>
-        )}
-        <Card className="divide-y divide-separator-secondary">{children}</Card>
+    <section className={cn("flex max-w-180 flex-col gap-3", className)}>
+      <div className="flex items-end justify-between gap-6">
+        <div className="flex min-w-0 flex-col">
+          <h3 className="text-body font-medium text-label">{title}</h3>
+          {description !== undefined && (
+            <p className="text-subhead text-label-secondary">{description}</p>
+          )}
+        </div>
+        {action}
       </div>
+      <Card className="divide-y divide-separator-secondary">{children}</Card>
     </section>
   );
 }

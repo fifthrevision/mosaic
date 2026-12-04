@@ -7,13 +7,11 @@
   --color-light-1: #f8fbfd;
   --color-light-2_5: #f4f7fa;
   --color-light-3: #f3f6f9;
-  --color-light-4_5: #eff3f5;
   --color-light-5: #eef2f4;
   --color-light-6_5: #eaeef1;
   --color-light-8: #e6ebee;
   --color-light-8_5: #e5eaed;
   --color-light-15: #d5dbdf;
-  --color-light-20: #c8d0d4;
   --color-light-40: #96a2a9;
   --color-light-44: #8c99a0;
   --color-light-60: #64757e;
@@ -22,13 +20,12 @@
   --color-dark-0: #15181f;
   --color-dark-1: #171a21;
   --color-dark-1_5: #181b22;
+  --color-dark-2: #1a1d23;
   --color-dark-6_5: #24272e;
   --color-dark-8: #272a31;
   --color-dark-12: #30333a;
   --color-dark-16: #3a3d43;
-  --color-dark-20: #43464c;
   --color-dark-30: #5a5d62;
-  --color-dark-40: #717479;
   --color-dark-45: #7c7f84;
   --color-dark-60: #9ea1a5;
   /* midnight (tint) */
@@ -207,7 +204,7 @@
   --surface-dialog: var(--surface-canvas);
   --surface-card: var(--color-light-1);
   --surface-card-subdued: var(--color-light-3);
-  --surface-stage: var(--color-light-4_5);
+  --surface-stage: var(--color-light-1);
   --surface-floating: var(--surface-card);
   --surface-scrim: rgba(0, 0, 0, 0.07);
   --surface-button: var(--color-light-6_5);
@@ -228,8 +225,8 @@
   --label-link: var(--color-theme-600);
   --label-destructive: var(--color-ruby-700);
   --theme-primary: var(--color-theme-600);
-  --shape-primary: var(--color-dark-20);
-  --shape-secondary: var(--color-dark-40);
+  --shape-primary: var(--color-dark-30);
+  --shape-secondary: var(--color-dark-45);
   --shape-theme: var(--color-theme-600);
   --shape-tertiary: var(--color-dark-60);
   --shape-destructive: var(--color-ruby-600);
@@ -265,7 +262,7 @@
   --surface-dialog: var(--surface-canvas);
   --surface-card: var(--color-dark-1);
   --surface-card-subdued: var(--color-dark-0);
-  --surface-stage: var(--color-dark-1_5);
+  --surface-stage: var(--color-dark-2);
   --surface-floating: var(--surface-card);
   --surface-scrim: rgba(0, 0, 0, 0.1);
   --surface-button: var(--color-dark-8);
@@ -286,8 +283,8 @@
   --label-link: var(--color-theme-400);
   --label-destructive: var(--color-ruby-150);
   --theme-primary: var(--color-theme-400);
-  --shape-primary: var(--color-light-20);
-  --shape-secondary: var(--color-light-40);
+  --shape-primary: var(--color-light-40);
+  --shape-secondary: var(--color-light-60);
   --shape-theme: var(--color-theme-400);
   --shape-tertiary: var(--color-light-60);
   --shape-destructive: var(--color-ruby-400);
@@ -322,7 +319,7 @@
   --surface-dialog: var(--surface-canvas);
   --surface-card: var(--color-midnight-5);
   --surface-card-subdued: var(--color-midnight-2_5);
-  --surface-stage: var(--color-midnight-3_5);
+  --surface-stage: var(--color-midnight-5);
   --surface-floating: var(--surface-card);
   --surface-button: var(--color-midnight-14);
   --surface-input: rgba(250, 253, 255, 0.04);
@@ -335,6 +332,8 @@
   --state-button-hover: var(--color-midnight-14);
   --label-secondary: var(--color-light-44);
   --label-tertiary: var(--color-light-65);
+  --shape-primary: var(--color-light-44);
+  --shape-secondary: var(--color-light-65);
   --separator-primary: var(--color-midnight-16);
   --separator-primary-translucent: rgba(250, 253, 255, 0.16);
   --separator-secondary: var(--color-midnight-10);

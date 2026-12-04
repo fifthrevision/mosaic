@@ -84,7 +84,7 @@ tuned without moving the others. Use a family's tokens together.
 | Family | Surface | Hover | Other | Used by |
 | --- | --- | --- | --- | --- |
 | Button (raised) | `bg-surface-button` | `bg-state-button-hover`, also the menu-open color | `control-shadow`, `active:control-shadow-active` | `Button`, `IconButton` |
-| Input (sunken well) | `bg-surface-input` | `border-separator-input-hover` | `focus:border-separator-input-focus`, `input-shadow` | `Input`, `Textarea`, `Select`, `Combobox`, `EmailInput`, `ChatInput`, `FilePicker`, `SegmentedControl` track |
+| Input (sunken well) | `bg-surface-input` | `border-separator-input-hover` | `focus:border-separator-input-focus`, `input-shadow` | `Input`, `Textarea`, `Select`, `Combobox`, `TagsInput`, `EmailInput`, `ChatInput`, `FilePicker`, `SegmentedControl` track |
 | Toggle | `bg-surface-toggle` | `border-separator-toggle-hover` | Checked fill `bg-shape-theme`; `border-separator-toggle-selected` for a checked radio | `Checkbox`, `Radio`, `Switch` track |
 
 - `bg-surface-track` is the track behind a fill (`Progress`). It follows

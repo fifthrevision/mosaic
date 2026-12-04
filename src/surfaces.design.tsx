@@ -19,18 +19,30 @@ export const Layers = () => (
       <div className="w-52 shrink-0">
         <ColumnLabel>surface-shell (app frame)</ColumnLabel>
       </div>
-      <div className="flex flex-1 flex-col gap-4 rounded-xl bg-surface-canvas p-6">
-        <ColumnLabel>surface-canvas (page content)</ColumnLabel>
-        <div className="flex flex-col gap-4 rounded-md border border-separator-secondary bg-surface-card p-6 card-shadow">
-          <ColumnLabel>surface-card (card on the canvas)</ColumnLabel>
-          <div className="rounded-md bg-surface-card-subdued p-4">
-            <ColumnLabel>
-              surface-card-subdued (region inside a card)
-            </ColumnLabel>
+      <div className="flex flex-1 flex-col gap-6">
+        <div className="flex flex-col gap-4 rounded-xl bg-surface-canvas p-6">
+          <ColumnLabel>surface-canvas (page content)</ColumnLabel>
+          <div className="flex flex-col gap-4 rounded-md border border-separator-secondary bg-surface-card p-6 card-shadow">
+            <ColumnLabel>surface-card (card on the canvas)</ColumnLabel>
+            <div className="rounded-md bg-surface-card-subdued p-4">
+              <ColumnLabel>
+                surface-card-subdued (region inside a card)
+              </ColumnLabel>
+            </div>
+          </div>
+          <div className="rounded-md border border-separator-secondary bg-surface-stage p-6">
+            <ColumnLabel>surface-stage</ColumnLabel>
           </div>
         </div>
-        <div className="rounded-md border border-separator-secondary bg-surface-stage p-6">
-          <ColumnLabel>surface-stage</ColumnLabel>
+        <div className="flex flex-col overflow-hidden rounded-xl bg-surface-canvas">
+          <div className="flex h-10 shrink-0 items-center px-6">
+            <ColumnLabel>surface-canvas (40px bar)</ColumnLabel>
+          </div>
+          <div className="h-40 bg-surface-stage p-6">
+            <ColumnLabel>
+              surface-stage (fills the canvas edge to edge)
+            </ColumnLabel>
+          </div>
         </div>
       </div>
     </div>

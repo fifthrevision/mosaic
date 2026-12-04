@@ -31,7 +31,9 @@ function DialogHeader({
   className,
   ...props
 }: React.HTMLAttributes<HTMLDivElement>) {
-  return <TextStack className={cn("mb-6", className)} {...props} />;
+  // -mt-1 cancels the leading above the title's first line, so its text sits
+  // as far from the top edge as it does from the left.
+  return <TextStack className={cn("-mt-1 mb-4", className)} {...props} />;
 }
 
 function DialogTitle({

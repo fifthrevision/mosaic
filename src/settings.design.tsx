@@ -117,6 +117,25 @@ export const Variants = () => (
         </SettingsRow>
       </SettingsSection>
     </Example>
+    <Example label='layout="stacked" (single-line field that needs the width)'>
+      <SettingsSection title="Notifications">
+        <SettingsRow
+          label="Webhook URL"
+          description="Receives a POST when a run finishes."
+          htmlFor="settings-webhook"
+          layout="stacked"
+        >
+          <Input
+            id="settings-webhook"
+            type="url"
+            placeholder="https://example.com/hooks/runs"
+          />
+        </SettingsRow>
+        <SettingsRow label="Notify on success" htmlFor="settings-notify">
+          <Switch id="settings-notify" />
+        </SettingsRow>
+      </SettingsSection>
+    </Example>
   </div>
 );
 

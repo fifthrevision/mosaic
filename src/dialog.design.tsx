@@ -13,7 +13,7 @@ export const meta = {
   title: "Dialog",
   group: "Overlays",
   description:
-    "Controlled modal built from Header, Title, Description, and Actions. No Cancel button: the close button, overlay click, and Escape all dismiss.",
+    "Controlled modal built from Header, Title, Description, and Actions. No Cancel button: the close button, overlay click, and Escape all dismiss. A field label never leads the body: show the description, or start the body with a paragraph.",
 };
 
 const SIZES: DialogSize[] = ["small", "medium", "large", "xlarge"];
@@ -52,12 +52,19 @@ function SampleDialog({ size, column }: { size: DialogSize; column: Column }) {
               ))}
             </div>
           ) : (
-            <div className="flex flex-col gap-2">
-              <Label htmlFor={`name-${size}-${column}`}>Name</Label>
-              <Input
-                id={`name-${size}-${column}`}
-                defaultValue="PR Summarizer"
-              />
+            <div className="flex flex-col gap-4">
+              {column === "hidden description" && (
+                <p className="text-body text-label-secondary">
+                  Runs already in the history keep the old name.
+                </p>
+              )}
+              <div className="flex flex-col gap-2">
+                <Label htmlFor={`name-${size}-${column}`}>Name</Label>
+                <Input
+                  id={`name-${size}-${column}`}
+                  defaultValue="PR Summarizer"
+                />
+              </div>
             </div>
           )}
         </Dialog.Body>
@@ -122,8 +129,8 @@ export const Form = () => {
       >
         <Dialog.Header>
           <Dialog.Title>Rename agent</Dialog.Title>
-          <Dialog.Description visuallyHidden>
-            Change the agent&apos;s display name.
+          <Dialog.Description>
+            The name shows in the sidebar and in run history.
           </Dialog.Description>
         </Dialog.Header>
         <Dialog.Body>

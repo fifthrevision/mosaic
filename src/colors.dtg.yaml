@@ -143,7 +143,7 @@ roles:
     dialog: [surface.canvas, surface.canvas, surface.canvas]
     card: [sky(1), night(1), midnight(5)]
     card-subdued: [sky(3), night(0), midnight(2.5)]
-    stage: [sky(4.5), night(1.5), midnight(3.5)]
+    stage: [sky(1), night(2), midnight(5)]
     floating: [surface.card, surface.card, surface.card]
     scrim: [shadow(7), shadow(10)]
     button: [sky(6.5), night(8), midnight(14)]
@@ -180,8 +180,8 @@ roles:
     primary: [theme(600), theme(400)]
 
   shape:
-    primary: [night(20), sky(20)]
-    secondary: [night(40), sky(40)]
+    primary: [night(30), sky(40), sky(44)]
+    secondary: [night(45), sky(60), sky(65)]
     theme: [theme(600), theme(400)]
     tertiary: [night(60), sky(60)]
     destructive: [ruby(600), ruby(400)]

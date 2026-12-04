@@ -184,7 +184,8 @@ Pair each with a `Label` (`htmlFor`), stacked with `gap`.
 | `Textarea`         | `textarea`          | Native `<textarea>` props. Not resizable; set `rows`                              |
 | `Select`           | `select`            | Native `<select>` with `<option>` children                                        |
 | `Combobox`         | `combobox`          | `options` `{ value, label, description?, disabled? }[]`, `value`, `onValueChange`, `loading`, `id` (for `Label htmlFor`) |
-| `EmailInput`       | `email-input`       | `value: string[]`, `onChange(emails)`. See below                                  |
+| `TagsInput`        | `tags-input`        | `value: string[]`, `onChange(tags)`, `validate`, `separators`. See below          |
+| `EmailInput`       | `email-input`       | `TagsInput` for addresses: `value: string[]`, `onChange(emails)`. See below       |
 | `Checkbox`         | `checkbox`          | `checked` (`true` / `false` / `"indeterminate"`), `onCheckedChange(boolean)`      |
 | `Radio`            | `radio`             | Native `<input type="radio">`; group by `name`, listen with `onChange`            |
 | `Switch`           | `switch`            | `checked`, `onCheckedChange(boolean)`                                             |
@@ -209,7 +210,13 @@ Gotchas:
   `onChange`, and post to a form only through `name` (a hidden input is
   added while checked). `SegmentedControl`'s `onChange` gets the value, not
   an event.
-- `EmailInput` commits on Enter, comma, semicolon, Tab, blur, and paste.
+- `TagsInput` holds free-text values as Chips. It commits on Enter, Tab,
+  blur, paste, and any character in `separators` (default `[","]`, so a
+  tag can contain spaces). Duplicates are dropped. `validate(tag)` returns
+  the reason a tag is invalid, or `undefined`; an invalid tag shows in red
+  with the reason as its tooltip but stays in `value`, so run `validate`
+  again before submitting. For picking from a fixed list, use `Combobox`.
+- `EmailInput` is a `TagsInput` that also commits on semicolon and space.
   Invalid addresses show in red but stay in `value`; check them with the
   exported `isValidEmail` before submitting.
 - `FilePicker` and `Attachment` hold no files. You own the list and its
@@ -257,6 +264,11 @@ animation, the place to reset form state. Build it from its parts:
 
 - `Dialog.Title` is required for accessibility. If the description would be
   redundant, keep it with `visuallyHidden`.
+- A field label is never the first thing under the title: a small grey
+  label can't hold the top of the dialog. When the body starts with a
+  field, either show the description or start the body with a paragraph
+  (`text-body text-label-secondary`) above the first label. A
+  `visuallyHidden` description counts as no description here.
 - A dialog with sidebar navigation, such as settings, shows a page in each
   pane. Its title is a page title: `<Dialog.Title className="text-large-title">`,
   with the pane's sections under `text-title` headings.
@@ -497,8 +509,8 @@ isn't clickable and doesn't hold user data or state. State is a `Status`.
   with a size, an upload state, and a link.
 - Map each state to a tone and icon in app code, in one place, like
   `Status`. `warning` is "this isn't what you'd normally see".
-  `destructive` marks an entry that's wrong, like an invalid address in
-  `EmailInput` (which renders its addresses as Chips).
+  `destructive` marks an entry that's wrong, like an invalid tag in
+  `TagsInput` (which renders its values as Chips).
 
 ## Layout and feedback
 

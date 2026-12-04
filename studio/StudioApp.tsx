@@ -318,6 +318,14 @@ const FRAME_PLACEMENT_CLASS: Record<FramePlacement, string> = {
   hidden: "hidden",
 };
 
+// In dev the editor's URL is written as localhost, which on another machine
+// is that machine; the editor runs on whichever host served this page.
+function dtgFrameUrl() {
+  const url = new URL(import.meta.env.VITE_DTG_URL, window.location.href);
+  url.hostname = window.location.hostname;
+  return url.href;
+}
+
 // One frame for the whole session, only ever restyled: moving an iframe to
 // another place in the document reloads it, and the editor keeps its
 // visitors' edits in the page.
@@ -333,7 +341,7 @@ function DtgFrame({
       <iframe
         ref={frameRef}
         title="Colors"
-        src={import.meta.env.VITE_DTG_URL}
+        src={dtgFrameUrl()}
         className="block h-full w-full border-0"
       />
     </div>

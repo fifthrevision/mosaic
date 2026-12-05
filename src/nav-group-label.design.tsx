@@ -2,6 +2,7 @@ import { Bot, KeyRound, Plus, Settings } from "lucide-react";
 import { useState } from "react";
 import { Example } from "../studio/DesignHelpers";
 import { IconButton } from "./icon-button";
+import { NavEmptyState } from "./nav-empty-state";
 import { NavGroupLabel } from "./nav-group-label";
 import { NavItem } from "./nav-item";
 
@@ -100,4 +101,33 @@ export const EdgeCases = () => (
       <NavItems />
     </SidebarFrame>
   </Example>
+);
+
+export const EmptyGroup = () => (
+  <div className="flex flex-wrap items-start gap-8">
+    <Example label="no items yet">
+      <SidebarFrame>
+        <NavGroupLabel title="Open Codebases" />
+        <NavEmptyState>None open on this machine.</NavEmptyState>
+      </SidebarFrame>
+    </Example>
+    <Example label="beside a group with items">
+      <nav className="flex w-56 flex-col gap-4 rounded-md bg-surface-shell px-4 py-2">
+        <section className="flex flex-col gap-0.5">
+          <NavGroupLabel title="Workspace" />
+          <NavItems />
+        </section>
+        <section className="flex flex-col gap-0.5">
+          <NavGroupLabel title="Open Codebases" />
+          <NavEmptyState>None open on this machine.</NavEmptyState>
+        </section>
+      </nav>
+    </Example>
+    <Example label="sm, over sm items">
+      <SidebarFrame>
+        <NavGroupLabel title="Recent" />
+        <NavEmptyState size="sm">No recent runs.</NavEmptyState>
+      </SidebarFrame>
+    </Example>
+  </div>
 );

@@ -4,6 +4,7 @@ import { Breadcrumb, BreadcrumbItem } from "./breadcrumb";
 import { Button } from "./button";
 import { Card } from "./card";
 import { GroupHeader } from "./group-header";
+import { TextStack } from "./text-stack";
 
 export const meta = {
   title: "Page Structure",
@@ -75,20 +76,20 @@ export const TitleOverHeadings = () => (
     </Rule>
     <div className="flex max-w-xl flex-col gap-6 rounded-xl bg-surface-canvas p-8">
       <h1 className="text-heading-lg text-label">AI</h1>
-      <div className="flex flex-col gap-2">
+      <TextStack>
         <h2 className="text-heading-md text-label">R5V0 Go</h2>
         <p className="text-body-md text-label-secondary">
           R5V0 Go runs Readview's AI features for you, with no API key to set
           up. Sign in with GitHub or Google to get a free account.
         </p>
-      </div>
+      </TextStack>
       <hr className="border-separator-primary" />
-      <div className="flex flex-col gap-2">
+      <TextStack>
         <h2 className="text-heading-md text-label">Model</h2>
         <p className="text-body-md text-label-secondary">
           The model that writes walkthroughs and commit messages.
         </p>
-      </div>
+      </TextStack>
     </div>
   </div>
 );
@@ -141,13 +142,13 @@ export const AllThreeLevels = () => (
     <div className="flex max-w-3xl flex-col gap-6 rounded-xl bg-surface-canvas p-8">
       <h1 className="text-heading-lg text-label">Workspace</h1>
       <div className="flex flex-col gap-4">
-        <div className="flex flex-col gap-2">
+        <TextStack>
           <h2 className="text-heading-md text-label">Members</h2>
           <p className="text-body-md text-label-secondary">
             Members can run agents and review their output. Admins also manage
             billing and connectors.
           </p>
-        </div>
+        </TextStack>
         <div className="flex flex-col gap-1">
           <GroupHeader title="Active" />
           <SampleCard
@@ -169,12 +170,12 @@ export const AllThreeLevels = () => (
       </div>
       <hr className="border-separator-primary" />
       <div className="flex flex-col gap-4">
-        <div className="flex flex-col gap-2">
+        <TextStack>
           <h2 className="text-heading-md text-label">Connectors</h2>
           <p className="text-body-md text-label-secondary">
             Services every agent in this workspace can reach.
           </p>
-        </div>
+        </TextStack>
         <div className="flex flex-col gap-1">
           <GroupHeader title="Installed" />
           <SampleCard

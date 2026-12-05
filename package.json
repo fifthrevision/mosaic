@@ -35,6 +35,7 @@
     "./markdown": "./src/markdown.tsx",
     "./markdown-editor": "./src/markdown-editor/index.tsx",
     "./menu": "./src/menu.tsx",
+    "./nav-empty-state": "./src/nav-empty-state.tsx",
     "./nav-group-label": "./src/nav-group-label.tsx",
     "./nav-item": "./src/nav-item.tsx",
     "./popover": "./src/popover.tsx",
@@ -76,6 +77,7 @@
   },
   "packageManager": "pnpm@12.9.1+sha512.06b055fff5cd20dc12781de173ced3310ce0951bf2ec620211a16045d5444d5c93a663210764ef29a653a610459ba0368f0e74f84d80c54723cf95aae7bc0d6d",
   "peerDependencies": {
+    "lucide-react": "^1.76.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "tailwindcss": "^4.0.0"
@@ -90,7 +92,6 @@
     "@codemirror/view": "^6.43.15",
     "@lezer/highlight": "^1.2.5",
     "clsx": "^2.1.1",
-    "lucide-react": "^1.76.0",
     "react-markdown": "^10.1.0",
     "remark-gfm": "^4.0.1",
     "sonner": "^2.0.8",
@@ -107,6 +108,7 @@
     "@types/react-dom": "^19.3.0",
     "eslint": "^10.15.0",
     "eslint-plugin-better-tailwindcss": "^4.11.0",
+    "lucide-react": "^1.76.0",
     "prettier": "^3.10.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",

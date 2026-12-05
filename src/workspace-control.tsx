@@ -15,7 +15,7 @@ export function WorkspaceControl({
       type="button"
       {...props}
       className={cn(
-        "group/scrolling-text inline-flex h-8 w-fit items-center gap-2.5 rounded-md px-2 text-body font-medium text-label select-none hover:bg-state-hover active:bg-state-active data-pressed:bg-state-active",
+        "group/scrolling-text inline-flex h-8 w-fit items-center gap-2.5 rounded-md px-2 type-name select-none hover:bg-state-hover active:bg-state-active data-pressed:bg-state-active",
         className,
       )}
     >

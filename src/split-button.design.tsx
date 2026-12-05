@@ -155,7 +155,7 @@ export const InContext = () => (
   <div className="flex flex-col gap-2">
     <ColumnLabel>card header: split primary next to a plain button</ColumnLabel>
     <div className="flex w-120 items-center justify-between rounded-md border border-separator-secondary bg-surface-card px-4 py-3 card-shadow">
-      <span className="text-title text-label">PR Summarizer</span>
+      <span className="text-heading-md text-label">PR Summarizer</span>
       <div className="flex items-center gap-2">
         <Button>Edit</Button>
         <SplitButton

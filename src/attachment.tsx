@@ -72,7 +72,7 @@ export function Attachment({
           href={href}
           target="_blank"
           rel="noreferrer"
-          className="flex min-w-0 flex-1 text-subhead text-label after:absolute after:inset-0 focus-visible:control-focus-ring"
+          className="flex min-w-0 flex-1 text-body-sm text-label after:absolute after:inset-0 focus-visible:control-focus-ring"
         >
           <ScrollingText leadingGapPx={6} trailingGapPx={labelTrailingPx}>
             {filename}
@@ -82,15 +82,13 @@ export function Attachment({
         <ScrollingText
           leadingGapPx={6}
           trailingGapPx={labelTrailingPx}
-          className="flex-1 text-subhead text-label"
+          className="flex-1 text-body-sm text-label"
         >
           {filename}
         </ScrollingText>
       )}
       {showsSize ? (
-        <span className="shrink-0 text-subhead text-label-secondary">
-          {sizeText}
-        </span>
+        <span className="shrink-0 type-detail">{sizeText}</span>
       ) : null}
     </span>
   );

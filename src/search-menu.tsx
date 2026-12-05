@@ -71,7 +71,7 @@ export function SearchMenu({
                   <Autocomplete.Input
                     aria-label={placeholder}
                     placeholder={placeholder}
-                    className="h-8 w-full rounded-sm border border-separator-secondary bg-surface-input px-2 text-body font-medium text-label placeholder:text-label-tertiary placeholder:font-regular outline-none focus:border-separator-input-focus"
+                    className="h-8 w-full rounded-sm border border-separator-secondary bg-surface-input px-2 type-name placeholder:text-label-tertiary placeholder:font-regular outline-none focus:border-separator-input-focus"
                   />
                   <Autocomplete.List className="max-h-80 overflow-y-auto">
                     {children}
@@ -106,7 +106,7 @@ export function SearchMenuItem({
         onSelect();
         close();
       }}
-      className="flex h-8 items-center gap-2 rounded-sm px-2 text-body text-label outline-none select-none cursor-default data-highlighted:bg-state-hover data-disabled:opacity-50 data-disabled:pointer-events-none"
+      className="flex h-8 items-center gap-2 rounded-sm px-2 text-body-md text-label outline-none select-none cursor-default data-highlighted:bg-state-hover data-disabled:opacity-50 data-disabled:pointer-events-none"
     >
       {children}
     </Autocomplete.Item>
@@ -115,7 +115,7 @@ export function SearchMenuItem({
 
 export function SearchMenuMessage({ children }: { children: React.ReactNode }) {
   return (
-    <div className="py-3 text-center text-body text-label-secondary">
+    <div className="py-3 text-center text-body-md text-label-secondary">
       {children}
     </div>
   );

@@ -108,7 +108,7 @@ export function ChatInput({
         disabled={disabled}
         placeholder={placeholder}
         rows={2}
-        className="block max-h-60 w-full resize-none bg-transparent px-3 pt-2 pb-1 text-body font-medium text-label outline-none placeholder:text-label-tertiary disabled:cursor-not-allowed"
+        className="block max-h-60 w-full resize-none bg-transparent px-3 pt-2 pb-1 type-name outline-none placeholder:text-label-tertiary disabled:cursor-not-allowed"
       />
       <div className="flex items-center gap-1.5 px-2 pb-2">
         {attachments && (

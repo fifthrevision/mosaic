@@ -12,16 +12,16 @@
 :where(.mosaic-base) {
   @apply mosaic-body;
   font-family: var(--font-sans);
-  font-size: var(--text-body);
+  font-size: var(--text-body-md);
   color: var(--label);
   background: var(--surface-canvas);
 }
 :where(.mosaic-base h1) {
-  @apply text-large-title;
+  @apply text-heading-lg;
 }
 :where(.mosaic-base h2) {
-  font-size: var(--text-title);
-  line-height: var(--text-title--line-height);
+  font-size: var(--text-heading-md);
+  line-height: var(--text-heading-md--line-height);
   font-weight: var(--font-weight-medium);
 }
 :where(.mosaic-base h3, .mosaic-base label) {
@@ -50,10 +50,10 @@
   .mosaic-base pre
 ) {
   font-family: var(--font-mono);
-  font-size: var(--text-subhead);
+  font-size: var(--text-body-sm);
 }
 :where(.mosaic-base small) {
-  font-size: var(--text-caption);
+  font-size: var(--text-body-xs);
   color: var(--label-secondary);
 }
 :where(.mosaic-base hr) {
@@ -114,7 +114,7 @@
   width: 100%;
 }
 :where(.mosaic-base th) {
-  @apply mosaic-th text-subhead text-label-secondary;
+  @apply mosaic-th text-body-sm text-label-secondary;
 }
 :where(.mosaic-base td) {
   @apply mosaic-td;

@@ -33,7 +33,7 @@ export function Badge({
     <span
       {...props}
       className={cn(
-        "inline-flex h-4.5 w-fit shrink-0 items-center rounded-sm border px-1.5 text-caption font-medium whitespace-nowrap",
+        "inline-flex h-4.5 w-fit shrink-0 items-center rounded-sm border px-1.5 text-body-xs font-medium whitespace-nowrap",
         toneConfig[tone],
         className,
       )}

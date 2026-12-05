@@ -14,14 +14,14 @@ const toneConfig = {
 
 const sizeConfig = {
   sm: {
-    text: "text-subhead text-label-secondary",
+    text: "text-body-sm text-label-secondary",
     iconSize: 12,
     dotBox: "size-3",
     dot: "size-1.5",
     padded: "h-6 px-2",
   },
   md: {
-    text: "text-body font-medium text-label",
+    text: "text-body-md font-medium text-label",
     iconSize: 14,
     dotBox: "size-3.5",
     dot: "size-2",

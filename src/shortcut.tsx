@@ -14,7 +14,7 @@ export function Shortcut({
       {keys.map((key, index) => (
         <kbd
           key={index}
-          className="inline-flex h-5 min-w-5 items-center justify-center rounded-xs bg-state-hover px-1 font-sans text-caption text-label-secondary"
+          className="inline-flex h-5 min-w-5 items-center justify-center rounded-xs bg-state-hover px-1 font-sans text-body-xs text-label-secondary"
         >
           {key}
         </kbd>

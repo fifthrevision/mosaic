@@ -3,7 +3,7 @@ import { useState } from "react";
 import { ColumnLabel, Example } from "../studio/DesignHelpers";
 import { Button } from "./button";
 import { Select } from "./select";
-import { SettingsRow, SettingsSection } from "./settings";
+import { SettingsRow, SettingsGroup } from "./settings";
 
 export const meta = {
   title: "Select",
@@ -89,9 +89,9 @@ export const EdgeCases = () => (
 
 export const InContext = () => (
   <div className="flex flex-col gap-6">
-    <Example label="agent settings (SettingsSection, SettingsRow)">
+    <Example label="agent settings (SettingsGroup, SettingsRow)">
       <div className="w-150 px-4">
-        <SettingsSection title="Agent">
+        <SettingsGroup title="Agent">
           <SettingsRow label="Model" htmlFor="select-context-model">
             <Select id="select-context-model" defaultValue="sonnet">
               {MODEL_OPTIONS}
@@ -107,7 +107,7 @@ export const InContext = () => (
               <option value="90">90 days</option>
             </Select>
           </SettingsRow>
-        </SettingsSection>
+        </SettingsGroup>
       </div>
     </Example>
     <Example label="inline in a toolbar">

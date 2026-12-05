@@ -92,7 +92,7 @@ export function Chip({
     <span
       {...(interactive ? {} : (props as ComponentProps<"span">))}
       className={cn(
-        "group/scrolling-text inline-flex h-6 w-fit max-w-80 shrink-0 items-center rounded-h6 border bg-surface-floating-translucent text-subhead font-regular control-shadow-subtle",
+        "group/scrolling-text inline-flex h-6 w-fit max-w-80 shrink-0 items-center rounded-h6 border bg-surface-floating-translucent text-body-sm font-regular control-shadow-subtle",
         container,
         className,
       )}

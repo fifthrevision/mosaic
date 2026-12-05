@@ -79,7 +79,7 @@ function FileBarRow({
       <span
         className={cn(
           "truncate font-medium text-label",
-          controls === "sm" ? "text-subhead" : "text-body",
+          controls === "sm" ? "text-body-sm" : "text-body-md",
         )}
       >
         <span className="text-label-secondary">src / review / </span>
@@ -193,7 +193,7 @@ export const ActiveFilters = () => {
               key={title}
               className="flex h-10 items-center justify-between border-b border-separator-secondary"
             >
-              <span className="text-body text-label">{title}</span>
+              <span className="text-body-md text-label">{title}</span>
               <Status size="sm">Open</Status>
             </div>
           ))}
@@ -303,7 +303,7 @@ export const Clickable = () => {
     <div className="flex flex-col gap-6">
       <Example label="body opens the review, × leaves it">
         <div className="flex w-180 items-center gap-2 rounded-md bg-surface-shell px-3 py-2">
-          <span className="truncate text-body font-medium text-label">
+          <span className="truncate text-body-md font-medium text-label">
             <span className="text-label-secondary">src / review / </span>
             generate.ts
           </span>
@@ -341,7 +341,7 @@ export const Clickable = () => {
           </Chip>
         </div>
       </Example>
-      <div className="flex items-center gap-2 text-subhead text-label-secondary">
+      <div className="flex items-center gap-2 text-body-sm text-label-secondary">
         <span>Last action: {opened ?? "none"}</span>
         <Button
           variant="subtle"

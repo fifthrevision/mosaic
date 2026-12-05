@@ -39,7 +39,7 @@ function SelectionTable() {
       <div
         className={cn(
           TABLE_COLUMNS,
-          "h-8 border-b border-separator-primary text-subhead font-medium text-label-secondary",
+          "h-8 border-b border-separator-primary text-body-sm font-medium text-label-secondary",
         )}
       >
         <span>Agent</span>
@@ -62,7 +62,7 @@ function SelectionTable() {
             }
             className={cn(
               TABLE_COLUMNS,
-              "relative h-9 w-full border-b border-separator-secondary text-left text-body last:rounded-b-[7px] last:border-b-0 focus-visible:control-focus-ring",
+              "relative h-9 w-full border-b border-separator-secondary text-left text-body-md last:rounded-b-[7px] last:border-b-0 focus-visible:control-focus-ring",
               isSelected ? TABLE_ROW_SELECTED : "hover:bg-state-hover",
             )}
           >
@@ -133,7 +133,7 @@ function SelectionFileTree() {
             onClick={isFolder ? undefined : () => setCurrent(row.name)}
             style={{ paddingLeft: 6 + row.depth * 14 }}
             className={cn(
-              "flex h-6 w-full shrink-0 items-center gap-1.5 rounded-h6 pr-2 text-left text-subhead text-label focus-visible:control-focus-ring",
+              "flex h-6 w-full shrink-0 items-center gap-1.5 rounded-h6 pr-2 text-left text-body-sm text-label focus-visible:control-focus-ring",
               isSelected ? TREE_ROW_SELECTED : "hover:bg-state-hover",
             )}
           >
@@ -147,12 +147,12 @@ function SelectionFileTree() {
             <Icon size={14} className="shrink-0 text-shape-secondary" />
             <span className="min-w-0 flex-1 truncate">{row.name}</span>
             {row.added !== undefined && (
-              <span className="text-caption text-shape-constructive">
+              <span className="text-body-xs text-shape-constructive">
                 +{row.added}
               </span>
             )}
             {row.removed !== undefined && (
-              <span className="text-caption text-shape-destructive">
+              <span className="text-body-xs text-shape-destructive">
                 −{row.removed}
               </span>
             )}

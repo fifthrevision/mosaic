@@ -41,37 +41,37 @@ export const IconColors = () => (
         <Button icon={Plus}>New agent</Button>
       </Annotated>
       <Annotated role="shape-secondary (icons in content)">
-        <span className="flex items-center gap-2 text-body text-label">
+        <span className="flex items-center gap-2 text-body-md text-label">
           <Search size={16} className="text-shape-secondary" />
           Search agents
         </span>
       </Annotated>
       <Annotated role="shape-tertiary (de-emphasized)">
-        <span className="flex items-center gap-2 text-body text-label">
+        <span className="flex items-center gap-2 text-body-md text-label">
           Billing
           <ChevronRight size={16} className="text-shape-tertiary" />
         </span>
       </Annotated>
       <Annotated role="shape-theme (confirmations, checked)">
-        <span className="flex items-center gap-2 text-body text-label">
+        <span className="flex items-center gap-2 text-body-md text-label">
           <CircleCheck size={16} className="text-shape-theme" />
           Changes saved
         </span>
       </Annotated>
       <Annotated role="shape-constructive (positive status)">
-        <span className="flex items-center gap-2 text-body text-label">
+        <span className="flex items-center gap-2 text-body-md text-label">
           <CircleCheck size={16} className="text-shape-constructive" />
           Run passed
         </span>
       </Annotated>
       <Annotated role="shape-warning (needs a look)">
-        <span className="flex items-center gap-2 text-body text-label">
+        <span className="flex items-center gap-2 text-body-md text-label">
           <TriangleAlert size={16} className="text-shape-warning" />
           Configuration changed
         </span>
       </Annotated>
       <Annotated role="shape-destructive (errors)">
-        <span className="flex items-center gap-2 text-body text-label">
+        <span className="flex items-center gap-2 text-body-md text-label">
           <CircleX size={16} className="text-shape-destructive" />
           Run failed
         </span>
@@ -119,7 +119,7 @@ export const Sizes = () => (
 export const EdgeCases = () => (
   <div className="flex flex-col gap-6">
     <Example label="no className: inherits the parent's text color">
-      <span className="flex items-center gap-2 text-body text-label-link">
+      <span className="flex items-center gap-2 text-body-md text-label-link">
         <SVGIcon svg={SPARK_SVG} size={16} />
         Theme-colored parent
       </span>
@@ -167,10 +167,10 @@ export const InContext = () => (
       <div className="flex w-120 items-center gap-3 rounded-md border border-separator-secondary bg-surface-card px-4 py-3 card-shadow">
         <SVGIcon svg={SPARK_SVG} size={20} className="text-shape-theme" />
         <div className="flex flex-1 flex-col">
-          <span className="text-body font-medium text-label">
+          <span className="text-body-md font-medium text-label">
             Support Triage
           </span>
-          <span className="text-subhead text-label-secondary">
+          <span className="text-body-sm text-label-secondary">
             Runs on every new ticket
           </span>
         </div>

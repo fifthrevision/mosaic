@@ -147,7 +147,7 @@ function AutocompleteSpecimen({ items }: { items: SpecimenItem[] }) {
             key={item.label}
             aria-selected={item.selected || undefined}
             className={cn(
-              "flex h-8 items-center gap-2 rounded-sm px-2 text-body text-label",
+              "flex h-8 items-center gap-2 rounded-sm px-2 text-body-md text-label",
               item.selected && "bg-state-hover",
             )}
           >
@@ -246,7 +246,7 @@ export const InContext = () => {
                 files={SAMPLE_FILES}
               />
             </div>
-            <p className="text-body text-label-secondary">
+            <p className="text-body-md text-label-secondary">
               Type {"{{"} to insert an input, or @ to reference a file.
             </p>
           </div>

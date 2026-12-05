@@ -95,7 +95,7 @@ export const InContext = () => (
   <div className="flex flex-col gap-6">
     <Example label="agent reply in a chat">
       <div className="flex w-120 flex-col gap-3">
-        <p className="self-end rounded-lg bg-surface-bubble px-3 py-2 text-body text-label">
+        <p className="self-end rounded-lg bg-surface-bubble px-3 py-2 text-body-md text-label">
           Which tickets need a human today?
         </p>
         <Markdown
@@ -113,7 +113,7 @@ export const InContext = () => (
     </Example>
     <Example label="run output card">
       <div className="flex w-120 flex-col gap-3 rounded-md border border-separator-secondary bg-surface-card p-4 card-shadow">
-        <h3 className="text-title text-label">Weekly digest</h3>
+        <h3 className="text-heading-md text-label">Weekly digest</h3>
         <Markdown
           text={[
             "### Highlights",

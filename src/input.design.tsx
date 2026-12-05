@@ -109,14 +109,14 @@ function AgentSearch() {
       />
       <ul className="rounded-md border border-separator-secondary bg-surface-card card-shadow">
         {matches.length === 0 ? (
-          <li className="px-3 py-2 text-body text-label-tertiary">
+          <li className="px-3 py-2 text-body-md text-label-tertiary">
             No agents match “{query}”
           </li>
         ) : (
           matches.map((agent) => (
             <li
               key={agent}
-              className="border-b border-separator-secondary px-3 py-2 text-body text-label last:border-b-0"
+              className="border-b border-separator-secondary px-3 py-2 text-body-md text-label last:border-b-0"
             >
               {agent}
             </li>

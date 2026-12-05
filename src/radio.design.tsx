@@ -47,7 +47,7 @@ function PlanGroup() {
         {PLANS.map((option) => (
           <Label
             key={option.value}
-            className="inline-flex items-center gap-2 text-body font-regular text-label"
+            className="inline-flex items-center gap-2 text-body-md font-regular text-label"
           >
             <Radio
               name="radio-plan"
@@ -69,7 +69,7 @@ export const Group = () => <PlanGroup />;
 export const EdgeCases = () => (
   <div className="flex flex-col gap-6">
     <Example label="long label wraps (items-start)">
-      <Label className="flex w-80 items-start gap-2 text-body font-regular text-label">
+      <Label className="flex w-80 items-start gap-2 text-body-md font-regular text-label">
         <Radio name="radio-long" className="mt-0.5" defaultChecked />
         Run on every push to any branch, including forks and draft pull requests
       </Label>
@@ -80,11 +80,11 @@ export const EdgeCases = () => (
         aria-label="Region"
         className="flex flex-col gap-2"
       >
-        <Label className="inline-flex items-center gap-2 text-body font-regular text-label">
+        <Label className="inline-flex items-center gap-2 text-body-md font-regular text-label">
           <Radio name="radio-region" defaultChecked />
           US East
         </Label>
-        <Label className="inline-flex items-center gap-2 text-body font-regular text-label-tertiary">
+        <Label className="inline-flex items-center gap-2 text-body-md font-regular text-label-tertiary">
           <Radio name="radio-region" disabled />
           EU West (coming soon)
         </Label>
@@ -115,7 +115,7 @@ function TriggerSettings() {
   const [trigger, setTrigger] = useState<string>("schedule");
   return (
     <div className="flex w-120 flex-col gap-3 rounded-md border border-separator-secondary bg-surface-card p-4 card-shadow">
-      <h2 className="text-title text-label">Trigger</h2>
+      <h2 className="text-heading-md text-label">Trigger</h2>
       <div
         role="radiogroup"
         aria-label="Trigger"
@@ -134,11 +134,11 @@ function TriggerSettings() {
             <div className="flex flex-col">
               <Label
                 htmlFor={`radio-trigger-${option.value}`}
-                className="text-body text-label"
+                className="text-body-md text-label"
               >
                 {option.label}
               </Label>
-              <p className="text-body text-label-secondary">
+              <p className="text-body-md text-label-secondary">
                 {option.description}
               </p>
             </div>
@@ -165,7 +165,7 @@ export const InContext = () => (
           {["Markdown", "JSON", "Plain text"].map((format, index) => (
             <Label
               key={format}
-              className="inline-flex items-center gap-2 text-body font-regular text-label"
+              className="inline-flex items-center gap-2 text-body-md font-regular text-label"
             >
               <Radio name="radio-format" defaultChecked={index === 0} />
               {format}

@@ -211,7 +211,7 @@ function RunsHeader() {
   const [layout, setLayout] = useState<"list" | "grid">("list");
   return (
     <div className="flex w-120 items-center justify-between">
-      <h2 className="text-title text-label">Runs</h2>
+      <h2 className="text-heading-md text-label">Runs</h2>
       <SegmentedControl
         aria-label="Layout"
         options={LAYOUT}

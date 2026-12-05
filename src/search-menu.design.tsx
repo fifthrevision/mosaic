@@ -32,7 +32,7 @@ const SYMBOLS: CodeSymbol[] = [
 function SymbolRow({ symbol }: { symbol: CodeSymbol }) {
   return (
     <>
-      <span className="w-[3ch] shrink-0 text-right font-mono text-subhead text-label-tertiary tabular-nums">
+      <span className="w-[3ch] shrink-0 text-right font-mono text-body-sm text-label-tertiary tabular-nums">
         {symbol.line}
       </span>
       <span className="min-w-0 truncate">{symbol.name}</span>
@@ -92,7 +92,7 @@ function SymbolMenu({
       >
         <SymbolRows symbols={visible} onPick={setPicked} />
       </SearchMenu>
-      <span className="text-subhead text-label-secondary">
+      <span className="text-body-sm text-label-secondary">
         highlighted: {highlighted || "—"} · picked: {picked || "—"}
       </span>
     </div>
@@ -200,7 +200,7 @@ export const AsyncResults = () => {
             <SymbolRows symbols={symbols} onPick={setPicked} />
           )}
         </SearchMenu>
-        <span className="text-subhead text-label-secondary">
+        <span className="text-body-sm text-label-secondary">
           highlighted: {highlighted || "—"} · picked: {picked || "—"}
         </span>
       </div>
@@ -242,7 +242,7 @@ export const LongList = () => {
         >
           <SymbolRows symbols={visible} onPick={setPicked} />
         </SearchMenu>
-        <span className="text-subhead text-label-secondary">
+        <span className="text-body-sm text-label-secondary">
           highlighted: {highlighted || "—"} · picked: {picked || "—"}
         </span>
       </div>

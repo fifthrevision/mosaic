@@ -11,8 +11,8 @@ export function Toaster({ theme = "system" }: { theme?: Theme }) {
         classNames: {
           toast:
             "rounded-md! border! border-separator-primary-translucent! glass-surface! overlay-shadow! text-label!",
-          title: "text-body! font-medium! text-label!",
-          description: "text-body! text-label-secondary!",
+          title: "text-body-md! font-medium! text-label!",
+          description: "type-description!",
           closeButton:
             "border-separator-primary-translucent! glass-surface! text-label-secondary! hover:text-label!",
           success: "[&_[data-icon]]:text-shape-theme!",

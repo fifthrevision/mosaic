@@ -78,7 +78,7 @@ function ShareAgent() {
   const hasInvalid = emails.some((email) => !isValidEmail(email));
   return (
     <div className="flex w-120 flex-col gap-4 rounded-md border border-separator-secondary bg-surface-card p-4 card-shadow">
-      <h3 className="text-title text-label">Share PR Summarizer</h3>
+      <h3 className="text-heading-md text-label">Share PR Summarizer</h3>
       <div className="flex flex-col gap-1.5">
         <Label htmlFor="email-context-share">Invite people</Label>
         <EmailInput
@@ -87,7 +87,7 @@ function ShareAgent() {
           onChange={setEmails}
         />
         {hasInvalid && (
-          <p className="text-body text-label-destructive">
+          <p className="text-body-md text-label-destructive">
             Fix the addresses in red before sending.
           </p>
         )}

@@ -48,7 +48,7 @@ export const Layers = () => (
     </div>
     <div className="relative h-56 overflow-hidden rounded-xl bg-surface-canvas p-6">
       <div className="rounded-md border border-separator-secondary bg-surface-card p-6 card-shadow">
-        <p className="text-body text-label">Page content behind the modal</p>
+        <p className="text-body-md text-label">Page content behind the modal</p>
       </div>
       <div className="absolute inset-0 flex items-center justify-end gap-4 bg-surface-scrim px-6">
         <ColumnLabel>surface-scrim</ColumnLabel>
@@ -75,29 +75,29 @@ export const States = () => (
     </Rule>
     <div className="flex w-96 flex-col gap-1 rounded-xl bg-surface-shell p-3">
       <div className="flex items-center justify-between rounded-md px-3 py-2">
-        <span className="text-body font-medium text-label-secondary">
+        <span className="text-body-md font-medium text-label-secondary">
           Agents
         </span>
         <ColumnLabel>at rest</ColumnLabel>
       </div>
       <div className="flex items-center justify-between rounded-md bg-state-hover px-3 py-2">
-        <span className="text-body font-medium text-label-secondary">
+        <span className="text-body-md font-medium text-label-secondary">
           Evaluations
         </span>
         <ColumnLabel>state-hover</ColumnLabel>
       </div>
       <div className="flex items-center justify-between rounded-md bg-state-active px-3 py-2">
-        <span className="text-body font-medium text-label-secondary">
+        <span className="text-body-md font-medium text-label-secondary">
           Datasets
         </span>
         <ColumnLabel>state-active (pressed or open)</ColumnLabel>
       </div>
       <div className="flex items-center justify-between rounded-md bg-state-destination px-3 py-2 control-shadow">
-        <span className="text-body font-medium text-label">Settings</span>
+        <span className="text-body-md font-medium text-label">Settings</span>
         <ColumnLabel>state-destination (where you are)</ColumnLabel>
       </div>
       <div className="flex items-center justify-between rounded-md border border-separator-selected bg-state-selected px-3 py-2 selection-shadow">
-        <span className="text-body font-medium text-label">Billing</span>
+        <span className="text-body-md font-medium text-label">Billing</span>
         <ColumnLabel>state-selected (what you picked)</ColumnLabel>
       </div>
     </div>
@@ -110,7 +110,7 @@ export const Diff = () => (
       The line role marks a changed line; the text role marks the changed span
       within it.
     </Rule>
-    <div className="overflow-hidden rounded-md border border-separator-secondary font-mono text-caption text-label">
+    <div className="overflow-hidden rounded-md border border-separator-secondary font-mono text-body-xs text-label">
       <div className="px-3 py-1">const retries = options.retries;</div>
       <div className="flex justify-between bg-diff-removed-line px-3 py-1">
         <span>

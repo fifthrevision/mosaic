@@ -94,7 +94,7 @@ function Conversation() {
           {messages.map((message) => (
             <li
               key={message.id}
-              className="max-w-80 rounded-lg bg-surface-bubble px-3 py-2 text-body text-label"
+              className="max-w-80 rounded-lg bg-surface-bubble px-3 py-2 text-body-md text-label"
             >
               {message.text}
             </li>
@@ -102,7 +102,7 @@ function Conversation() {
         </ul>
       )}
       {streaming && (
-        <p className="text-body shimmer-text">Agent is responding…</p>
+        <p className="text-body-md shimmer-text">Agent is responding…</p>
       )}
       <ChatInput
         value={value}
@@ -242,10 +242,10 @@ export const InContext = () => (
     <Example label="agent chat with a model picker in leading">
       <div className="flex w-120 flex-col gap-3 rounded-md border border-separator-secondary bg-surface-card p-4 card-shadow">
         <div className="flex flex-col gap-2">
-          <p className="self-end rounded-lg bg-surface-bubble px-3 py-2 text-body text-label">
+          <p className="self-end rounded-lg bg-surface-bubble px-3 py-2 text-body-md text-label">
             Summarize last night’s merged PRs.
           </p>
-          <p className="text-body text-label">
+          <p className="text-body-md text-label">
             Seven PRs merged. Three touch the run scheduler; one changes the
             billing webhook and needs a second review.
           </p>
@@ -255,7 +255,7 @@ export const InContext = () => (
     </Example>
     <Example label="run in progress (stop, no steering)">
       <div className="flex w-120 flex-col gap-3 rounded-md border border-separator-secondary bg-surface-card p-4 card-shadow">
-        <p className="text-body shimmer-text">Reading 42 files…</p>
+        <p className="text-body-md shimmer-text">Reading 42 files…</p>
         <ChatInput
           value=""
           onChange={noop}

@@ -1,14 +1,14 @@
 import { Bot, KeyRound, Settings } from "lucide-react";
 import { useState } from "react";
 import { ColumnLabel, Example } from "../studio/DesignHelpers";
+import { NavGroupLabel } from "./nav-group-label";
 import { NavItem } from "./nav-item";
-import { SectionHeader } from "./section-header";
 
 export const meta = {
-  title: "NavItem",
+  title: "Item",
   group: "Navigation",
   description:
-    "Sidebar row with an optional icon and an active state: a link, or render a router link or a button",
+    "NavItem is a sidebar row with an optional icon and an active state: a link, or render a router link or a button. NavGroupLabel names a group of them.",
 };
 
 const SIZES = ["md", "sm"] as const;
@@ -69,7 +69,7 @@ function Sidebar({
   const [current, setCurrent] = useState("agents");
   return (
     <nav className="flex w-56 flex-col gap-0.5 rounded-md bg-surface-shell px-4 py-2">
-      <SectionHeader title="Workspace" />
+      <NavGroupLabel title="Workspace" />
       {ITEMS.map((item) => (
         <NavItem
           key={item.key}

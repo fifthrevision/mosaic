@@ -33,7 +33,7 @@ export const States = () => (
     <div className="flex flex-col gap-1.5">
       <Label htmlFor="label-states-schedule">Schedule</Label>
       <Input id="label-states-schedule" defaultValue="0 9 * * 1-5" />
-      <p className="text-body text-label-secondary">
+      <p className="text-body-md text-label-secondary">
         Cron expression, in your workspace’s time zone.
       </p>
     </div>

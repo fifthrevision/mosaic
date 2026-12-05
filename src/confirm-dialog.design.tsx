@@ -140,7 +140,7 @@ function AgentList() {
           key={agent}
           className="flex items-center justify-between border-b border-separator-secondary py-2 pr-2 pl-4 last:border-b-0"
         >
-          <span className="text-body text-label">{agent}</span>
+          <span className="text-body-md text-label">{agent}</span>
           <IconButton
             icon={Trash2}
             variant="subtle"
@@ -162,7 +162,7 @@ function AgentList() {
       ))}
       {agents.length === 0 && (
         <div className="flex items-center justify-between py-2 pr-2 pl-4">
-          <span className="text-body text-label-tertiary">No agents</span>
+          <span className="text-body-md text-label-tertiary">No agents</span>
           <Button
             size="sm"
             variant="subtle"

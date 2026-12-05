@@ -42,7 +42,7 @@ function DialogTitle({
 }: React.HTMLAttributes<HTMLHeadingElement>) {
   return (
     <BaseDialog.Title
-      className={cn("text-title text-label", className)}
+      className={cn("type-section-heading", className)}
       {...props}
     />
   );
@@ -55,11 +55,7 @@ function DialogDescription({
 }: React.HTMLAttributes<HTMLParagraphElement> & { visuallyHidden?: boolean }) {
   return (
     <BaseDialog.Description
-      className={cn(
-        "text-body text-label-secondary",
-        visuallyHidden && "sr-only",
-        className,
-      )}
+      className={cn("type-description", visuallyHidden && "sr-only", className)}
       {...props}
     />
   );

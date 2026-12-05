@@ -20,19 +20,20 @@
   --font-sans: "Inter Variable", system-ui, sans-serif;
   --font-mono:
     "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-  /* Role names replace Tailwind's size scale; text-sm/text-base/etc. no
+  /* The ramp replaces Tailwind's size scale; text-sm/text-base/etc. no
      longer generate CSS. Line height is inherited from body, except on the
      two headings, which carry their own so reading-area can tighten them. */
   --text-*: initial;
-  --text-caption: 0.75rem; /* 12px — component internals only */
-  --text-subhead: 0.8125rem; /* 13px */
-  --text-body: 0.875rem; /* 14px */
-  --text-title: 1rem; /* 16px */
-  --text-title--line-height: 1.5;
-  --text-title--font-weight: 500;
-  --text-large-title: 1.125rem; /* 18px */
-  --text-large-title--line-height: 1.5;
-  --text-large-title--font-weight: 600;
+  --text-body-xs: 0.75rem; /* 12px — component internals only */
+  --text-body-sm: 0.8125rem; /* 13px */
+  --text-body-md: 0.875rem; /* 14px */
+  --text-body-lg: 1rem; /* 16px */
+  --text-heading-md: 1rem; /* 16px */
+  --text-heading-md--line-height: 1.5;
+  --text-heading-md--font-weight: 500;
+  --text-heading-lg: 1.125rem; /* 18px */
+  --text-heading-lg--line-height: 1.5;
+  --text-heading-lg--font-weight: 600;
 
   /* Dialog widths */
   --width-dialog-small: 27.5rem; /* 440px */
@@ -331,7 +332,7 @@
 }
 
 @utility mosaic-field {
-  @apply rounded-md border border-separator-secondary bg-surface-input text-body font-medium text-label input-shadow placeholder:text-label-tertiary outline-none hover:not-disabled:border-separator-input-hover focus:not-disabled:border-separator-input-focus disabled:cursor-not-allowed disabled:opacity-50;
+  @apply rounded-md border border-separator-secondary bg-surface-input type-name input-shadow placeholder:text-label-tertiary outline-none hover:not-disabled:border-separator-input-hover focus:not-disabled:border-separator-input-focus disabled:cursor-not-allowed disabled:opacity-50;
 }
 @utility mosaic-input {
   @apply mosaic-field h-8 w-full px-3 py-1.5;
@@ -347,10 +348,10 @@
   @apply inline-flex w-fit shrink-0 items-center justify-center overflow-hidden rounded-md font-medium select-none max-w-80 focus-visible:control-focus-ring disabled:opacity-50 disabled:cursor-not-allowed;
 }
 @utility mosaic-button-sm {
-  @apply h-6 gap-1.5 px-2 text-subhead rounded-h6;
+  @apply h-6 gap-1.5 px-2 text-body-sm rounded-h6;
 }
 @utility mosaic-button-md {
-  @apply h-8 gap-1.75 px-3 text-body;
+  @apply h-8 gap-1.75 px-3 text-body-md;
 }
 @utility mosaic-button-default {
   @apply border border-separator-secondary bg-surface-button text-label control-shadow hover:not-disabled:bg-state-button-hover active:not-disabled:control-shadow-active active:not-disabled:translate-y-px data-pressed:control-shadow-active data-pressed:translate-y-px data-pressed:bg-state-button-hover;
@@ -379,34 +380,58 @@
 
 /* "opsz" needs Inter's optical-size build (@fontsource-variable/inter/opsz.css);
    the default build has no such axis and silently renders the text cut. */
-@utility text-large-title {
+@utility text-heading-lg {
   font-variation-settings: "opsz" 32;
 }
-/* The type roles read these variables, so every role inside the scope steps
-   up together: body takes the title size, and each heading sits 4px above
-   the level below it. Subhead and caption keep their size. Prose loosens to
-   1.6; the headings tighten to 1.25, as a looser line pulls a wrapped
-   heading apart. */
+/* The ramp reads these variables, so the steps inside the scope move up
+   together: body-md takes the heading-md size, and each heading sits 4px
+   above the level below it. body-lg, body-sm and body-xs keep their size.
+   Prose loosens to 1.6; the headings tighten to 1.25, as a looser line pulls
+   a wrapped heading apart. */
 @utility reading-area {
-  --text-body: 1rem; /* 16px */
-  --text-title: 1.25rem; /* 20px */
-  --text-title--line-height: 1.25;
-  --text-large-title: 1.5rem; /* 24px */
-  --text-large-title--line-height: 1.25;
+  --text-body-md: 1rem; /* 16px */
+  --text-heading-md: 1.25rem; /* 20px */
+  --text-heading-md--line-height: 1.25;
+  --text-heading-lg: 1.5rem; /* 24px */
+  --text-heading-lg--line-height: 1.25;
   line-height: 1.6;
 }
 /* Puts a region inside reading-area back on the interface sizes. The values
    repeat the ones in @theme and must change with them. */
 @utility interface-area {
-  --text-body: 0.875rem;
-  --text-title: 1rem;
-  --text-title--line-height: 1.5;
-  --text-large-title: 1.125rem;
-  --text-large-title--line-height: 1.5;
+  --text-body-md: 0.875rem;
+  --text-heading-md: 1rem;
+  --text-heading-md--line-height: 1.5;
+  --text-heading-lg: 1.125rem;
+  --text-heading-lg--line-height: 1.5;
   line-height: 1.5;
 }
+@utility type-page-title {
+  @apply text-heading-lg text-label;
+}
+@utility type-section-heading {
+  @apply text-heading-md text-label;
+}
+@utility type-description {
+  @apply text-body-md text-label-secondary;
+}
+@utility type-name {
+  @apply text-body-md font-medium text-label;
+}
+@utility type-group-header {
+  @apply text-body-sm font-semibold text-label-secondary;
+}
+@utility type-detail {
+  @apply text-body-sm text-label-secondary;
+}
+@utility type-field-label {
+  @apply text-body-sm font-medium text-label-secondary;
+}
+@utility type-nav-group-label {
+  @apply text-body-sm font-medium text-label-tertiary;
+}
 @utility mosaic-label {
-  @apply text-subhead font-medium text-label-secondary;
+  @apply type-field-label;
 }
 @utility mosaic-th {
   @apply border-b border-separator-primary px-2 py-1.5 text-left font-medium;
@@ -420,10 +445,10 @@
   @apply -mx-2 flex min-w-0 shrink-0 items-center overflow-hidden px-2 text-left font-medium text-label-secondary no-underline hover:bg-state-hover focus-visible:control-focus-ring;
 }
 @utility mosaic-nav-item-sm {
-  @apply h-6 gap-2 rounded-h6 text-subhead;
+  @apply h-6 gap-2 rounded-h6 text-body-sm;
 }
 @utility mosaic-nav-item-md {
-  @apply h-8 gap-3 rounded-md text-body;
+  @apply h-8 gap-3 rounded-md text-body-md;
 }
 @utility mosaic-nav-item-active {
   @apply bg-state-destination text-label control-shadow hover:bg-state-destination;
@@ -443,7 +468,7 @@
     var(--color-surface-floating) 40%,
     transparent
   );
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.7' numOctaves='3' stitchTiles='stitch' result='grain'/%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.02' numOctaves='2' seed='7' stitchTiles='stitch' result='warp'/%3E%3CfeDisplacementMap in='grain' in2='warp' scale='24' xChannelSelector='R' yChannelSelector='G'/%3E%3CfeColorMatrix values='1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 3 -1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.15'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.7' numOctaves='3' stitchTiles='stitch' result='grain'/%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.02' numOctaves='2' seed='7' stitchTiles='stitch' result='warp'/%3E%3CfeDisplacementMap in='grain' in2='warp' scale='24' xChannelSelector='R' yChannelSelector='G'/%3E%3CfeColorMatrix values='1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 4 -2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.25'/%3E%3C/svg%3E");
   backdrop-filter: blur(12px) saturate(180%);
 
   @variant dark {

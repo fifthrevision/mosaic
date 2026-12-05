@@ -11,7 +11,7 @@ export function EmptyState({
   /** "card" stands alone as a Card; "plain" sits inside an already-carded container. */
   variant?: "card" | "plain";
 }) {
-  const text = <p className="text-body text-label-tertiary">{children}</p>;
+  const text = <p className="text-body-md text-label-tertiary">{children}</p>;
   if (variant === "plain") {
     return (
       <div

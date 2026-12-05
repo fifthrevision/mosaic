@@ -124,7 +124,7 @@ function EntryRows({
 
 function Picked({ value }: { value: string }) {
   return (
-    <span className="text-subhead text-label-secondary">
+    <span className="text-body-sm text-label-secondary">
       picked: {value || "—"}
     </span>
   );
@@ -147,7 +147,7 @@ export const OpenedByShortcut = () => {
   const visible = rankBySearch(MIXED, search, (entry) => entry.title);
   return (
     <div className="flex flex-col items-start gap-2">
-      <span className="flex items-center gap-2 text-body text-label-secondary">
+      <span className="flex items-center gap-2 text-body-md text-label-secondary">
         Press <Shortcut keys={["⌘", "K"]} /> to open
       </span>
       <CommandMenu
@@ -303,7 +303,7 @@ export const LongList = () => {
       >
         <EntryRows entries={visible} onPick={setPicked} />
       </CommandMenu>
-      <span className="text-subhead text-label-secondary">
+      <span className="text-body-sm text-label-secondary">
         highlighted: {highlighted || "—"}
       </span>
       <Picked value={picked} />
@@ -375,7 +375,7 @@ export const AsyncSearch = () => {
           ))
         )}
       </CommandMenu>
-      <span className="text-subhead text-label-secondary">
+      <span className="text-body-sm text-label-secondary">
         highlighted: {highlighted || "—"}
       </span>
       <Picked value={picked} />

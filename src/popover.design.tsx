@@ -34,7 +34,7 @@ export const Placements = () => (
             <Popover>
               <PopoverTrigger render={<Button size="sm">Open</Button>} />
               <PopoverContent side={side} align={align} className="w-56 p-3">
-                <p className="text-body text-label-secondary">
+                <p className="text-body-md text-label-secondary">
                   side {side}, align {align}
                 </p>
               </PopoverContent>
@@ -105,7 +105,7 @@ export const EdgeCases = () => (
             className="flex w-72 flex-col gap-2 p-3"
           >
             {Array.from({ length: 40 }, (_, index) => (
-              <p key={index} className="text-subhead text-label-secondary">
+              <p key={index} className="text-body-sm text-label-secondary">
                 Step {index + 1}: fetched pull request #{900 + index}
               </p>
             ))}
@@ -118,7 +118,9 @@ export const EdgeCases = () => (
         <Popover>
           <PopoverTrigger render={<Button size="sm">Bare</Button>} />
           <PopoverContent align="start">
-            <p className="text-body text-label-secondary">Unpadded content</p>
+            <p className="text-body-md text-label-secondary">
+              Unpadded content
+            </p>
           </PopoverContent>
         </Popover>
       </div>
@@ -128,7 +130,7 @@ export const EdgeCases = () => (
         <Popover>
           <PopoverTrigger render={<Button size="sm">Webhook</Button>} />
           <PopoverContent align="start" className="w-64 p-3">
-            <p className="text-body break-all text-label">
+            <p className="text-body-md break-all text-label">
               https://hooks.sunnyday.dev/agents/pr-summarizer/runs/7f3a9c2e41b84d0f9a1e
             </p>
           </PopoverContent>
@@ -143,8 +145,8 @@ function ScheduleRow() {
   return (
     <div className="flex w-120 items-center justify-between rounded-md border border-separator-secondary bg-surface-card px-4 py-3 card-shadow">
       <div className="flex flex-col">
-        <span className="text-body font-medium text-label">Schedule</span>
-        <span className="text-subhead text-label-secondary">
+        <span className="text-body-md font-medium text-label">Schedule</span>
+        <span className="text-body-sm text-label-secondary">
           {enabled ? "Weekdays at 9:00" : "Off"}
         </span>
       </div>

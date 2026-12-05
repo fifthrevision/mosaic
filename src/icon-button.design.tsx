@@ -141,7 +141,7 @@ function WindowBar() {
         title="Sidebar (⌘B)"
         aria-label="Sidebar"
       />
-      <span className="text-body text-label-secondary">review.md</span>
+      <span className="text-body-md text-label-secondary">review.md</span>
       <IconButton
         icon={inspector ? PanelRight : PanelRightDashed}
         variant="subtle"
@@ -157,7 +157,7 @@ function WindowBar() {
 function BleedRow({ bleed }: { bleed?: "end" }) {
   return (
     <div className="flex w-96 items-center justify-between">
-      <h2 className="text-title text-label">Instructions</h2>
+      <h2 className="text-heading-md text-label">Instructions</h2>
       <IconButton
         icon={Ellipsis}
         variant="subtle"
@@ -173,14 +173,14 @@ export const Bleed = () => (
     <div className="flex flex-col gap-2">
       <ColumnLabel>bleed="end": icon on the text edge</ColumnLabel>
       <BleedRow bleed="end" />
-      <p className="w-96 text-right text-body text-label-secondary">
+      <p className="w-96 text-right text-body-md text-label-secondary">
         Right edge of the text column
       </p>
     </div>
     <div className="flex flex-col gap-2">
       <ColumnLabel>no bleed: icon 8px in</ColumnLabel>
       <BleedRow />
-      <p className="w-96 text-right text-body text-label-secondary">
+      <p className="w-96 text-right text-body-md text-label-secondary">
         Right edge of the text column
       </p>
     </div>
@@ -202,7 +202,7 @@ export const InContext = () => (
     <div className="flex flex-col gap-2">
       <ColumnLabel>card header actions</ColumnLabel>
       <div className="flex w-96 items-center justify-between rounded-md border border-separator-secondary bg-surface-card px-4 py-3 card-shadow">
-        <span className="text-title text-label">Instructions</span>
+        <span className="text-heading-md text-label">Instructions</span>
         <div className="flex items-center gap-1">
           <IconButton
             icon={Plus}

@@ -23,7 +23,7 @@ export const Variants = () => (
     <Example label="overflows maxHeight={96} (fade shows)">
       <div className="rounded-md border border-separator-secondary bg-surface-card p-4">
         <TruncatedText maxHeight={96} fadeClassName="from-surface-card">
-          <p className="whitespace-pre-wrap text-body text-label-secondary">
+          <p className="whitespace-pre-wrap text-body-md text-label-secondary">
             {INSTRUCTIONS}
           </p>
         </TruncatedText>
@@ -32,7 +32,7 @@ export const Variants = () => (
     <Example label="fits (no clamp, no fade)">
       <div className="rounded-md border border-separator-secondary bg-surface-card p-4">
         <TruncatedText maxHeight={96} fadeClassName="from-surface-card">
-          <p className="text-body text-label-secondary">
+          <p className="text-body-md text-label-secondary">
             Summarize the pull request in three bullets.
           </p>
         </TruncatedText>
@@ -49,7 +49,7 @@ function ExpandableInstructions() {
         maxHeight={expanded ? 10000 : 72}
         fadeClassName="from-surface-card"
       >
-        <p className="whitespace-pre-wrap text-body text-label-secondary">
+        <p className="whitespace-pre-wrap text-body-md text-label-secondary">
           {INSTRUCTIONS}
         </p>
       </TruncatedText>
@@ -71,7 +71,7 @@ export const EdgeCases = () => (
     <Example label='on a subdued region (fadeClassName="from-surface-card-subdued")'>
       <div className="rounded-md bg-surface-card-subdued p-4">
         <TruncatedText maxHeight={72} fadeClassName="from-surface-card-subdued">
-          <p className="whitespace-pre-wrap text-body text-label-secondary">
+          <p className="whitespace-pre-wrap text-body-md text-label-secondary">
             {INSTRUCTIONS}
           </p>
         </TruncatedText>
@@ -80,7 +80,7 @@ export const EdgeCases = () => (
     <Example label="no fadeClassName (gradient has no color)">
       <div className="rounded-md border border-separator-secondary bg-surface-card p-4">
         <TruncatedText maxHeight={72}>
-          <p className="whitespace-pre-wrap text-body text-label-secondary">
+          <p className="whitespace-pre-wrap text-body-md text-label-secondary">
             {INSTRUCTIONS}
           </p>
         </TruncatedText>
@@ -109,9 +109,9 @@ export const InContext = () => (
           key={agent.name}
           className="flex flex-col gap-1 rounded-md border border-separator-secondary bg-surface-card p-4 card-shadow"
         >
-          <h2 className="text-title text-label">{agent.name}</h2>
+          <h2 className="text-heading-md text-label">{agent.name}</h2>
           <TruncatedText maxHeight={63} fadeClassName="from-surface-card">
-            <p className="text-body text-label-secondary">
+            <p className="text-body-md text-label-secondary">
               {agent.description}
             </p>
           </TruncatedText>

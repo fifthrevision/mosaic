@@ -18,13 +18,13 @@ components passed as `icon={Trash2}`, not elements.
 
 - `primary` isn't a filled button. It's the same raised surface with a
   theme-colored label: use it for the action the view or dialog exists for.
-- `subtle` has no chrome: toolbars, `SectionHeader` actions, low-emphasis
+- `subtle` has no chrome: toolbars, `GroupHeader` actions, low-emphasis
   actions.
 - `destructive` for delete, remove, disconnect.
 - `bleed` is for a `subtle` button at the start or end of a line of text
   ("Add member" under a list, a menu trigger at the end of a heading row):
   the button pulls out by its own padding so its icon or label sits on the
-  text edge. Leave it off in toolbars, button groups, and `SectionHeader`
+  text edge. Leave it off in toolbars, button groups, and `GroupHeader`
   actions, and on buttons with chrome: their box is what lines up.
 - `title` shows a Mosaic `Tooltip`, not the native one. It works on a
   disabled or loading button too, so use it to say why a button is disabled.
@@ -267,11 +267,11 @@ animation, the place to reset form state. Build it from its parts:
 - A field label is never the first thing under the title: a small grey
   label can't hold the top of the dialog. When the body starts with a
   field, either show the description or start the body with a paragraph
-  (`text-body text-label-secondary`) above the first label. A
+  (`text-body-md text-label-secondary`) above the first label. A
   `visuallyHidden` description counts as no description here.
 - A dialog with sidebar navigation, such as settings, shows a page in each
-  pane. Its title is a page title: `<Dialog.Title className="text-large-title">`,
-  with the pane's sections under `text-title` headings.
+  pane. Its title is a page title: `<Dialog.Title className="text-heading-lg">`,
+  with the pane's sections under `text-heading-md` headings.
 - Always put everything between the header and actions in `Dialog.Body`,
   even short content. It scrolls with edge fades while the header, close
   button, and actions stay in view. Without it, tall content scrolls the
@@ -518,15 +518,16 @@ isn't clickable and doesn't hold user data or state. State is a `Status`.
 | ------------------- | -------------------- | --------------------------------------------------------------------------- |
 | `TextStack`         | `text-stack`         | Heading plus description (see [SKILL.md](SKILL.md#spacing))                          |
 | `Card`              | `card`               | Bordered container for a list, table, or panel in a page's text column; `render` a link or button to make it clickable |
-| `SectionHeader`     | `section-header`     | Group label above a list or card: `title`, optional `action`; collapsible with `open` / `onOpenChange` |
-| `SettingsSection`   | `settings`           | A group of settings: `title`, optional `description` and `action`, rows in a `Card`. See below |
+| `GroupHeader`       | `group-header`       | Names the list or card below it: `title`, optional `description` and `action`; collapsible with `open` / `onOpenChange` |
+| `SettingsGroup`     | `settings`           | A group of settings: `title`, optional `description` and `action`, rows in a `Card`. See below |
 | `SettingsRow`       | `settings`           | One setting: `label`, `description`, `htmlFor`, `layout` `inline` / `stacked`, control or value as children |
+| `NavGroupLabel`     | `nav-group-label`    | Names a group of `NavItem`s in a sidebar: `title`, optional `action` (`actionVisibility="hover"` shows it only on hover or focus); collapsible with `open` / `onOpenChange` |
 | `NavItem`           | `nav-item`           | Sidebar row: `href`, `active`, optional `icon`, `variant` `default` / `selection`, `size` `md` (32px, default) / `sm` (24px); `render` your router link |
 | `Tabs`              | `tabs`               | In-page tabs. See below                                                     |
 | `Alert`             | `alert`              | Inline message: `variant` `info` (default) / `success` / `error`, `onDismiss` |
 | `Progress`          | `progress`           | A fill on a track: `value` 0–1, width from `className`. Give it `aria-label`, or `aria-hidden` when the value is already shown as text |
 | `EmptyState`        | `empty-state`        | "Nothing here" text: `variant` `card` (default) / `plain`                   |
-| `FadingScrollArea`  | `fading-scroll-area` | Scroll region with edge fades, optional sticky `footer`                     |
+| `FadingScrollArea`  | `fading-scroll-area` | Scroll region with edge fades, optional sticky `footer`; `fade="mask"` on translucent backgrounds |
 | `TruncatedText`     | `truncated-text`     | Clamp to `maxHeight` (px) with a bottom fade                                |
 | `Avatar`            | `avatar`             | `src`, `name` (initials when there's no `src` or it fails to load, in a hue derived from the name), `size` `sm` / `md` / `lg`, `shape` `circle` (default; a person) / `square` (a workspace) |
 | `WorkspaceControl`  | `workspace-control`  | Sidebar workspace switcher; use as a `Menu` trigger                         |
@@ -548,26 +549,31 @@ isn't clickable and doesn't hold user data or state. State is a `Status`.
     without resolving conflicts). The element has to spread unknown props
     and forward its ref. A `button` only stretches to the card's width
     inside a flex or grid parent.
-- `SectionHeader` renders a small semibold tertiary `h3`. It labels a group; it
-  isn't a page or card title. It has no inset: its text sits on the column
-  edge, with the page text, and the `Card` or `NavItem`s below hang outside it.
-  With `open` and `onOpenChange` the title becomes a button with a filled
-  triangle after it (a trailing chevron means a dropdown). The header only
-  reports the toggle, so render the group's content yourself when `open`
-  is true. Use it for any collapsible group instead of hand-building a
-  chevron row.
-- `SettingsSection` and `SettingsRow` lay out label and control side by
+- `GroupHeader` renders a 13px semibold secondary `h3`, quieter than the
+  content it names. It isn't a page or card title. It has no inset: its text
+  sits on the column edge, with the page text, and the `Card` below hangs
+  outside it. Put the card 4px under it (`gap-1`).
+  - `description` goes 2px under the title in 13px secondary; the header
+    then keeps 12px between the description and the card.
+  - `action` sits at the right, on the title's baseline, or on the last
+    line of the description when there is one.
+  - In a sidebar use `NavGroupLabel` instead: the 13px medium tertiary label over
+    `NavItem`s, with the same `action` and collapsing props.
+  - With `open` and `onOpenChange` the title becomes a button with a filled
+    triangle after it (a trailing chevron means a dropdown). The header only
+    reports the toggle, so render the group's content yourself when `open`
+    is true. Use it for any collapsible group instead of hand-building a
+    chevron row.
+- `SettingsGroup` and `SettingsRow` lay out label and control side by
   side. They don't decide when a value is saved: a control can save on
-  change, a row can hold a Save button, or sections can sit in a `<form>`.
-  - The section's `title` is a 14px medium primary heading, with the
-    `description` in 13px secondary right under it. It isn't a
-    `SectionHeader`: that small grey label is too weak to sit above a
-    description.
-  - `action` sits at the right of the heading. Use it for the one action
-    on the section's list, such as a `sm` `Button` with a `Plus` icon that
+  change, a row can hold a Save button, or groups can sit in a `<form>`.
+  - The group's `title`, `description` and `action` go to a `GroupHeader`
+    above the card.
+  - `action` sits at the right of the header. Use it for the one action
+    on the group's list, such as a `sm` `Button` with a `Plus` icon that
     opens a `Dialog` to add a row. The card then holds only the rows.
-  - The section caps itself at 720px, so the gap between a label and
-    its control never opens up. Don't widen it; put sections in a column
+  - The group caps itself at 720px, so the gap between a label and
+    its control never opens up. Don't widen it; put groups in a column
     of their own and let them be narrower than the page if they have to.
   - `inline` (default) puts the label and description on the left and the
     control on the right. In an inline row, text inputs and selects are
@@ -595,7 +601,7 @@ isn't clickable and doesn't hold user data or state. State is a `Status`.
   agent, a document): it tints and outlines the active row with the theme instead. The
   rule is in [tokens.md](tokens.md#states). Rows hang
   8px past the sidebar column on each side, so the label lines up with a
-  `SectionHeader` above them; the sidebar needs at least 8px of padding
+  `NavGroupLabel` above them; the sidebar needs at least 8px of padding
   beyond its column (`px-4` works). In a horizontal bar give them `mx-0`.
 - `EmptyState` puts its children in a `<p>`: pass text, not blocks. Use
   `plain` inside a container that already has a card border. The default

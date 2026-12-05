@@ -25,7 +25,7 @@ export function TabsList({
 }
 
 const tabShapeClassName =
-  "group group/scrolling-text inline-flex h-8 w-fit max-w-60 items-center gap-1.75 rounded-md px-3 text-body font-medium select-none focus-visible:control-focus-ring";
+  "group group/scrolling-text inline-flex h-8 w-fit max-w-60 items-center gap-1.75 rounded-md px-3 text-body-md font-medium select-none focus-visible:control-focus-ring";
 
 export function tabClassName(active: boolean): string {
   return cn(

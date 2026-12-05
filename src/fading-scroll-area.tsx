@@ -1,29 +1,43 @@
 import { useEffect, useRef, useState } from "react";
 import { cn } from "./cn";
 
-export interface FadingScrollAreaProps {
+type Fade =
+  | {
+      fade?: "cover";
+      /**
+       * Optional sticky footer rendered at the bottom of the scroll viewport.
+       * The footer sits inline at the natural end of `children` when content is
+       * short, and sticks to the bottom of the viewport when content overflows.
+       * The bottom fade is anchored to its top edge.
+       */
+      footer?: React.ReactNode;
+      /**
+       * Tailwind `bg-*` color the fade gradients are painted in. Defaults to
+       * `bg-surface-card`; set this to match the background you place the
+       * scroll area on so the fade is seamless.
+       */
+      fadeClassName?: string;
+    }
+  | {
+      /**
+       * Fades the content itself out at the edges instead of covering it
+       * with a color. For translucent backgrounds, which no color matches.
+       */
+      fade: "mask";
+      footer?: undefined;
+      fadeClassName?: undefined;
+    };
+
+export type FadingScrollAreaProps = {
   className?: string;
   children: React.ReactNode;
-  /**
-   * Optional sticky footer rendered at the bottom of the scroll viewport.
-   * The footer sits inline at the natural end of `children` when content is
-   * short, and sticks to the bottom of the viewport when content overflows.
-   * The bottom fade is anchored to its top edge.
-   */
-  footer?: React.ReactNode;
-  /**
-   * Tailwind `bg-*` color the fade gradients are painted in. Defaults to
-   * `bg-surface-card`; set this to match the background you place the
-   * scroll area on so the fade is seamless.
-   */
-  fadeClassName?: string;
   /**
    * When true, keep the viewport pinned to the bottom as content grows — but
    * only if the user is already scrolled to the bottom. If they've scrolled
    * up, their position is left untouched.
    */
   pinToBottom?: boolean;
-}
+} & Fade;
 
 /**
  * A scrollable region with fade-out gradients at the top and bottom edges that
@@ -46,14 +60,42 @@ const FADE_MASK_UP =
 const FADE_MASK_DOWN =
   "[mask-image:linear-gradient(to_bottom,#000_0%,#000000b3_25%,transparent_100%)]";
 
+// The inverse of the cover curve: transparent at the edge, 30% at 8px, opaque
+// from 32px in.
+function contentFadeMask(canScrollUp: boolean, canScrollDown: boolean) {
+  if (!canScrollUp && !canScrollDown) return undefined;
+  const top = canScrollUp
+    ? "transparent 0, #0000004d 8px, #000 32px"
+    : "#000 0";
+  const bottom = canScrollDown
+    ? "#000 calc(100% - 32px), #0000004d calc(100% - 8px), transparent 100%"
+    : "#000 100%";
+  return `linear-gradient(to bottom, ${top}, ${bottom})`;
+}
+
 export function FadingScrollArea({
   className,
   children,
+  fade = "cover",
   footer,
   fadeClassName = "bg-surface-card",
   pinToBottom = false,
 }: FadingScrollAreaProps) {
   const { ref, canScrollUp, canScrollDown } = useScrollEdges(pinToBottom);
+
+  if (fade === "mask") {
+    return (
+      <div className={cn("relative flex flex-col", className)}>
+        <div
+          ref={ref}
+          className="h-full max-h-[inherit] min-h-0 flex-auto overflow-auto overscroll-none"
+          style={{ maskImage: contentFadeMask(canScrollUp, canScrollDown) }}
+        >
+          <div className="flex flex-col">{children}</div>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className={cn("relative flex flex-col", className)}>

@@ -21,7 +21,7 @@ export const Variants = () => (
         {MEMBERS.map(([name, role]) => (
           <div
             key={name}
-            className="flex justify-between border-b border-separator-secondary px-4 py-2 text-body last:border-b-0"
+            className="flex justify-between border-b border-separator-secondary px-4 py-2 text-body-md last:border-b-0"
           >
             <span className="font-medium text-label">{name}</span>
             <span className="text-label-secondary">{role}</span>
@@ -31,20 +31,20 @@ export const Variants = () => (
     </Example>
     <Example label="panel (p-4)">
       <Card className="flex flex-col gap-1 p-4">
-        <span className="text-body font-medium text-label">Schedule</span>
-        <span className="text-body text-label-secondary">
+        <span className="text-body-md font-medium text-label">Schedule</span>
+        <span className="text-body-md text-label-secondary">
           Runs daily at 9am in the workspace's time zone.
         </span>
       </Card>
     </Example>
     <Example label="in a text column">
       <div className="flex flex-col gap-4">
-        <p className="text-body text-label-secondary">
+        <p className="text-body-md text-label-secondary">
           Text around the card sits on the column edge; the card border hangs
           8px outside it.
         </p>
         <Card>
-          <div className="px-4 py-2 text-body text-label">
+          <div className="px-4 py-2 text-body-md text-label">
             Content 8px in from the column edge
           </div>
         </Card>
@@ -57,8 +57,10 @@ export const Clickable = () => (
   <div className="flex w-120 flex-col gap-6 px-4">
     <Example label="render a link: hover it, then tab to it">
       <Card render={<a href="#/card" />} className="flex flex-col gap-1 p-4">
-        <span className="text-body font-medium text-label">Support Triage</span>
-        <span className="text-body text-label-secondary">
+        <span className="text-body-md font-medium text-label">
+          Support Triage
+        </span>
+        <span className="text-body-md text-label-secondary">
           Routes incoming tickets to the right queue
         </span>
       </Card>
@@ -68,8 +70,10 @@ export const Clickable = () => (
         render={<button type="button" />}
         className="flex flex-col gap-1 p-4"
       >
-        <span className="text-body font-medium text-label">Support Triage</span>
-        <span className="text-body text-label-secondary">
+        <span className="text-body-md font-medium text-label">
+          Support Triage
+        </span>
+        <span className="text-body-md text-label-secondary">
           Routes incoming tickets to the right queue
         </span>
       </Card>

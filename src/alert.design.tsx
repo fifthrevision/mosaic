@@ -91,11 +91,11 @@ export const InContext = () => (
   <div className="flex flex-col gap-6">
     <Example label="top of a settings page">
       <div className="flex w-120 flex-col gap-4 rounded-md border border-separator-secondary bg-surface-canvas p-4">
-        <h1 className="text-large-title text-label">Integrations</h1>
+        <h1 className="text-heading-lg text-label">Integrations</h1>
         <Alert variant="success" onDismiss={() => {}}>
           GitHub connected. Agents can now read 12 repositories.
         </Alert>
-        <p className="text-body text-label-secondary">
+        <p className="text-body-md text-label-secondary">
           Choose which services agents can use during a run.
         </p>
       </div>
@@ -103,7 +103,7 @@ export const InContext = () => (
     <Example label="failed run, above the transcript">
       <div className="flex w-120 flex-col gap-3 rounded-md border border-separator-secondary bg-surface-card p-4 card-shadow">
         <div className="flex items-center justify-between">
-          <h2 className="text-title text-label">Run 214</h2>
+          <h2 className="text-heading-md text-label">Run 214</h2>
           <Button size="sm" icon={RefreshCw}>
             Retry
           </Button>

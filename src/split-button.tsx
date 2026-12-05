@@ -9,7 +9,7 @@ const sizeConfig = {
   sm: {
     height: "h-6",
     radius: { frame: "rounded-h6", start: "rounded-l-h6", end: "rounded-r-h6" },
-    label: "gap-1.5 px-2 text-subhead",
+    label: "gap-1.5 px-2 text-body-sm",
     square: "w-6",
     iconSize: 12,
     iconOnlySize: 14,
@@ -19,7 +19,7 @@ const sizeConfig = {
   md: {
     height: "h-8",
     radius: { frame: "rounded-md", start: "rounded-l-md", end: "rounded-r-md" },
-    label: "gap-1.75 px-3 text-body",
+    label: "gap-1.75 px-3 text-body-md",
     square: "w-8",
     iconSize: 16,
     iconOnlySize: 16,

@@ -7,7 +7,7 @@
 ```
 
 - Load Inter from its optical-size build,
-  `import "@fontsource-variable/inter/opsz.css"`. `text-large-title` uses the
+  `import "@fontsource-variable/inter/opsz.css"`. `text-heading-lg` uses the
   Display cut; the default build has no such axis and falls back to the text
   cut without an error.
 - Every component is a subpath import, `@fifthrevision/mosaic/<name>`. There
@@ -55,7 +55,7 @@ export default [
 | --------------------------------------- | ----------------------------------------------------------- |
 | `mosaic/type-scale`                     | Tailwind size names and arbitrary sizes (`text-[13px]`)     |
 | `mosaic/no-line-height`                 | `leading-*` and `/n` line-height modifiers on roles         |
-| `mosaic/no-caption`                     | `text-caption` outside Mosaic                               |
+| `mosaic/no-caption`                     | `text-body-xs` outside Mosaic                               |
 | `mosaic/form-label`                     | A bare `<label>` instead of `Label`                         |
 | `better-tailwindcss/no-unknown-classes` | Any class Tailwind doesn't generate, e.g. a misspelled token |
 

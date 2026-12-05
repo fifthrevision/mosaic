@@ -4,23 +4,26 @@ type Collapsing =
   | { open?: undefined; onOpenChange?: undefined }
   | { open: boolean; onOpenChange: (open: boolean) => void };
 
-export function SectionHeader({
+export function NavGroupLabel({
   title,
   action,
+  actionVisibility = "always",
   open,
   onOpenChange,
 }: {
   title: string;
   action?: React.ReactNode;
+  /** hover: the action shows while the label is hovered or holds focus. */
+  actionVisibility?: "always" | "hover";
 } & Collapsing) {
   return (
-    <div className="flex h-8 items-center justify-between gap-2">
+    <div className="group/nav-group-label flex h-8 items-center justify-between gap-2">
       {onOpenChange === undefined ? (
-        <h3 className="min-w-0 flex-1 truncate-fade text-caption font-semibold text-label-tertiary">
+        <h3 className="min-w-0 flex-1 truncate-fade type-nav-group-label">
           {title}
         </h3>
       ) : (
-        <h3 className="flex min-w-0 flex-1 text-caption font-semibold text-label-tertiary">
+        <h3 className="flex min-w-0 flex-1 type-nav-group-label">
           <button
             type="button"
             aria-expanded={open}
@@ -47,7 +50,15 @@ export function SectionHeader({
           </button>
         </h3>
       )}
-      {action}
+      {actionVisibility === "always" ? (
+        action
+      ) : (
+        // Stays visible while a menu it opened is showing, and on touch
+        // screens, which have no hover.
+        <div className="flex opacity-0 group-hover/nav-group-label:opacity-100 group-focus-within/nav-group-label:opacity-100 has-aria-expanded:opacity-100 [@media(hover:none)]:opacity-100">
+          {action}
+        </div>
+      )}
     </div>
   );
 }

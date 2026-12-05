@@ -199,12 +199,12 @@ export const InContext = () => {
           }}
           className="flex w-96 cursor-pointer items-center justify-between rounded-md px-3 py-2 hover:bg-state-hover focus-visible:control-focus-ring"
         >
-          <span className="font-mono text-subhead text-label">run_8f2c41</span>
+          <span className="font-mono text-body-sm text-label">run_8f2c41</span>
           <CopyIconButton value="run_8f2c41" variant="subtle" size="sm" />
         </div>
       </Example>
       <Example label="run metadata">
-        <div className="grid w-120 grid-cols-[8rem_1fr_max-content] items-center gap-x-3 gap-y-2 text-body">
+        <div className="grid w-120 grid-cols-[8rem_1fr_max-content] items-center gap-x-3 gap-y-2 text-body-md">
           <span className="text-label-secondary">Run ID</span>
           <span className="font-mono text-label">run_8f2c41</span>
           <CopyButton value="run_8f2c41" variant="subtle" size="sm" />

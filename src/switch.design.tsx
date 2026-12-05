@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { ColumnLabel, Example } from "../studio/DesignHelpers";
 import { Label } from "./label";
-import { SettingsRow, SettingsSection } from "./settings";
+import { SettingsRow, SettingsGroup } from "./settings";
 import { Switch } from "./switch";
 
 export const meta = {
@@ -46,7 +46,7 @@ export const EdgeCases = () => (
   <div className="flex flex-col gap-6">
     <Example label="label wraps, switch stays top-aligned">
       <div className="flex w-80 items-start justify-between gap-4">
-        <Label htmlFor="switch-long" className="text-body text-label">
+        <Label htmlFor="switch-long" className="text-body-md text-label">
           Retry failed tool calls automatically before reporting the run as
           failed
         </Label>
@@ -54,7 +54,7 @@ export const EdgeCases = () => (
       </div>
     </Example>
     <Example label="leading switch, label after">
-      <Label className="inline-flex items-center gap-2 text-body font-regular text-label">
+      <Label className="inline-flex items-center gap-2 text-body-md font-regular text-label">
         <Switch />
         Show archived agents
       </Label>
@@ -85,9 +85,9 @@ const SETTINGS = [
 
 export const InContext = () => (
   <div className="flex flex-col gap-6">
-    <Example label="settings rows (SettingsSection, SettingsRow)">
+    <Example label="settings rows (SettingsGroup, SettingsRow)">
       <div className="w-150 px-4">
-        <SettingsSection title="Runs">
+        <SettingsGroup title="Runs">
           {SETTINGS.map((setting) => (
             <SettingsRow
               key={setting.id}
@@ -98,14 +98,16 @@ export const InContext = () => (
               <Switch id={setting.id} defaultChecked={setting.defaultChecked} />
             </SettingsRow>
           ))}
-        </SettingsSection>
+        </SettingsGroup>
       </div>
     </Example>
     <Example label="agent list row (disabled while the agent is running)">
       <div className="flex w-120 items-center justify-between rounded-md border border-separator-secondary bg-surface-card px-4 py-3 card-shadow">
         <div className="flex flex-col">
-          <span className="text-body text-label">Nightly Dependency Audit</span>
-          <span className="text-subhead text-label-secondary">
+          <span className="text-body-md text-label">
+            Nightly Dependency Audit
+          </span>
+          <span className="text-body-sm text-label-secondary">
             Running now · started 2 minutes ago
           </span>
         </div>

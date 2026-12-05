@@ -3,7 +3,7 @@ import { Example } from "../studio/DesignHelpers";
 import { Button } from "./button";
 import { Card } from "./card";
 import { EmptyState } from "./empty-state";
-import { SectionHeader } from "./section-header";
+import { GroupHeader } from "./group-header";
 
 export const meta = {
   title: "EmptyState",
@@ -45,7 +45,7 @@ export const InContext = () => (
   <div className="flex w-120 flex-col gap-6">
     <Example label="section with an add action">
       <div className="flex flex-col gap-1">
-        <SectionHeader
+        <GroupHeader
           title="Inputs"
           action={
             <Button size="sm" variant="subtle" icon={Plus}>
@@ -61,7 +61,7 @@ export const InContext = () => (
     <Example label="list card with a header row">
       <div className="rounded-md border border-separator-secondary bg-surface-card card-shadow">
         <div className="flex items-center justify-between border-b border-separator-secondary px-4 py-3">
-          <h2 className="text-title text-label">Recent runs</h2>
+          <h2 className="text-heading-md text-label">Recent runs</h2>
           <Button size="sm" variant="primary">
             Run now
           </Button>

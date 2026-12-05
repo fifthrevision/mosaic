@@ -268,7 +268,7 @@ export const InContext = () => (
   <div className="flex flex-col gap-6">
     <Example label="agent card overflow menu">
       <div className="flex w-120 items-center justify-between rounded-md border border-separator-secondary bg-surface-card px-4 py-3 card-shadow">
-        <span className="text-title text-label">PR Summarizer</span>
+        <span className="text-heading-md text-label">PR Summarizer</span>
         <div className="flex items-center gap-2">
           <Button variant="primary" icon={Play}>
             Run
@@ -296,7 +296,7 @@ export const InContext = () => (
             key={run}
             className="flex items-center justify-between border-b border-separator-secondary py-1.5 pr-2 pl-4 last:border-b-0"
           >
-            <span className="text-body text-label">{run}</span>
+            <span className="text-body-md text-label">{run}</span>
             <Menu
               trigger={
                 <IconButton

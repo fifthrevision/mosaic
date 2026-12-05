@@ -52,7 +52,7 @@ function ToolSelection() {
         : "indeterminate";
   return (
     <div className="flex flex-col gap-2">
-      <Label className="inline-flex items-center gap-2 text-body text-label">
+      <Label className="inline-flex items-center gap-2 text-body-md text-label">
         <Checkbox
           checked={allState}
           onCheckedChange={(checked) => setEnabled(checked ? TOOLS : [])}
@@ -63,7 +63,7 @@ function ToolSelection() {
         {TOOLS.map((tool) => (
           <Label
             key={tool}
-            className="inline-flex items-center gap-2 text-body font-regular text-label"
+            className="inline-flex items-center gap-2 text-body-md font-regular text-label"
           >
             <Checkbox
               checked={enabled.includes(tool)}
@@ -92,7 +92,7 @@ export const SelectAll = () => (
 export const EdgeCases = () => (
   <div className="flex flex-col gap-6">
     <Example label="long label wraps (items-start)">
-      <Label className="flex w-80 items-start gap-2 text-body font-regular text-label">
+      <Label className="flex w-80 items-start gap-2 text-body-md font-regular text-label">
         <Checkbox className="mt-0.5" />
         Allow this agent to read and write files in every connected repository,
         including private ones
@@ -102,10 +102,10 @@ export const EdgeCases = () => (
       <div className="flex w-80 items-start gap-2">
         <Checkbox id="checkbox-notify" className="mt-0.5" defaultChecked />
         <div className="flex flex-col">
-          <Label htmlFor="checkbox-notify" className="text-body text-label">
+          <Label htmlFor="checkbox-notify" className="text-body-md text-label">
             Notify on failure
           </Label>
-          <p className="text-body text-label-secondary">
+          <p className="text-body-md text-label-secondary">
             Email the owner when a run ends in an error.
           </p>
         </div>
@@ -141,7 +141,7 @@ function RunList() {
             setSelected(checked ? RUNS.map((run) => run.id) : [])
           }
         />
-        <span className="flex-1 text-subhead font-medium text-label-secondary">
+        <span className="flex-1 text-body-sm font-medium text-label-secondary">
           {selected.length > 0 ? `${selected.length} selected` : "Runs"}
         </span>
         <Button
@@ -169,11 +169,11 @@ function RunList() {
               )
             }
           />
-          <span className="flex-1 text-body text-label">{run.agent}</span>
-          <span className="font-mono text-subhead text-label-tertiary">
+          <span className="flex-1 text-body-md text-label">{run.agent}</span>
+          <span className="font-mono text-body-sm text-label-tertiary">
             {run.id}
           </span>
-          <span className="w-14 text-subhead text-label-secondary">
+          <span className="w-14 text-body-sm text-label-secondary">
             {run.status}
           </span>
         </div>
@@ -189,16 +189,16 @@ export const InContext = () => (
     </Example>
     <Example label="agent settings">
       <div className="flex w-120 flex-col gap-3 rounded-md border border-separator-secondary bg-surface-card p-4 card-shadow">
-        <h2 className="text-title text-label">Permissions</h2>
-        <Label className="inline-flex items-center gap-2 text-body font-regular text-label">
+        <h2 className="text-heading-md text-label">Permissions</h2>
+        <Label className="inline-flex items-center gap-2 text-body-md font-regular text-label">
           <Checkbox defaultChecked />
           Can open pull requests
         </Label>
-        <Label className="inline-flex items-center gap-2 text-body font-regular text-label">
+        <Label className="inline-flex items-center gap-2 text-body-md font-regular text-label">
           <Checkbox />
           Can push to the default branch
         </Label>
-        <Label className="inline-flex items-center gap-2 text-body font-regular text-label">
+        <Label className="inline-flex items-center gap-2 text-body-md font-regular text-label">
           <Checkbox disabled defaultChecked />
           Can read repository contents (required)
         </Label>

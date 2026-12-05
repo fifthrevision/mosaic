@@ -153,7 +153,7 @@ export const InContext = () => {
               options={BRANCHES}
             />
           </div>
-          <p className="text-body text-label-secondary">
+          <p className="text-body-md text-label-secondary">
             Runs PR Summarizer on every push to{" "}
             <span className="font-medium text-label">{branch}</span>.
           </p>
@@ -161,7 +161,7 @@ export const InContext = () => {
       </Example>
       <Example label="hand off to another agent">
         <div className="flex w-120 items-center gap-3">
-          <span className="shrink-0 text-body text-label-secondary">
+          <span className="shrink-0 text-body-md text-label-secondary">
             When done, run
           </span>
           <Combobox

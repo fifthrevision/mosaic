@@ -81,11 +81,11 @@ export const InContext = () => (
             key={step.name}
             className="flex h-10 items-center gap-3 border-b border-separator-secondary px-4 last:border-b-0"
           >
-            <span className="min-w-0 flex-1 truncate text-body text-label">
+            <span className="min-w-0 flex-1 truncate text-body-md text-label">
               {step.name}
             </span>
             <Progress value={step.value} aria-hidden className="w-15" />
-            <span className="w-12 text-right text-subhead text-label-tertiary">
+            <span className="w-12 text-right text-body-sm text-label-tertiary">
               {step.duration}
             </span>
           </div>
@@ -95,11 +95,15 @@ export const InContext = () => (
     <Example label="usage quota">
       <div className="flex w-120 flex-col gap-2 rounded-md border border-separator-secondary bg-surface-card p-4 card-shadow">
         <div className="flex items-baseline justify-between">
-          <h2 className="text-title text-label">Runs this month</h2>
-          <span className="text-body text-label-secondary">742 of 1,000</span>
+          <h2 className="text-heading-md text-label">Runs this month</h2>
+          <span className="text-body-md text-label-secondary">
+            742 of 1,000
+          </span>
         </div>
         <Progress value={0.742} aria-hidden />
-        <p className="text-body text-label-secondary">Resets on November 1.</p>
+        <p className="text-body-md text-label-secondary">
+          Resets on November 1.
+        </p>
       </div>
     </Example>
   </div>

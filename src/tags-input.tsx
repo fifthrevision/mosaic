@@ -111,7 +111,7 @@ export function TagsInput({
           }
         }}
         placeholder={value.length === 0 ? placeholder : ""}
-        className="h-6 min-w-24 flex-1 bg-transparent text-body font-medium text-label placeholder:text-label-tertiary outline-none disabled:cursor-not-allowed"
+        className="h-6 min-w-24 flex-1 bg-transparent type-name placeholder:text-label-tertiary outline-none disabled:cursor-not-allowed"
       />
     </div>
   );

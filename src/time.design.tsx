@@ -16,7 +16,7 @@ function SinceMount({ offset }: { offset: number }) {
 }
 
 export const Live = () => (
-  <div className="flex flex-col gap-6 text-body text-label">
+  <div className="flex flex-col gap-6 text-body-md text-label">
     <Example label="mounted just now (ticks every second, then every minute)">
       <SinceMount offset={0} />
     </Example>
@@ -50,7 +50,7 @@ const COLUMNS = [
 ];
 
 export const Formats = () => (
-  <div className="grid grid-cols-[6rem_repeat(6,max-content)] items-center gap-x-6 gap-y-4 text-body text-label">
+  <div className="grid grid-cols-[6rem_repeat(6,max-content)] items-center gap-x-6 gap-y-4 text-body-md text-label">
     <span />
     {COLUMNS.map((column) => (
       <ColumnLabel key={column.label}>{column.label}</ColumnLabel>
@@ -69,7 +69,7 @@ export const Formats = () => (
 );
 
 export const EdgeCases = () => (
-  <div className="flex flex-col gap-6 text-body text-label">
+  <div className="flex flex-col gap-6 text-body-md text-label">
     <Example label="null (default fallback)">
       <Time value={null} />
     </Example>
@@ -108,10 +108,10 @@ export const InContext = () => (
             ) : (
               <XCircle size={16} className="text-shape-destructive" />
             )}
-            <span className="flex-1 text-body text-label">
+            <span className="flex-1 text-body-md text-label">
               Run #{run.id} · {run.agent}
             </span>
-            <span className="text-subhead text-label-tertiary">
+            <span className="text-body-sm text-label-tertiary">
               <Time value={run.at} />
             </span>
           </li>
@@ -119,7 +119,7 @@ export const InContext = () => (
       </ul>
     </Example>
     <Example label="run details (local and utc)">
-      <div className="grid w-120 grid-cols-[8rem_1fr] gap-x-3 gap-y-2 rounded-md border border-separator-secondary bg-surface-card p-4 text-body card-shadow">
+      <div className="grid w-120 grid-cols-[8rem_1fr] gap-x-3 gap-y-2 rounded-md border border-separator-secondary bg-surface-card p-4 text-body-md card-shadow">
         <span className="text-label-secondary">Started</span>
         <span className="text-label">
           <Time value={ago(5 * MINUTE)} format="local" />
@@ -135,7 +135,7 @@ export const InContext = () => (
       </div>
     </Example>
     <Example label="agent card footer">
-      <p className="w-120 text-body text-label-secondary">
+      <p className="w-120 text-body-md text-label-secondary">
         Last edited{" "}
         <span className="text-label">
           <Time value={ago(3 * DAY)} />

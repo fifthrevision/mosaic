@@ -45,7 +45,7 @@ function SampleDialog({ size, column }: { size: DialogSize; column: Column }) {
           {column === "long content" ? (
             <div className="flex flex-col gap-3">
               {Array.from({ length: 30 }, (_, index) => (
-                <p key={index} className="text-body text-label-secondary">
+                <p key={index} className="text-body-md text-label-secondary">
                   Step {index + 1}: read the open pull requests, summarize each
                   diff, and post the summary to the review channel.
                 </p>
@@ -54,7 +54,7 @@ function SampleDialog({ size, column }: { size: DialogSize; column: Column }) {
           ) : (
             <div className="flex flex-col gap-4">
               {column === "hidden description" && (
-                <p className="text-body text-label-secondary">
+                <p className="text-body-md text-label-secondary">
                   Runs already in the history keep the old name.
                 </p>
               )}
@@ -112,7 +112,7 @@ export const Form = () => {
   const [draft, setDraft] = useState(DEFAULT_NAME);
   return (
     <div className="flex flex-col gap-3">
-      <p className="text-body text-label-secondary">
+      <p className="text-body-md text-label-secondary">
         Agent name: <span className="font-medium text-label">{savedName}</span>
       </p>
       <div>

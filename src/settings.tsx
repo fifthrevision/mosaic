@@ -1,9 +1,10 @@
 import { cloneElement, isValidElement, useId } from "react";
 import { Card } from "./card";
 import { cn } from "./cn";
+import { GroupHeader } from "./group-header";
 import { Label } from "./label";
 
-export function SettingsSection({
+export function SettingsGroup({
   title,
   description,
   action,
@@ -12,22 +13,14 @@ export function SettingsSection({
 }: {
   title: string;
   description?: React.ReactNode;
-  /** Sits at the right of the heading, e.g. a `sm` Button that adds a row. */
+  /** Sits at the right of the header, e.g. a `sm` Button that adds a row. */
   action?: React.ReactNode;
   children: React.ReactNode;
   className?: string;
 }) {
   return (
-    <section className={cn("flex max-w-180 flex-col gap-3", className)}>
-      <div className="flex items-end justify-between gap-6">
-        <div className="flex min-w-0 flex-col">
-          <h3 className="text-body font-medium text-label">{title}</h3>
-          {description !== undefined && (
-            <p className="text-subhead text-label-secondary">{description}</p>
-          )}
-        </div>
-        {action}
-      </div>
+    <section className={cn("flex max-w-180 flex-col gap-1", className)}>
+      <GroupHeader title={title} description={description} action={action} />
       <Card className="divide-y divide-separator-secondary">{children}</Card>
     </section>
   );
@@ -60,7 +53,7 @@ export function SettingsRow({
   children: React.ReactNode;
 }) {
   const descriptionId = useId();
-  const labelClassName = "text-body font-medium text-label";
+  const labelClassName = "type-name";
 
   const describesControl =
     description !== undefined &&
@@ -93,14 +86,14 @@ export function SettingsRow({
           </Label>
         )}
         {description !== undefined && (
-          <p id={descriptionId} className="text-subhead text-label-secondary">
+          <p id={descriptionId} className="text-body-sm text-label-secondary">
             {description}
           </p>
         )}
       </div>
       <div
         className={cn(
-          "text-body text-label-secondary",
+          "text-body-md text-label-secondary",
           layout === "inline" &&
             cn("flex shrink-0 items-center justify-end", inlineFieldWidths),
         )}

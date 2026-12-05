@@ -1,7 +1,10 @@
 import { Autocomplete } from "@base-ui/react/autocomplete";
 import { Dialog as BaseDialog } from "@base-ui/react/dialog";
+import { X } from "lucide-react";
 import { createContext, useContext, useRef } from "react";
 import { cn } from "./cn";
+import { FadingScrollArea } from "./fading-scroll-area";
+import { IconButton } from "./icon-button";
 import { Shortcut } from "./shortcut";
 import type { UIIcon } from "./ui-icon";
 
@@ -80,15 +83,31 @@ export function CommandMenu({
                 onHighlightChange?.(value ?? "")
               }
             >
-              <Autocomplete.Input
-                ref={inputRef}
-                aria-label={label}
-                placeholder={placeholder}
-                className="h-13 w-full bg-transparent px-4 text-title font-regular text-label placeholder:text-label-tertiary outline-none"
-              />
-              <Autocomplete.List className="max-h-96 overflow-y-auto px-2 pb-2 empty:hidden">
-                {children}
-              </Autocomplete.List>
+              <div className="flex items-center pr-4">
+                <Autocomplete.Input
+                  ref={inputRef}
+                  aria-label={label}
+                  placeholder={placeholder}
+                  className="h-13 min-w-0 flex-1 bg-transparent px-4 text-body-lg text-label placeholder:text-label-tertiary outline-none"
+                />
+                {search !== "" && (
+                  <IconButton
+                    icon={X}
+                    variant="subtle"
+                    bleed="end"
+                    aria-label="Clear search"
+                    onClick={() => {
+                      onSearchChange("");
+                      inputRef.current?.focus();
+                    }}
+                  />
+                )}
+              </div>
+              <FadingScrollArea className="max-h-96" fade="mask">
+                <Autocomplete.List className="px-2 pb-2 empty:hidden">
+                  {children}
+                </Autocomplete.List>
+              </FadingScrollArea>
             </Autocomplete.Root>
           </CloseCommandMenuContext.Provider>
         </BaseDialog.Popup>
@@ -129,15 +148,13 @@ export function CommandMenuItem({
     >
       {Icon && <Icon size={16} className="shrink-0 text-shape-secondary" />}
       <span className="flex min-w-0 flex-1 flex-col">
-        <span className="truncate text-body text-label">{title}</span>
+        <span className="truncate text-body-md text-label">{title}</span>
         {subtitle !== undefined && (
-          <span className="truncate text-subhead text-label-secondary">
-            {subtitle}
-          </span>
+          <span className="truncate type-detail">{subtitle}</span>
         )}
       </span>
       {detail !== undefined && (
-        <span className="min-w-0 max-w-1/2 shrink truncate text-subhead text-label-secondary">
+        <span className="min-w-0 max-w-1/2 shrink truncate type-detail">
           {detail}
         </span>
       )}
@@ -152,7 +169,7 @@ export function CommandMenuMessage({
   children: React.ReactNode;
 }) {
   return (
-    <div className="py-4 text-center text-body text-label-secondary">
+    <div className="py-4 text-center text-body-md text-label-secondary">
       {children}
     </div>
   );

@@ -101,12 +101,12 @@ export const InContext = () => (
           >
             <Avatar src={member.src} name={member.name} />
             <div className="flex min-w-0 flex-1 flex-col">
-              <span className="text-body text-label">{member.name}</span>
-              <span className="text-subhead text-label-secondary">
+              <span className="text-body-md text-label">{member.name}</span>
+              <span className="text-body-sm text-label-secondary">
                 {member.email}
               </span>
             </div>
-            <span className="text-subhead text-label-secondary">
+            <span className="text-body-sm text-label-secondary">
               {member.role}
             </span>
           </div>
@@ -114,7 +114,7 @@ export const InContext = () => (
       </div>
     </Example>
     <Example label="run attribution (sm)">
-      <div className="flex items-center gap-2 text-subhead text-label-secondary">
+      <div className="flex items-center gap-2 text-body-sm text-label-secondary">
         <Avatar name="Maya Okafor" size="sm" />
         <span>
           <span className="text-label">Maya Okafor</span> started this run
@@ -125,8 +125,10 @@ export const InContext = () => (
       <div className="flex items-center gap-4">
         <Avatar src={IMAGE} name="Jane Doe" size="lg" />
         <div className="flex flex-col">
-          <h2 className="text-title text-label">Jane Doe</h2>
-          <p className="text-body text-label-secondary">Editor · 14 agents</p>
+          <h2 className="text-heading-md text-label">Jane Doe</h2>
+          <p className="text-body-md text-label-secondary">
+            Editor · 14 agents
+          </p>
         </div>
       </div>
     </Example>

@@ -13,7 +13,7 @@ import { Tabs, TabsList, TabsPanel, TabsTrigger } from "./tabs";
 
 export const meta = {
   title: "Tabs",
-  group: "Navigation",
+  group: "Layout",
   description:
     "Pill-style in-page tabs (Base UI under the hood), with optional icons and close buttons",
 };
@@ -195,7 +195,7 @@ export const InContext = () => (
         </TabsList>
         <TabsPanel value="instructions">
           <div className="rounded-md border border-separator-secondary bg-surface-card p-4 card-shadow">
-            <p className="text-body text-label">
+            <p className="text-body-md text-label">
               Summarize each new pull request in three bullets and flag any
               change to the public API.
             </p>
@@ -205,7 +205,7 @@ export const InContext = () => (
           <EmptyState>No runs yet. Click Run to start one.</EmptyState>
         </TabsPanel>
         <TabsPanel value="settings">
-          <p className="text-body text-label-secondary">
+          <p className="text-body-md text-label-secondary">
             Model, tools, and trigger settings live here.
           </p>
         </TabsPanel>

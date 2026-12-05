@@ -55,7 +55,7 @@ export const Triggers = () => (
     </Button>
     <IconButton icon={Pencil} title="Rename" aria-label="Rename" />
     <Tooltip content="Last edited by Chong">
-      <span className="text-body text-label-secondary">Edited 2h ago</span>
+      <span className="text-body-md text-label-secondary">Edited 2h ago</span>
     </Tooltip>
     <Tooltip content="Inputs are filled in when a run starts">
       <Info
@@ -158,7 +158,7 @@ export const InContext = () => (
           <Tooltip key={file} content={file} side="right">
             <span
               tabIndex={0}
-              className="truncate border-b border-separator-secondary px-3 py-2 text-body text-label last:border-b-0 focus-visible:control-focus-ring"
+              className="truncate border-b border-separator-secondary px-3 py-2 text-body-md text-label last:border-b-0 focus-visible:control-focus-ring"
             >
               {file}
             </span>

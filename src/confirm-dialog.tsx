@@ -108,11 +108,11 @@ export function ConfirmProvider({ children }: { children: React.ReactNode }) {
         <AlertDialog.Portal>
           <AlertDialog.Backdrop className="fixed inset-0 z-50 bg-surface-scrim backdrop-blur-xs data-open:animate-[dialog-overlay-in_150ms_ease-out] data-closed:animate-[dialog-overlay-out_100ms_ease-in]" />
           <AlertDialog.Popup className="fixed top-1/2 left-1/2 z-50 w-dialog-small max-w-[calc(100vw-32px)] -translate-1/2 rounded-xl border border-separator-secondary bg-surface-dialog p-6 dialog-shadow focus:outline-none data-open:animate-[dialog-content-in_150ms_ease-out] data-closed:animate-[dialog-content-out_100ms_ease-in]">
-            <AlertDialog.Title className="text-title text-label">
+            <AlertDialog.Title className="type-section-heading">
               {visibleOptions?.title}
             </AlertDialog.Title>
             {visibleOptions?.description ? (
-              <AlertDialog.Description className="mt-2 whitespace-pre-line text-body text-label-secondary">
+              <AlertDialog.Description className="mt-2 whitespace-pre-line type-description">
                 {visibleOptions.description}
               </AlertDialog.Description>
             ) : null}

@@ -182,7 +182,7 @@ export const InContext = () => {
     <div className="flex flex-col gap-6">
       <Example label="agent settings field">
         <div className="flex w-120 flex-col gap-4 rounded-md border border-separator-secondary bg-surface-card p-4 card-shadow">
-          <h3 className="text-title text-label">Knowledge</h3>
+          <h3 className="text-heading-md text-label">Knowledge</h3>
           <div className="flex flex-col gap-2">
             <Label>Reference files</Label>
             <FilePicker
@@ -192,7 +192,7 @@ export const InContext = () => {
                 setKnowledge((prev) => prev.filter((file) => file.id !== id))
               }
             />
-            <p className="text-body text-label-secondary">
+            <p className="text-body-md text-label-secondary">
               Support Triage reads these before answering a ticket.
             </p>
           </div>

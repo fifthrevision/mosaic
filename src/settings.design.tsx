@@ -9,7 +9,7 @@ import { Input } from "./input";
 import { Label } from "./label";
 import { SegmentedControl } from "./segmented-control";
 import { Select } from "./select";
-import { SettingsRow, SettingsSection } from "./settings";
+import { SettingsRow, SettingsGroup } from "./settings";
 import { Switch } from "./switch";
 import { Textarea } from "./textarea";
 import { useCopyToClipboard } from "./use-copy-to-clipboard";
@@ -18,7 +18,7 @@ export const meta = {
   title: "Settings",
   group: "Layout",
   description:
-    "SettingsSection (heading, description, an optional action, a Card of divided rows, capped at 720px) and SettingsRow (label and description on the left, control or value on the right; stacked for wide fields)",
+    "SettingsGroup (a GroupHeader with title, description, an optional action, a Card of divided rows, capped at 720px) and SettingsRow (label and description on the left, control or value on the right; stacked for wide fields)",
 };
 
 const APPEARANCE_OPTIONS = [
@@ -47,7 +47,7 @@ function CopyableValue({ value }: { value: string }) {
   const { copied, copy } = useCopyToClipboard();
   return (
     <div className="flex items-center gap-1">
-      <span className="font-mono text-subhead">{value}</span>
+      <span className="font-mono text-body-sm">{value}</span>
       <IconButton
         icon={Copy}
         size="sm"
@@ -63,7 +63,7 @@ function CopyableValue({ value }: { value: string }) {
 export const Variants = () => (
   <div className="flex w-200 flex-col gap-8 px-4">
     <Example label="control types (fields share a width)">
-      <SettingsSection title="Source code">
+      <SettingsGroup title="Source code">
         <AppearanceRow />
         <SettingsRow label="Syntax theme" htmlFor="settings-syntax">
           <Select id="settings-syntax" defaultValue="github">
@@ -85,10 +85,10 @@ export const Variants = () => (
         <SettingsRow label="Wrap long lines" htmlFor="settings-wrap">
           <Switch id="settings-wrap" defaultChecked />
         </SettingsRow>
-      </SettingsSection>
+      </SettingsGroup>
     </Example>
     <Example label="switches with descriptions">
-      <SettingsSection
+      <SettingsGroup
         title="Runs"
         description="Applies to every agent in this workspace."
       >
@@ -106,10 +106,10 @@ export const Variants = () => (
         >
           <Switch id="settings-approve" />
         </SettingsRow>
-      </SettingsSection>
+      </SettingsGroup>
     </Example>
     <Example label='layout="stacked" (long-form field)'>
-      <SettingsSection title="Instructions">
+      <SettingsGroup title="Instructions">
         <SettingsRow
           label="System prompt"
           description="Sent before every run."
@@ -118,10 +118,10 @@ export const Variants = () => (
         >
           <Textarea id="settings-prompt" rows={4} />
         </SettingsRow>
-      </SettingsSection>
+      </SettingsGroup>
     </Example>
     <Example label='layout="stacked" (single-line field that needs the width)'>
-      <SettingsSection title="Notifications">
+      <SettingsGroup title="Notifications">
         <SettingsRow
           label="Webhook URL"
           description="Receives a POST when a run finishes."
@@ -137,7 +137,7 @@ export const Variants = () => (
         <SettingsRow label="Notify on success" htmlFor="settings-notify">
           <Switch id="settings-notify" />
         </SettingsRow>
-      </SettingsSection>
+      </SettingsGroup>
     </Example>
   </div>
 );
@@ -145,7 +145,7 @@ export const Variants = () => (
 export const EdgeCases = () => (
   <div className="flex w-200 flex-col gap-8 px-4">
     <Example label="long label and description beside a switch">
-      <SettingsSection title="Permissions">
+      <SettingsGroup title="Permissions">
         <SettingsRow
           label="Allow agents to push directly to protected branches without review"
           description="Branch protection rules on the repository still apply. Turn this on only for agents that maintain generated files."
@@ -153,10 +153,10 @@ export const EdgeCases = () => (
         >
           <Switch id="settings-long" />
         </SettingsRow>
-      </SettingsSection>
+      </SettingsGroup>
     </Example>
     <Example label="width className on a field is overridden (w-full here)">
-      <SettingsSection title="Workspace">
+      <SettingsGroup title="Workspace">
         <SettingsRow label="Name" htmlFor="settings-workspace-name">
           <Input
             id="settings-workspace-name"
@@ -164,7 +164,7 @@ export const EdgeCases = () => (
             defaultValue="Sunnyday"
           />
         </SettingsRow>
-      </SettingsSection>
+      </SettingsGroup>
     </Example>
   </div>
 );
@@ -229,8 +229,8 @@ function RemoteHosts() {
   const [adding, setAdding] = useState(false);
   return (
     <div className="flex flex-col gap-6">
-      <h1 className="text-large-title text-label">Remote Hosts</h1>
-      <SettingsSection
+      <h1 className="text-heading-lg text-label">Remote Hosts</h1>
+      <SettingsGroup
         title="Known Hosts"
         description="Other machines whose codebases this one can open."
         action={
@@ -240,7 +240,7 @@ function RemoteHosts() {
         }
       >
         {hosts.length === 0 ? (
-          <p className="px-4 py-3 text-body text-label-secondary">
+          <p className="px-4 py-3 text-body-md text-label-secondary">
             No remote hosts yet.
           </p>
         ) : (
@@ -249,7 +249,7 @@ function RemoteHosts() {
               key={host}
               className="flex h-10 items-center justify-between gap-4 px-4"
             >
-              <span className="truncate font-mono text-subhead text-label">
+              <span className="truncate font-mono text-body-sm text-label">
                 {host}
               </span>
               <IconButton
@@ -265,7 +265,7 @@ function RemoteHosts() {
             </div>
           ))
         )}
-      </SettingsSection>
+      </SettingsGroup>
       <AddHostDialog
         open={adding}
         onOpenChange={setAdding}
@@ -281,8 +281,8 @@ export const InContext = () => (
   <div className="flex w-200 flex-col gap-8 px-4">
     <Example label="profile page (editable and read-only rows)">
       <div className="flex flex-col gap-6">
-        <h1 className="text-large-title text-label">Profile</h1>
-        <SettingsSection title="Account">
+        <h1 className="text-heading-lg text-label">Profile</h1>
+        <SettingsGroup title="Account">
           <SettingsRow
             label="Profile photo"
             description="PNG, JPEG, or WebP, up to 10MB."
@@ -296,7 +296,7 @@ export const InContext = () => (
           <SettingsRow label="User ID">
             <CopyableValue value="usr_01HZX3K9QW" />
           </SettingsRow>
-        </SettingsSection>
+        </SettingsGroup>
       </div>
     </Example>
     <Example label="a list with an action on the heading (add in a dialog; remove them all for the empty state)">
@@ -304,11 +304,11 @@ export const InContext = () => (
     </Example>
     <Example label="several sections on a page">
       <div className="flex flex-col gap-8">
-        <h1 className="text-large-title text-label">Appearance</h1>
-        <SettingsSection title="Theme">
+        <h1 className="text-heading-lg text-label">Appearance</h1>
+        <SettingsGroup title="Theme">
           <AppearanceRow />
-        </SettingsSection>
-        <SettingsSection
+        </SettingsGroup>
+        <SettingsGroup
           title="Markdown"
           description="How .md files open and render."
         >
@@ -318,7 +318,7 @@ export const InContext = () => (
           <SettingsRow label="Font size" htmlFor="settings-md-size">
             <Input id="settings-md-size" type="number" defaultValue={15} />
           </SettingsRow>
-        </SettingsSection>
+        </SettingsGroup>
       </div>
     </Example>
   </div>

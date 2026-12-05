@@ -35,7 +35,7 @@ export const States = () => (
         <ColumnLabel>{tone}</ColumnLabel>
         <Badge tone={tone}>{tone === "neutral" ? "Deprecated" : "Beta"}</Badge>
         <span className="flex items-center gap-2">
-          <span className="text-title text-label">Assistant</span>
+          <span className="text-heading-md text-label">Assistant</span>
           <Badge tone={tone}>
             {tone === "neutral" ? "Deprecated" : "Beta"}
           </Badge>
@@ -59,7 +59,7 @@ export const InContext = () => (
           <div
             key={item.label}
             className={cn(
-              "flex h-8 items-center gap-3 rounded-sm px-2 text-body font-medium",
+              "flex h-8 items-center gap-3 rounded-sm px-2 text-body-md font-medium",
               item.active
                 ? "bg-state-destination text-label control-shadow"
                 : "text-label-secondary hover:bg-state-hover",
@@ -74,7 +74,7 @@ export const InContext = () => (
     </Example>
     <Example label="page title">
       <div className="flex items-center gap-2">
-        <h1 className="text-large-title text-label">Assistant</h1>
+        <h1 className="text-heading-lg text-label">Assistant</h1>
         <Badge tone="theme">Beta</Badge>
       </div>
     </Example>

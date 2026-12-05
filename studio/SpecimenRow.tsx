@@ -32,12 +32,12 @@ export function SpecimenRow({
   return (
     <div className="flex items-baseline gap-6 border-b border-separator-secondary py-3 last:border-b-0">
       <div className="flex w-48 shrink-0 flex-col">
-        <span className="font-mono text-caption text-label">{name}</span>
-        <span className="font-mono text-caption text-label-tertiary">
+        <span className="font-mono text-body-xs text-label">{name}</span>
+        <span className="font-mono text-body-xs text-label-tertiary">
           {computed}
         </span>
         {usage ? (
-          <span className="text-caption text-label-secondary">{usage}</span>
+          <span className="text-body-xs text-label-secondary">{usage}</span>
         ) : null}
       </div>
       <span ref={ref} className={`min-w-0 flex-1 truncate ${className}`}>

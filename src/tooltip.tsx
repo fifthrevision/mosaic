@@ -80,7 +80,7 @@ export function Tooltip({
           <BaseTooltip.Popup
             id={popupId}
             role="tooltip"
-            className="max-w-64 rounded-sm border border-separator-primary-translucent glass-surface px-2 py-1 text-caption text-label select-none overlay-shadow data-open:not-data-instant:animate-[menu-in_150ms_ease-out] data-closed:animate-[menu-out_100ms_ease-in]"
+            className="max-w-64 rounded-sm border border-separator-primary-translucent glass-surface px-2 py-1 text-body-xs text-label select-none overlay-shadow data-open:not-data-instant:animate-[menu-in_150ms_ease-out] data-closed:animate-[menu-out_100ms_ease-in]"
           >
             {content}
           </BaseTooltip.Popup>

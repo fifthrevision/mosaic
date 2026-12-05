@@ -48,8 +48,8 @@ export function MenuItem({
       disabled={disabled}
       className={
         isDestructive
-          ? "flex h-8 items-center gap-3 rounded-sm px-2 py-2.5 text-body text-label-destructive outline-none select-none cursor-default data-highlighted:bg-state-hover data-disabled:opacity-50 data-disabled:pointer-events-none"
-          : "flex h-8 items-center gap-3 rounded-sm px-2 py-2.5 text-body text-label outline-none select-none cursor-default data-highlighted:bg-state-hover data-disabled:opacity-50 data-disabled:pointer-events-none"
+          ? "flex h-8 items-center gap-3 rounded-sm px-2 py-2.5 text-body-md text-label-destructive outline-none select-none cursor-default data-highlighted:bg-state-hover data-disabled:opacity-50 data-disabled:pointer-events-none"
+          : "flex h-8 items-center gap-3 rounded-sm px-2 py-2.5 text-body-md text-label outline-none select-none cursor-default data-highlighted:bg-state-hover data-disabled:opacity-50 data-disabled:pointer-events-none"
       }
       onClick={onSelect}
     >
@@ -72,7 +72,7 @@ export function MenuSeparator() {
 
 export function MenuLabel({ children }: { children: React.ReactNode }) {
   return (
-    <div className="px-2 pt-1.5 pb-1 text-caption font-medium text-label-secondary select-none">
+    <div className="px-2 pt-1.5 pb-1 text-body-xs font-medium text-label-secondary select-none">
       {children}
     </div>
   );
@@ -89,7 +89,7 @@ export function SubMenu({
 }) {
   return (
     <BaseMenu.SubmenuRoot closeParentOnEsc>
-      <BaseMenu.SubmenuTrigger className="flex h-8 items-center gap-3 rounded-sm px-2 py-2.5 text-body text-label outline-none select-none cursor-default data-highlighted:bg-state-hover data-popup-open:bg-state-hover">
+      <BaseMenu.SubmenuTrigger className="flex h-8 items-center gap-3 rounded-sm px-2 py-2.5 text-body-md text-label outline-none select-none cursor-default data-highlighted:bg-state-hover data-popup-open:bg-state-hover">
         {Icon && <Icon size={16} className="text-shape-secondary" />}
         <span className="flex-1">{label}</span>
         <ChevronRight size={16} className="text-shape-secondary" />
@@ -116,7 +116,7 @@ export function MenuRadioItem({
 }) {
   return (
     <BaseMenu.Item
-      className="flex h-8 items-center gap-3 rounded-sm px-2 py-2.5 text-body text-label outline-none select-none cursor-default data-highlighted:bg-state-hover"
+      className="flex h-8 items-center gap-3 rounded-sm px-2 py-2.5 text-body-md text-label outline-none select-none cursor-default data-highlighted:bg-state-hover"
       onClick={onSelect}
     >
       <Check
@@ -166,7 +166,7 @@ export function MenuGridItem({
       aria-label={label}
       disabled={disabled}
       className={cn(
-        "flex h-8 items-center justify-center rounded-sm text-body text-label outline-none select-none cursor-default data-highlighted:bg-state-hover data-disabled:opacity-50 data-disabled:pointer-events-none",
+        "flex h-8 items-center justify-center rounded-sm text-body-md text-label outline-none select-none cursor-default data-highlighted:bg-state-hover data-disabled:opacity-50 data-disabled:pointer-events-none",
         selected && "ring-1 ring-shape-theme ring-inset",
       )}
       onClick={onSelect}

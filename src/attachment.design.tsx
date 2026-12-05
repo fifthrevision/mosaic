@@ -174,8 +174,8 @@ export const InContext = () => (
     <Example label="run outputs (links)">
       <div className="flex w-120 flex-col gap-3 rounded-md border border-separator-secondary bg-surface-card p-4 card-shadow">
         <div className="flex items-center justify-between">
-          <h3 className="text-title text-label">Run #482</h3>
-          <span className="text-subhead text-label-secondary">
+          <h3 className="text-heading-md text-label">Run #482</h3>
+          <span className="text-body-sm text-label-secondary">
             3 files · 2m ago
           </span>
         </div>
@@ -215,7 +215,7 @@ export const InContext = () => (
             onRemove={() => {}}
           />
         </div>
-        <p className="rounded-lg bg-surface-bubble px-3 py-2 text-body text-label">
+        <p className="rounded-lg bg-surface-bubble px-3 py-2 text-body-md text-label">
           Compare the indemnity clauses across these two versions.
         </p>
       </div>
@@ -223,8 +223,10 @@ export const InContext = () => (
     <Example label="agent input row">
       <div className="flex w-120 items-center justify-between rounded-md border border-separator-secondary bg-surface-card px-4 py-3 card-shadow">
         <div className="flex flex-col">
-          <span className="text-body font-medium text-label">Style guide</span>
-          <span className="text-subhead text-label-secondary">
+          <span className="text-body-md font-medium text-label">
+            Style guide
+          </span>
+          <span className="text-body-sm text-label-secondary">
             Attached to every run
           </span>
         </div>

@@ -13,7 +13,7 @@ import { IconButton } from "@fifthrevision/mosaic/icon-button";
 import { IconToggle } from "@fifthrevision/mosaic/icon-toggle";
 import { Input } from "@fifthrevision/mosaic/input";
 import { NavItem } from "@fifthrevision/mosaic/nav-item";
-import { SectionHeader } from "@fifthrevision/mosaic/section-header";
+import { NavGroupLabel } from "@fifthrevision/mosaic/nav-group-label";
 import { Select } from "@fifthrevision/mosaic/select";
 import { TooltipProvider } from "@fifthrevision/mosaic/tooltip";
 import generatedColorsCss from "../src/colors.generated.css?raw";
@@ -199,7 +199,7 @@ function Sidebar({
       )}
     >
       {/* 22px above a 32px row puts the title level with the dtg editor's, in the frame beside it. */}
-      <h1 className="flex h-8 shrink-0 items-center text-title text-label">
+      <h1 className="flex h-8 shrink-0 items-center text-heading-md text-label">
         Mosaic Studio
       </h1>
       <div className="-mx-2">
@@ -219,7 +219,7 @@ function Sidebar({
         <nav className="flex flex-col gap-4 px-4" onClick={onNavigate}>
           {hasFoundations && (
             <section className="flex flex-col gap-0.5">
-              <SectionHeader title="Foundations" />
+              <NavGroupLabel title="Foundations" />
               {showColors && (
                 <NavItem
                   variant="selection"
@@ -245,11 +245,11 @@ function Sidebar({
             <hr className="shrink-0 border-separator-primary" />
           )}
           {!hasFoundations && groups.length === 0 && (
-            <p className="text-body text-label-tertiary">No matches.</p>
+            <p className="text-body-md text-label-tertiary">No matches.</p>
           )}
           {groups.map(([group, members]) => (
             <section key={group} className="flex flex-col gap-0.5">
-              <SectionHeader title={group} />
+              <NavGroupLabel title={group} />
               {members.map((e) => (
                 <NavItem
                   key={e.path}
@@ -457,7 +457,7 @@ export function StudioApp() {
               aria-expanded={drawerOpen}
               onClick={() => setDrawerOpen(true)}
             />
-            <span className="text-title text-label">
+            <span className="text-heading-md text-label">
               {entry?.name ?? "Mosaic Studio"}
             </span>
           </header>

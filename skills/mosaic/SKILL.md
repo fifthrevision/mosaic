@@ -45,21 +45,40 @@ and friends generate no CSS here **(lint)**. Mosaic's body text is 14px,
 which is Tailwind's `text-sm`, so habits carried over from stock Tailwind
 come out one or two steps too small.
 
-Use a role:
+Type has two layers. The **ramp** is the sizes, named by category and
+step. A **role** names a use, and is a ramp step plus a weight and a color.
+Use the role when the text is one of the things below; otherwise take a
+step from the ramp.
 
-| Role               | Size | Weight | Use                                                 |
-| ------------------ | ---- | ------ | --------------------------------------------------- |
-| `text-large-title` | 18px | 600    | Page titles                                         |
-| `text-title`       | 16px | medium | Headings in a page; card and dialog titles; stat values |
-| `text-body`        | 14px | —      | Default text                                        |
-| `text-subhead`     | 13px | —      | Dense rows                                          |
-| `text-caption`     | 12px | —      | Mosaic component internals only **(lint)**          |
+| Ramp step         | Size | Weight | Use                                        |
+| ----------------- | ---- | ------ | ------------------------------------------ |
+| `text-heading-lg` | 18px | 600    | Page titles                                |
+| `text-heading-md` | 16px | medium | Headings in a page; stat values            |
+| `text-body-lg`    | 16px | —      | Large input text                           |
+| `text-body-md`    | 14px | —      | Default text                               |
+| `text-body-sm`    | 13px | —      | Dense rows                                 |
+| `text-body-xs`    | 12px | —      | Mosaic component internals only **(lint)** |
 
-- Nothing in an app goes below `text-subhead`. Error messages and help text
-  are sentences people need to read: use `text-body`. The one exception is
-  the group label, which `SectionHeader` sets at `text-caption` for you.
-- Weights are `font-regular` and `font-medium`. `SectionHeader` sets its
-  own semibold. `text-title` carries medium; `text-large-title` carries 600
+`md` is the step to reach for; the others go up and down from it.
+
+| Role                     | Ramp step         | Adds                | Use                                    |
+| ------------------------ | ----------------- | ------------------- | -------------------------------------- |
+| `type-page-title`        | `text-heading-lg` | primary             | The one title of a page                |
+| `type-section-heading`   | `text-heading-md` | primary             | Headings in a page; dialog titles      |
+| `type-description`       | `text-body-md`    | secondary           | Under a section heading; in dialogs    |
+| `type-name`              | `text-body-md`    | medium, primary     | Entity names, input values, row titles |
+| `type-group-header`      | `text-body-sm`    | semibold, secondary | Names the card or list below it        |
+| `type-detail`            | `text-body-sm`    | secondary           | A short fact beside or under a name: file size, menu subtitle |
+| `type-field-label`             | `text-body-sm`    | medium, secondary   | Names the field below it (`Label`)     |
+| `type-nav-group-label`   | `text-body-sm`    | medium, tertiary    | Names a group of nav items in a sidebar |
+
+A role sets its color; a `text-label-*` class beside it still overrides the
+color.
+
+- Nothing in an app goes below `text-body-sm`. Error messages and help text
+  are sentences people need to read: use `text-body-md`.
+- Weights are `font-regular` and `font-medium`. `GroupHeader` sets its
+  own semibold. `text-heading-md` carries medium; `text-heading-lg` carries 600
   and Inter's Display cut, which needs the optical-size build (see
   [setup.md](setup.md)). An explicit `font-*` class still overrides the
   weight.
@@ -68,23 +87,23 @@ Use a role:
 
 ### Line height
 
-Every role has one line height, 1.5: the headings carry it and the rest
+Every step has one line height, 1.5: the headings carry it and the rest
 inherit it from `body`. Don't set
-`leading-*` or a `text-body/5` modifier on individual elements **(lint)**.
+`leading-*` or a `text-body-md/5` modifier on individual elements **(lint)**.
 
 ### Reading surfaces
 
 A surface made to be read at length (a generated review, an article, a
-long document) takes `reading-area` on its container. The roles keep their
-names and step up inside it. The line height of prose loosens to 1.6, and
+long document) takes `reading-area` on its container. The steps keep their
+names and move up inside it. The line height of prose loosens to 1.6, and
 the two headings tighten to 1.25 so a wrapped heading holds together:
 
-| Role               | Interface | Inside `reading-area` |
-| ------------------ | --------- | --------------------- |
-| `text-large-title` | 18px      | 24px                  |
-| `text-title`       | 16px      | 20px                  |
-| `text-body`        | 14px      | 16px                  |
-| `text-subhead`     | 13px      | 13px                  |
+| Ramp step         | Interface | Inside `reading-area` |
+| ----------------- | --------- | --------------------- |
+| `text-heading-lg` | 18px      | 24px                  |
+| `text-heading-md` | 16px      | 20px                  |
+| `text-body-md`    | 14px      | 16px                  |
+| `text-body-sm`    | 13px      | 13px                  |
 
 - Put it on the element that holds the prose, not the page. Controls and
   metadata beside the prose stay outside it.
@@ -103,9 +122,9 @@ paragraph vs. inline), the classes carry the look, and the two vary
 independently:
 
 ```tsx
-<h1 className="text-large-title text-label">Agents</h1>
-<h2 className="text-title text-label">Instructions</h2>
-<p className="text-body text-label-secondary">
+<h1 className="text-heading-lg text-label">Agents</h1>
+<h2 className="text-heading-md text-label">Instructions</h2>
+<p className="text-body-md text-label-secondary">
   Runs <span className="font-medium text-label">daily</span> at 9am.
 </p>
 ```
@@ -120,24 +139,24 @@ next. Two adjacent levels never share a size.
 
 | Level       | Look                                  | Use                                                    |
 | ----------- | ------------------------------------- | ------------------------------------------------------ |
-| Page title  | `text-large-title text-label`         | One per view: the page, or the pane of a settings dialog |
-| Heading     | `text-title text-label`               | A section with prose or controls under it, its description in a `TextStack`; card and dialog titles |
-| Group label | `SectionHeader`                       | Labels a list, table, or card below it; optional action |
+| Page title      | `type-page-title`      | One per view: the page, or the pane of a settings dialog |
+| Section heading | `type-section-heading` | A section with prose or controls under it, its description in a `TextStack`; card and dialog titles |
+| Group header    | `GroupHeader`          | Names the list, table, or card below it; optional description and action |
 
-Most pages need two: a page title over group labels, or a page title over
-headings. The page title is what makes the steps read, so a view with
+Most pages need two: a page title over group headers, or a page title over
+section headings. The page title is what makes the steps read, so a view with
 headings always has one above them.
 
 ### Alignment
 
-Text sits flush on the column edge: page titles, headings, prose, and
-`SectionHeader`. Anything with a box or a hover background hangs outside
+Text sits flush on the column edge: page titles, headings, prose,
+`GroupHeader` and `NavGroupLabel`. Anything with a box or a hover background hangs outside
 the column by its padding, so its text lands 8px in from the text around
 it. Mosaic builds the overhang in; app code doesn't write negative margins.
 
 - `Card` hangs 8px each side; rows inside it take `px-4`.
 - `NavItem` hangs 8px each side, so its label lines up with the
-  `SectionHeader` above it.
+  `NavGroupLabel` above it.
 - A `subtle` `Button` or `IconButton` at the start or end of a line of text
   takes `bleed`, which pulls it out by its own padding.
 - Controls with chrome (inputs, selects, `default` and `primary` buttons)
@@ -159,7 +178,7 @@ checkbox, radio, or switch), or `hidden` (screen readers only) **(lint)**.
 | ------------------------ | --------------------------------------------------- |
 | `text-label`             | Primary text: content, titles, values               |
 | `text-label-secondary`   | Supporting text people read                         |
-| `text-label-tertiary`    | `SectionHeader` group labels; placeholders, rarely  |
+| `text-label-tertiary`    | `NavGroupLabel` sidebar labels; placeholders, rarely |
 | `text-label-theme`       | Theme-tinted text: primary button labels, accents   |
 | `text-label-link`        | Links (the saturated theme color)                   |
 | `text-label-destructive` | Destructive actions and error text                  |
@@ -170,8 +189,8 @@ Secondary vs. tertiary is the choice that goes wrong most:
 - **Secondary** is every kind of supporting text: descriptions under a
   heading, help text under a field, metadata in a row, table headers,
   captions, numbers beside a value, timestamps.
-- **Tertiary** is the color of group labels, which `SectionHeader` sets
-  for you and pairs with semibold. Beyond that it is for placeholders and
+- **Tertiary** is the color of sidebar group labels, which `NavGroupLabel` sets
+  for you and pairs with medium. Beyond that it is for placeholders and
   empty states at most, and often not even those. It is never the color of
   a sentence or a value a person has to read.
 
@@ -188,8 +207,8 @@ a direct child:
 
 ```tsx
 <TextStack>
-  <h2 className="text-title text-label">Notifications</h2>
-  <p className="text-body text-label-secondary">
+  <h2 className="text-heading-md text-label">Notifications</h2>
+  <p className="text-body-md text-label-secondary">
     Choose what we email you about.
   </p>
 </TextStack>
@@ -215,12 +234,12 @@ controls. Equal gaps make the description read as one more row.
 
 ## Settings pages
 
-Build settings pages from `SettingsSection` and `SettingsRow`
+Build settings pages from `SettingsGroup` and `SettingsRow`
 (`@fifthrevision/mosaic/settings`), not hand-built rows in a `Card`:
 
 ```tsx
-<h1 className="text-large-title text-label">Appearance</h1>
-<SettingsSection title="Editor" description="Applies to every file.">
+<h1 className="type-page-title">Appearance</h1>
+<SettingsGroup title="Editor" description="Applies to every file.">
   <SettingsRow label="Theme" htmlFor="theme">
     <Select id="theme">…</Select>
   </SettingsRow>
@@ -231,14 +250,14 @@ Build settings pages from `SettingsSection` and `SettingsRow`
   >
     <Switch id="wrap" />
   </SettingsRow>
-</SettingsSection>
+</SettingsGroup>
 ```
 
-- The page is a page title over sections, `gap-8` apart. Each section
-  draws its own heading (14px medium) with the description under it and
+- The page is a page title over groups, `gap-8` apart. Each group
+  draws its own `GroupHeader`, with the description under the title and
   an optional `action` at the right, so the page needs no `h2` level.
 - Labels on the left, controls on the right, as on macOS and iOS. The
-  row fixes field widths and the section caps its width at 720px; don't
+  row fixes field widths and the group caps its width at 720px; don't
   override either to fill a wider page.
 - Write the label as the setting and the description as what it does.
   Longer labels and descriptions are fine: they fill the left side.
@@ -274,5 +293,5 @@ surfaces, are in [tokens.md](tokens.md#surfaces).
 
 Merge class names with `cn` from `@fifthrevision/mosaic/cn`, not a bare
 `twMerge`. Plain tailwind-merge reads the role names as colors and drops
-them next to a text color: `twMerge("text-body text-label")` returns
+them next to a text color: `twMerge("text-body-md text-label")` returns
 `"text-label"`.

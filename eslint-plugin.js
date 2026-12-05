@@ -2,10 +2,10 @@ const TAILWIND_SIZE = /^text-(xs|sm|md|base|lg|xl|[2-9]xl)$/;
 const ARBITRARY_SIZE = /^text-\[[\d.]+(px|rem|em)\]$/;
 const LINE_HEIGHT =
   /^leading-(none|tight|snug|normal|relaxed|loose|[\d.]+|\[.+\])$/;
-const ROLE = /^text-(caption|subhead|body|title|large-title)$/;
+const RAMP_STEP = /^text-(heading-(lg|md)|body-(lg|md|sm|xs))$/;
 
-const ROLES_HINT =
-  "text-large-title (18), text-title (16), text-body (14), text-subhead (13)";
+const RAMP_HINT =
+  "text-heading-lg (18), text-heading-md (16), text-body-lg (16), text-body-md (14), text-body-sm (13)";
 
 function stripVariants(token) {
   let depth = 0;
@@ -64,8 +64,8 @@ function classStringRule({ meta, check }) {
 const typeScale = classStringRule({
   meta: {
     messages: {
-      tailwindSize: `\`{{token}}\` isn't in mosaic's type scale. Use a role: ${ROLES_HINT}. See mosaic's skills/mosaic/SKILL.md.`,
-      arbitrarySize: `\`{{token}}\` hard-codes a font size. Use a role: ${ROLES_HINT}. See mosaic's skills/mosaic/SKILL.md.`,
+      tailwindSize: `\`{{token}}\` isn't in mosaic's type ramp. Use a step: ${RAMP_HINT}. See mosaic's skills/mosaic/SKILL.md.`,
+      arbitrarySize: `\`{{token}}\` hard-codes a font size. Use a step: ${RAMP_HINT}. See mosaic's skills/mosaic/SKILL.md.`,
     },
   },
   check({ base }) {
@@ -84,7 +84,7 @@ const noLineHeight = classStringRule({
   },
   check({ base, modifier }) {
     if (LINE_HEIGHT.test(base)) return "lineHeight";
-    if (ROLE.test(base) && modifier !== null) return "lineHeight";
+    if (RAMP_STEP.test(base) && modifier !== null) return "lineHeight";
     return null;
   },
 });
@@ -93,11 +93,11 @@ const noCaption = classStringRule({
   meta: {
     messages: {
       caption:
-        "`{{token}}` is reserved for mosaic component internals (badges, tooltips, code). App text uses text-subhead or larger. See mosaic's skills/mosaic/SKILL.md.",
+        "`{{token}}` is reserved for mosaic component internals (badges, tooltips, code). App text uses text-body-sm or larger. See mosaic's skills/mosaic/SKILL.md.",
     },
   },
   check({ base }) {
-    return base === "text-caption" ? "caption" : null;
+    return base === "text-body-xs" ? "caption" : null;
   },
 });
 

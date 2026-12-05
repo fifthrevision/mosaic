@@ -71,7 +71,7 @@ export function Combobox({
           type="button"
           disabled={disabled || loading}
           className={cn(
-            "group/scrolling-text flex h-8 w-full items-center appearance-none rounded-md border border-separator-secondary bg-surface-input py-1.5 pl-3 pr-8 text-left text-body font-medium text-label input-shadow outline-none hover:not-disabled:border-separator-input-hover focus:border-separator-input-focus disabled:cursor-not-allowed disabled:opacity-50 relative",
+            "group/scrolling-text flex h-8 w-full items-center appearance-none rounded-md border border-separator-secondary bg-surface-input py-1.5 pl-3 pr-8 text-left type-name input-shadow outline-none hover:not-disabled:border-separator-input-hover focus:border-separator-input-focus disabled:cursor-not-allowed disabled:opacity-50 relative",
             !selected && !loading && "text-label-tertiary font-regular",
             className,
           )}
@@ -106,7 +106,7 @@ export function Combobox({
             />
             <span className="flex-1 truncate">{option.label}</span>
             {option.description ? (
-              <span className="text-label-secondary text-subhead">
+              <span className="text-label-secondary text-body-sm">
                 {option.description}
               </span>
             ) : null}

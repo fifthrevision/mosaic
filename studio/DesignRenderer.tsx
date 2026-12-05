@@ -19,7 +19,7 @@ class ErrorBoundary extends Component<{ children: ReactNode }, State> {
           <Alert variant="error">
             <span className="font-mono">{this.state.error.message}</span>
           </Alert>
-          <pre className="max-h-32 overflow-auto rounded-md bg-surface-card-subdued p-3 font-mono text-caption text-label-secondary">
+          <pre className="max-h-32 overflow-auto rounded-md bg-surface-card-subdued p-3 font-mono text-body-xs text-label-secondary">
             {this.state.error.stack}
           </pre>
           <Button size="sm" onClick={() => this.setState({ error: null })}>

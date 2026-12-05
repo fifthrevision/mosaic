@@ -73,7 +73,7 @@ export function SegmentedControl<T extends string>({
               }
             }}
             className={cn(
-              "h-full min-w-0 grow rounded-h6 text-body font-medium select-none focus-visible:control-focus-ring disabled:cursor-not-allowed",
+              "h-full min-w-0 grow rounded-h6 text-body-md font-medium select-none focus-visible:control-focus-ring disabled:cursor-not-allowed",
               Icon ? "flex w-8 items-center justify-center" : "truncate px-2.5",
               selected
                 ? "bg-state-destination text-label control-shadow"

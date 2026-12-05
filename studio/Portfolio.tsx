@@ -34,9 +34,11 @@ export function Portfolio({
   return (
     <div className="mx-auto flex max-w-6xl flex-col gap-6 p-4 md:p-8">
       <TextStack>
-        <h1 className="text-large-title text-label">{meta.title ?? name}</h1>
+        <h1 className="text-heading-lg text-label">{meta.title ?? name}</h1>
         {meta.description && (
-          <p className="text-body text-label-secondary">{meta.description}</p>
+          <p className="text-body-md text-label-secondary">
+            {meta.description}
+          </p>
         )}
       </TextStack>
       {variants.map(([exportName, Component]) => (
@@ -45,7 +47,7 @@ export function Portfolio({
           className="rounded-md border border-separator-secondary bg-surface-card card-shadow"
         >
           <div className="rounded-t-md border-b border-separator-secondary bg-surface-card-subdued px-4 py-2">
-            <span className="font-mono text-caption text-label-secondary">
+            <span className="font-mono text-body-xs text-label-secondary">
               {labelFromExportName(exportName)}
             </span>
           </div>

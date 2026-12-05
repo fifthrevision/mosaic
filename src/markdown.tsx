@@ -4,7 +4,7 @@ import remarkGfm from "remark-gfm";
 // Inline code and fenced code share the `code` renderer; the fenced case is
 // reset back to a plain block via the `pre` styles below.
 const components: Components = {
-  p: ({ children }) => <p className="text-body text-label">{children}</p>,
+  p: ({ children }) => <p className="text-body-md text-label">{children}</p>,
   a: ({ children, href }) => (
     <a
       href={href}
@@ -16,32 +16,34 @@ const components: Components = {
     </a>
   ),
   ul: ({ children }) => (
-    <ul className="flex list-disc flex-col gap-1 pl-5 text-body text-label">
+    <ul className="flex list-disc flex-col gap-1 pl-5 text-body-md text-label">
       {children}
     </ul>
   ),
   ol: ({ children }) => (
-    <ol className="flex list-decimal flex-col gap-1 pl-5 text-body text-label">
+    <ol className="flex list-decimal flex-col gap-1 pl-5 text-body-md text-label">
       {children}
     </ol>
   ),
-  h1: ({ children }) => <h1 className="text-title text-label">{children}</h1>,
+  h1: ({ children }) => <h1 className="type-section-heading">{children}</h1>,
   h2: ({ children }) => (
-    <h2 className="text-body font-medium text-label">{children}</h2>
+    <h2 className="text-body-md font-medium text-label">{children}</h2>
   ),
   h3: ({ children }) => (
-    <h3 className="text-body font-medium text-label">{children}</h3>
+    <h3 className="text-body-md font-medium text-label">{children}</h3>
   ),
   h4: ({ children }) => (
-    <h4 className="text-body font-medium text-label-secondary">{children}</h4>
+    <h4 className="text-body-md font-medium text-label-secondary">
+      {children}
+    </h4>
   ),
   code: ({ children }) => (
-    <code className="rounded-sm bg-surface-card-subdued px-1 py-0.5 font-mono text-caption">
+    <code className="rounded-sm bg-surface-card-subdued px-1 py-0.5 font-mono text-body-xs">
       {children}
     </code>
   ),
   pre: ({ children }) => (
-    <pre className="overflow-x-auto rounded-md bg-surface-card-subdued p-3 text-caption [&_code]:bg-transparent [&_code]:p-0">
+    <pre className="overflow-x-auto rounded-md bg-surface-card-subdued p-3 text-body-xs [&_code]:bg-transparent [&_code]:p-0">
       {children}
     </pre>
   ),
@@ -53,7 +55,7 @@ const components: Components = {
   hr: () => <hr className="border-separator-secondary" />,
   table: ({ children }) => (
     <div className="overflow-x-auto">
-      <table className="w-full border-collapse text-body text-label">
+      <table className="w-full border-collapse text-body-md text-label">
         {children}
       </table>
     </div>

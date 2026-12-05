@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 
 export function ColumnLabel({ children }: { children: ReactNode }) {
   return (
-    <span className="font-mono text-caption text-label-secondary">
+    <span className="font-mono text-body-xs text-label-secondary">
       {children}
     </span>
   );
@@ -39,5 +39,5 @@ export function Annotated({
 }
 
 export function Rule({ children }: { children: ReactNode }) {
-  return <p className="text-body text-label-secondary">{children}</p>;
+  return <p className="text-body-md text-label-secondary">{children}</p>;
 }

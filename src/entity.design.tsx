@@ -3,7 +3,7 @@ import { useState } from "react";
 import { Example } from "../studio/DesignHelpers";
 import { Entity } from "./entity";
 import { Menu, MenuRadioItem } from "./menu";
-import { SectionHeader } from "./section-header";
+import { GroupHeader } from "./group-header";
 
 export const meta = {
   title: "Entity",
@@ -88,7 +88,7 @@ function StatusPicker() {
 export const InContext = () => (
   <div className="flex w-80 flex-col gap-4">
     <div className="flex flex-col">
-      <SectionHeader title="Diffs" />
+      <GroupHeader title="Diffs" />
       <Entity
         href="#"
         className="-mx-3"
@@ -99,13 +99,13 @@ export const InContext = () => (
       </Entity>
     </div>
     <div className="flex flex-col">
-      <SectionHeader title="Properties (menu triggers)" />
+      <GroupHeader title="Properties (menu triggers)" />
       <div className="-mx-3 flex flex-col items-start">
         <StatusPicker />
       </div>
     </div>
     <div className="flex flex-col">
-      <SectionHeader title="Commits" />
+      <GroupHeader title="Commits" />
       <div className="-mx-3 flex flex-col items-start">
         <Entity leading={<Hash>1234abc</Hash>}>Commit to update</Entity>
         <Entity leading={<Hash>9f0e2d1</Hash>}>

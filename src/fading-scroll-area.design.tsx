@@ -23,7 +23,7 @@ function Steps({ count }: { count: number }) {
   return (
     <div className="flex flex-col gap-2 p-4">
       {Array.from({ length: count }, (_, i) => (
-        <p key={i} className="text-body text-label">
+        <p key={i} className="text-body-md text-label">
           Step {i + 1}: read a file from the repository
         </p>
       ))}
@@ -33,7 +33,7 @@ function Steps({ count }: { count: number }) {
 
 function StatusFooter() {
   return (
-    <div className="border-t border-separator-secondary bg-surface-card px-4 py-2 text-subhead text-label-secondary">
+    <div className="border-t border-separator-secondary bg-surface-card px-4 py-2 text-body-sm text-label-secondary">
       Running · 3.2s
     </div>
   );
@@ -145,7 +145,9 @@ export const InContext = () => (
     <Example label="run transcript with a sticky status footer">
       <div className="flex h-72 w-96 flex-col overflow-hidden rounded-md border border-separator-secondary bg-surface-card card-shadow">
         <div className="border-b border-separator-secondary px-4 py-3">
-          <h2 className="text-title text-label">PR Summarizer · Run 214</h2>
+          <h2 className="text-heading-md text-label">
+            PR Summarizer · Run 214
+          </h2>
         </div>
         <FadingScrollArea
           className="min-h-0 flex-1"
@@ -153,20 +155,20 @@ export const InContext = () => (
           footer={<StatusFooter />}
         >
           <div className="flex flex-col gap-3 p-4">
-            <p className="text-body text-label">
+            <p className="text-body-md text-label">
               Reading the diff for pull request #482.
             </p>
-            <p className="text-body text-label-secondary">
+            <p className="text-body-md text-label-secondary">
               Called fetch_diff · 1.1s
             </p>
-            <p className="text-body text-label">
+            <p className="text-body-md text-label">
               The change moves token definitions into a generated stylesheet and
               updates eight components to use the new surface roles.
             </p>
-            <p className="text-body text-label-secondary">
+            <p className="text-body-md text-label-secondary">
               Called list_files · 0.4s
             </p>
-            <p className="text-body text-label">
+            <p className="text-body-md text-label">
               Two components still reference the old card color. Drafting the
               summary now.
             </p>
@@ -176,7 +178,7 @@ export const InContext = () => (
     </Example>
     <Example label="file list in a card">
       <div className="w-72 rounded-md border border-separator-secondary bg-surface-card card-shadow">
-        <h2 className="border-b border-separator-secondary px-4 py-3 text-title text-label">
+        <h2 className="border-b border-separator-secondary px-4 py-3 text-heading-md text-label">
           Files
         </h2>
         <FadingScrollArea className="max-h-48">
@@ -184,7 +186,7 @@ export const InContext = () => (
             {FILES.map((file) => (
               <li
                 key={file}
-                className="px-4 py-1.5 font-mono text-subhead text-label"
+                className="px-4 py-1.5 font-mono text-body-sm text-label"
               >
                 {file}
               </li>

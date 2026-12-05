@@ -29,9 +29,9 @@ function hueClassesForName(name: string): string {
 }
 
 const sizeClasses = {
-  sm: "h-6 w-6 text-caption",
-  md: "h-8 w-8 text-caption",
-  lg: "h-16 w-16 text-large-title",
+  sm: "h-6 w-6 text-body-xs",
+  md: "h-8 w-8 text-body-xs",
+  lg: "h-16 w-16 text-heading-lg",
 } as const;
 
 const squareRadiusClasses = {

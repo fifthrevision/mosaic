@@ -2,7 +2,7 @@ import { cn } from "./cn";
 
 const variantClass = {
   field: "mosaic-label",
-  inline: "text-body text-label",
+  inline: "text-body-md text-label",
   hidden: "sr-only",
 } as const;
 

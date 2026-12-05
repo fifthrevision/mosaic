@@ -20,7 +20,7 @@ export const Keys = () => (
       <Shortcut keys={["⇧", "⌘", "P"]} />
     </Example>
     <Example label="in text">
-      <span className="flex items-center gap-2 text-body text-label-secondary">
+      <span className="flex items-center gap-2 text-body-md text-label-secondary">
         Press <Shortcut keys={["⌘", "T"]} /> to go to a symbol
       </span>
     </Example>

@@ -129,11 +129,11 @@ function SaveButton() {
 function BleedColumn({ bleed }: { bleed?: "start" }) {
   return (
     <div className="flex w-120 flex-col gap-2 px-4">
-      <p className="text-body text-label-secondary">
+      <p className="text-body-md text-label-secondary">
         Members can run agents and review their output.
       </p>
       <Card>
-        <div className="px-4 py-2 text-body text-label">Ada Lovelace</div>
+        <div className="px-4 py-2 text-body-md text-label">Ada Lovelace</div>
       </Card>
       <div>
         <Button variant="subtle" size="sm" icon={Plus} bleed={bleed}>
@@ -173,7 +173,7 @@ export const InContext = () => (
     <div className="flex flex-col gap-2">
       <ColumnLabel>card header actions</ColumnLabel>
       <div className="flex w-120 items-center justify-between rounded-md border border-separator-secondary bg-surface-card px-4 py-3 card-shadow">
-        <span className="text-title text-label">PR Summarizer</span>
+        <span className="text-heading-md text-label">PR Summarizer</span>
         <div className="flex items-center gap-2">
           <Button variant="primary" icon={Play}>
             Run
@@ -196,7 +196,7 @@ export const InContext = () => (
     <div className="flex flex-col gap-2">
       <ColumnLabel>section action (subtle, sm)</ColumnLabel>
       <div className="flex w-120 items-center justify-between">
-        <span className="text-subhead font-medium text-label-secondary">
+        <span className="text-body-sm font-medium text-label-secondary">
           Inputs
         </span>
         <Button variant="subtle" size="sm" icon={Plus}>

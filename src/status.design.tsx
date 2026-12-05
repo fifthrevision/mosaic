@@ -138,11 +138,11 @@ function ConnectorHeader({ state }: { state: ConnectorState }) {
   return (
     <div className="flex w-160 items-center justify-between gap-4 rounded-md bg-surface-canvas px-6 py-4">
       <div className="flex flex-col">
-        <span className="text-large-title text-label">
+        <span className="text-heading-lg text-label">
           <span className="text-label-secondary">Connectors › </span>
           Google
         </span>
-        <span className="text-body text-label-secondary">
+        <span className="text-body-md text-label-secondary">
           Access Google Workspace files and BigQuery using a service account.
         </span>
       </div>
@@ -225,7 +225,7 @@ export const InContext = () => {
                 type="button"
                 onClick={() => setConnectorKind(kind)}
                 className={cn(
-                  "rounded-sm px-2 text-subhead focus-visible:control-focus-ring",
+                  "rounded-sm px-2 text-body-sm focus-visible:control-focus-ring",
                   kind === connectorKind
                     ? "bg-state-hover text-label"
                     : "text-label-secondary hover:bg-state-hover",
@@ -241,14 +241,14 @@ export const InContext = () => {
 
       <Example label="beside a title">
         <div className="flex items-center gap-3">
-          <h1 className="text-large-title text-label">
+          <h1 className="text-heading-lg text-label">
             <span className="text-label-secondary">All Runs › </span>
             Run 114ef3ad
           </h1>
           <Status tone={latest.tone} indicator={latest.indicator}>
             {latest.label}
           </Status>
-          <span className="text-body text-label-secondary">3w ago</span>
+          <span className="text-body-md text-label-secondary">3w ago</span>
         </div>
       </Example>
 
@@ -259,7 +259,7 @@ export const InContext = () => {
             return (
               <li
                 key={runStatus}
-                className="flex h-10 items-center gap-4 px-4 text-body"
+                className="flex h-10 items-center gap-4 px-4 text-body-md"
               >
                 <span className="w-32 truncate text-label">
                   Run {(0x114ef3ad + index).toString(16)}
@@ -281,9 +281,11 @@ export const InContext = () => {
         <div className="flex w-96 flex-col gap-2 rounded-md border border-separator-secondary bg-surface-card p-4 card-shadow">
           <div className="flex items-center gap-2">
             <Bot size={16} className="text-shape-secondary" />
-            <span className="text-title text-label">Release notes agent</span>
+            <span className="text-heading-md text-label">
+              Release notes agent
+            </span>
           </div>
-          <div className="flex items-center gap-2 text-body text-label-secondary">
+          <div className="flex items-center gap-2 text-body-md text-label-secondary">
             <Status tone={latest.tone} indicator={latest.indicator}>
               Run 114ef3ad
             </Status>
@@ -300,14 +302,14 @@ export const InContext = () => {
               key={review.title}
               className="flex w-full flex-col gap-0.5 rounded-sm px-2 py-1.5 hover:bg-state-hover"
             >
-              <span className="truncate text-body font-medium text-label">
+              <span className="truncate text-body-md font-medium text-label">
                 {review.title}
               </span>
-              <span className="truncate text-subhead text-label-secondary">
+              <span className="truncate text-body-sm text-label-secondary">
                 review-revamp-oct15 · since merge base with main · Oct 15
               </span>
               {review.status ? (
-                <span className="flex min-w-0 items-center gap-1.5 text-subhead text-label-secondary">
+                <span className="flex min-w-0 items-center gap-1.5 text-body-sm text-label-secondary">
                   <Status tone={review.status.tone} size="sm">
                     {review.status.label}
                   </Status>

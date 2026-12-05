@@ -32,7 +32,7 @@ export function Portfolio({
   ).sort(([a], [b]) => position(a) - position(b));
 
   return (
-    <div className="mx-auto flex max-w-6xl flex-col gap-6 p-8">
+    <div className="mx-auto flex max-w-6xl flex-col gap-6 p-4 md:p-8">
       <TextStack>
         <h1 className="text-large-title text-label">{meta.title ?? name}</h1>
         {meta.description && (
@@ -49,7 +49,7 @@ export function Portfolio({
               {labelFromExportName(exportName)}
             </span>
           </div>
-          <div className="overflow-x-auto p-6">
+          <div className="overflow-x-auto p-4 md:p-6">
             <DesignRenderer Component={Component} />
           </div>
         </div>

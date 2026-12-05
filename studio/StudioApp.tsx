@@ -5,10 +5,11 @@ import {
   useSyncExternalStore,
   type RefObject,
 } from "react";
-import { Palette, Search } from "lucide-react";
+import { Menu, Palette, Search } from "lucide-react";
 import { cn } from "@fifthrevision/mosaic/cn";
 import { ConfirmProvider } from "@fifthrevision/mosaic/confirm-dialog";
 import { FadingScrollArea } from "@fifthrevision/mosaic/fading-scroll-area";
+import { IconButton } from "@fifthrevision/mosaic/icon-button";
 import { IconToggle } from "@fifthrevision/mosaic/icon-toggle";
 import { Input } from "@fifthrevision/mosaic/input";
 import { NavItem } from "@fifthrevision/mosaic/nav-item";
@@ -167,10 +168,15 @@ function Sidebar({
   entries,
   activePath,
   modeClasses,
+  drawerOpen,
+  onNavigate,
 }: {
   entries: DesignEntry[];
   activePath: string;
   modeClasses: string[];
+  /** Below md the sidebar is a drawer; from md up it is always shown. */
+  drawerOpen: boolean;
+  onNavigate: () => void;
 }) {
   const [theme, setTheme] = useState(() => currentTheme(modeClasses));
   const [themeColor, setThemeColor] = useState(currentThemeColor);
@@ -186,7 +192,12 @@ function Sidebar({
   const hasFoundations = showColors || foundations.length > 0;
 
   return (
-    <aside className="fixed top-0 left-0 flex h-full w-56 flex-col gap-4 border-r border-separator-primary bg-surface-shell px-4 pt-5.5 pb-4">
+    <aside
+      className={cn(
+        "fixed top-0 left-0 z-40 flex h-full w-56 flex-col gap-4 border-r border-separator-primary bg-surface-shell px-4 pt-5.5 pb-4 max-md:transition-transform",
+        drawerOpen ? "max-md:dialog-shadow" : "max-md:-translate-x-full",
+      )}
+    >
       {/* 22px above a 32px row puts the title level with the dtg editor's, in the frame beside it. */}
       <h1 className="flex h-8 shrink-0 items-center text-title text-label">
         Mosaic Studio
@@ -205,7 +216,7 @@ function Sidebar({
         className="-mx-4 min-h-0 flex-1"
         fadeClassName="bg-surface-shell"
       >
-        <nav className="flex flex-col gap-4 px-4">
+        <nav className="flex flex-col gap-4 px-4" onClick={onNavigate}>
           {hasFoundations && (
             <section className="flex flex-col gap-0.5">
               <SectionHeader title="Foundations" />
@@ -313,8 +324,9 @@ function DesignPage({ entry }: { entry: DesignEntry }) {
 type FramePlacement = "page" | "panel" | "hidden";
 
 const FRAME_PLACEMENT_CLASS: Record<FramePlacement, string> = {
-  page: "fixed inset-y-0 right-0 left-56",
-  panel: "fixed inset-y-0 right-0 w-120 border-l border-separator-primary",
+  page: "fixed top-12 right-0 bottom-0 left-0 md:top-0 md:left-56",
+  panel:
+    "fixed top-12 right-0 bottom-0 w-full border-separator-primary md:top-0 md:w-120 md:border-l",
   hidden: "hidden",
 };
 
@@ -431,18 +443,42 @@ export function StudioApp() {
   };
   const placement: FramePlacement =
     path === COLORS_PATH ? "page" : docked ? "panel" : "hidden";
+  const [drawerOpen, setDrawerOpen] = useState(false);
 
   return (
     <TooltipProvider>
       <ConfirmProvider>
-        <div className="flex min-h-screen">
+        <div className="flex min-h-dvh">
+          <header className="fixed inset-x-0 top-0 z-20 flex h-12 items-center gap-1 border-b border-separator-primary bg-surface-shell px-2 md:hidden">
+            <IconButton
+              icon={Menu}
+              variant="subtle"
+              aria-label="Open navigation"
+              aria-expanded={drawerOpen}
+              onClick={() => setDrawerOpen(true)}
+            />
+            <span className="text-title text-label">
+              {entry?.name ?? "Mosaic Studio"}
+            </span>
+          </header>
+          {drawerOpen && (
+            <div
+              className="fixed inset-0 z-30 bg-surface-scrim md:hidden"
+              onClick={() => setDrawerOpen(false)}
+            />
+          )}
           <Sidebar
             entries={entries}
             activePath={path}
             modeClasses={modeClasses}
+            drawerOpen={drawerOpen}
+            onNavigate={() => setDrawerOpen(false)}
           />
           <main
-            className={cn("ml-56 flex-1", placement === "panel" && "mr-120")}
+            className={cn(
+              "min-w-0 flex-1 max-md:pt-12 md:ml-56",
+              placement === "panel" && "md:mr-120",
+            )}
           >
             {path && path !== COLORS_PATH && !entry && (
               <div className="p-8 text-label-secondary">Not found.</div>
@@ -455,8 +491,8 @@ export function StudioApp() {
           {placement !== "page" && import.meta.env.VITE_DTG_URL && (
             <div
               className={cn(
-                "fixed top-5.5",
-                placement === "panel" ? "right-124" : "right-4",
+                "fixed top-2 right-4 z-20 md:top-5.5",
+                placement === "panel" && "md:right-124",
               )}
             >
               <IconToggle

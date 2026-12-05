@@ -11,6 +11,7 @@
     "./alert": "./src/alert.tsx",
     "./avatar": "./src/avatar.tsx",
     "./badge": "./src/badge.tsx",
+    "./breadcrumb": "./src/breadcrumb.tsx",
     "./button": "./src/button.tsx",
     "./card": "./src/card.tsx",
     "./chat-input": "./src/chat-input.tsx",

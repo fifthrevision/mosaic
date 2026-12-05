@@ -1,5 +1,6 @@
 import { Plus } from "lucide-react";
 import { Annotated, Rule } from "../studio/DesignHelpers";
+import { Breadcrumb, BreadcrumbItem } from "./breadcrumb";
 import { Button } from "./button";
 import { Card } from "./card";
 import { GroupHeader } from "./group-header";
@@ -183,6 +184,39 @@ export const AllThreeLevels = () => (
             ]}
           />
         </div>
+      </div>
+    </div>
+  </div>
+);
+
+export const TitleUnderBreadcrumb = () => (
+  <div className="flex flex-col gap-4">
+    <Rule>
+      A page that sits under another page shows its parents in a Breadcrumb
+      above the title, 2px apart. The title is the page's own name only. An
+      action lines up with the title.
+    </Rule>
+    <div className="flex max-w-xl flex-col gap-6 rounded-xl bg-surface-canvas p-8">
+      <div className="flex items-end justify-between gap-4">
+        <div className="flex min-w-0 flex-col gap-0.5">
+          <Breadcrumb>
+            <BreadcrumbItem href="#/page-structure">All Runs</BreadcrumbItem>
+            <BreadcrumbItem href="#/page-structure">
+              Run 28d9620e
+            </BreadcrumbItem>
+          </Breadcrumb>
+          <h1 className="type-page-title">Plan 2 of 3</h1>
+        </div>
+        <Button size="sm">Stop run</Button>
+      </div>
+      <div className="flex flex-col gap-1">
+        <GroupHeader title="Steps" />
+        <SampleCard
+          rows={[
+            ["Read the repository", "Done"],
+            ["Draft the digest", "Running"],
+          ]}
+        />
       </div>
     </div>
   </div>

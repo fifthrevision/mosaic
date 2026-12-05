@@ -69,7 +69,7 @@ step from the ramp.
 | `type-name`              | `text-body-md`    | medium, primary     | Entity names, input values, row titles |
 | `type-group-header`      | `text-body-sm`    | semibold, secondary | Names the card or list below it        |
 | `type-detail`            | `text-body-sm`    | secondary           | A short fact beside or under a name: file size, menu subtitle |
-| `type-field-label`             | `text-body-sm`    | medium, secondary   | Names the field below it (`Label`)     |
+| `type-field-label`             | `text-body-sm`    | medium, secondary   | Names a field or a value (`Label`)     |
 | `type-nav-group-label`   | `text-body-sm`    | medium, tertiary    | Names a group of nav items in a sidebar |
 
 A role sets its color; a `text-label-*` class beside it still overrides the

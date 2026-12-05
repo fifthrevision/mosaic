@@ -523,6 +523,7 @@ isn't clickable and doesn't hold user data or state. State is a `Status`.
 | `GroupHeader`       | `group-header`       | Names the list or card below it: `title`, optional `description` and `action`; collapsible with `open` / `onOpenChange` |
 | `SettingsGroup`     | `settings`           | A group of settings: `title`, optional `description` and `action`, rows in a `Card`. See below |
 | `SettingsRow`       | `settings`           | One setting: `label`, `description`, `htmlFor`, `layout` `inline` / `stacked`, control or value as children |
+| `Breadcrumb`        | `breadcrumb`         | The parents of a page, as links, over its title: `Breadcrumb` wraps `BreadcrumbItem`s, each with `href` or `render` your router link. The page's own name is the title below, not an item |
 | `NavGroupLabel`     | `nav-group-label`    | Names a group of `NavItem`s in a sidebar: `title`, optional `action` (`actionVisibility="hover"` shows it only on hover or focus); collapsible with `open` / `onOpenChange` |
 | `NavItem`           | `nav-item`           | Sidebar row: `href`, `active`, optional `icon`, `variant` `default` / `selection`, `size` `md` (32px, default) / `sm` (24px); `render` your router link |
 | `Tabs`              | `tabs`               | In-page tabs. See below                                                     |

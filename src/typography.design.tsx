@@ -127,7 +127,7 @@ const ROLES = [
     name: "type-field-label",
     step: "text-body-sm",
     adds: "medium, secondary",
-    usage: "Names the field below it",
+    usage: "Names a field or a value",
   },
   {
     name: "type-nav-group-label",

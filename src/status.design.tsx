@@ -22,7 +22,7 @@ export const meta = {
   title: "Status",
   group: "Feedback",
   description:
-    "The current state of a thing: an indicator and a label. The app maps its states to a tone and indicator.",
+    "The current state of a thing, shown as an indicator and a label. Use it for runs, jobs, connections and anything else that changes state.",
 };
 
 type Tone = "neutral" | "theme" | "constructive" | "warning" | "destructive";

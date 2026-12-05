@@ -8,7 +8,7 @@ export const meta = {
   title: "Item",
   group: "Navigation",
   description:
-    "NavItem is a sidebar row with an optional icon and an active state: a link, or render a router link or a button. NavGroupLabel names a group of them.",
+    "A row in a sidebar that goes to a page or selects an object. Use it for the app's navigation and for lists of things to open, such as agents or documents.",
 };
 
 const SIZES = ["md", "sm"] as const;

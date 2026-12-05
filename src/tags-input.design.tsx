@@ -7,7 +7,7 @@ export const meta = {
   title: "Tags Input",
   group: "Forms",
   description:
-    "Free-text chips input. Commits on Enter, Tab, a separator character, blur, and paste; tags that fail validate stay in the value, shown in red.",
+    "A field for several short values, each shown as a chip. Use it for labels, tags and other free-text lists.",
 };
 
 const noop = () => {};

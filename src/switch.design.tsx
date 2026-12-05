@@ -8,7 +8,7 @@ export const meta = {
   title: "Switch",
   group: "Forms",
   description:
-    "Binary on/off control for settings that take effect immediately",
+    "An on/off control. Use it for a setting that takes effect as soon as it is flipped.",
 };
 
 export const States = () => (

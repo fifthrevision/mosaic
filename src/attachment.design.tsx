@@ -8,7 +8,7 @@ export const meta = {
   title: "Attachment",
   group: "Objects",
   description:
-    "Compact file reference with upload state, optional download link, and hover-to-remove",
+    "A file shown as a compact row. Use it wherever a person attaches or receives a file: it shows upload progress, links to the download, and can be removed.",
 };
 
 const ROWS = ["static", "removable", "link"] as const;

@@ -14,7 +14,7 @@ export const meta = {
   title: "Confirm Dialog",
   group: "Overlays",
   description:
-    "Imperative dialogs from one provider: useConfirm() asks and returns a Promise<boolean>, useAlert() states and returns a Promise<void>",
+    "A dialog that asks a yes-or-no question, or states something the person has to acknowledge. Use it before a destructive action, or to report a failure that needs attention.",
 };
 
 const UPLOAD_ERRORS = [

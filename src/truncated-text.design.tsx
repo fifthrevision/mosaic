@@ -7,7 +7,7 @@ export const meta = {
   title: "TruncatedText",
   group: "Text",
   description:
-    "Clamps content to maxHeight (px) with a bottom fade when it overflows. fadeClassName is a from-* color matching the background.",
+    "Text cut off at a set height, fading out at the bottom. Use it to preview long content in a limited space.",
 };
 
 const INSTRUCTIONS = `You review pull requests for the Sunny Day web app.

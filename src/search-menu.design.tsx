@@ -13,7 +13,7 @@ export const meta = {
   title: "Search Menu",
   group: "Overlays",
   description:
-    "Searchable menu on any trigger. The caller filters and renders the rows; the menu handles the popover, search input, keyboard, and highlight. Combobox is built on it.",
+    "A menu with a search field at the top. Use it to pick from a list that is long or loads as you type, opened from any control.",
 };
 
 type CodeSymbol = { name: string; line: number };

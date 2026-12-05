@@ -6,7 +6,8 @@ export const meta = {
   title: "Separators",
   group: "Foundations",
   order: 3,
-  description: "Border and divider colors, each on the thing it outlines",
+  description:
+    "The colors for borders and dividers, each shown on the thing it outlines. Use it to pick the line for a card edge, a row divider or an input.",
 };
 
 export const Roles = () => (

@@ -8,7 +8,8 @@ import { Menu, MenuItem, MenuSeparator } from "./menu";
 export const meta = {
   title: "Button",
   group: "Actions",
-  description: "Action button with size and variant options",
+  description:
+    "The control for an action. Use it for anything a person does: saving, adding, opening a dialog.",
 };
 
 const VARIANTS = ["default", "primary", "subtle", "destructive"] as const;

@@ -9,7 +9,7 @@ export const meta = {
   title: "Email Input",
   group: "Forms",
   description:
-    "Multi-email chips input. Commits on Enter, comma, semicolon, Tab, blur, and paste; invalid addresses stay in the value, shown in red.",
+    "A field for several email addresses, each shown as a chip. Use it for invitations and recipient lists.",
 };
 
 const noop = () => {};

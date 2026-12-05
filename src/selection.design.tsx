@@ -12,7 +12,7 @@ export const meta = {
   title: "Selection",
   group: "Experiments",
   description:
-    "Mocks of the selection look on surfaces Mosaic has no component for yet: a table and a file tree. Delete each when the real component exists",
+    "Sketches of how selection looks on a table and a file tree, which Mosaic has no components for yet. Use them as the reference until those components exist.",
 };
 
 const TABLE_ROWS = [

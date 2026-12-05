@@ -30,7 +30,7 @@ export const meta = {
   title: "Menu",
   group: "Overlays",
   description:
-    "Dropdown list of actions on a Button or IconButton trigger: items, labels, separators, submenus, radio items, and grids",
+    "A list of actions that opens from a button. Use it when one control offers several actions or a choice among options.",
 };
 
 const ALIGNS = ["start", "center", "end"] as const;

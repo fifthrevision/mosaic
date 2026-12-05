@@ -8,7 +8,7 @@ export const meta = {
   title: "File Picker",
   group: "Forms",
   description:
-    "Click-or-drop zone that lists the files you own as removable chips",
+    "An area to click or drop files onto, which then lists the files chosen. Use it in a form that takes uploads.",
 };
 
 const READY_FILES: FilePickerFile[] = [

@@ -7,7 +7,7 @@ export const meta = {
   title: "TextStack",
   group: "Text",
   description:
-    "Stacks a heading with its description: 4px after the heading, 8px between paragraphs",
+    "A heading with its description, spaced correctly. Use it wherever a title is followed by a sentence or two of explanation.",
 };
 
 export const Variants = () => (

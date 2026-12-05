@@ -15,7 +15,7 @@ export const meta = {
   title: "Tabs",
   group: "Layout",
   description:
-    "Pill-style in-page tabs (Base UI under the hood), with optional icons and close buttons",
+    "A row of tabs that switch what a region shows. Use it for a few views of the same thing, or for open documents that can be closed.",
 };
 
 const SIZES = ["md", "sm"] as const;

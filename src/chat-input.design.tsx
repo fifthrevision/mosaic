@@ -8,7 +8,7 @@ export const meta = {
   title: "Chat Input",
   group: "Forms",
   description:
-    "Message composer: auto-growing textarea with send, stop while streaming, attachments, and a leading toolbar slot. Enter sends, Shift+Enter breaks a line.",
+    "The message composer for a conversation with an agent. Use it wherever a person writes a prompt: it grows with the text, takes attachments, and turns Send into Stop while a reply streams.",
 };
 
 const noop = () => {};

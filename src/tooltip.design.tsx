@@ -17,7 +17,7 @@ export const meta = {
   title: "Tooltip",
   group: "Overlays",
   description:
-    "Hover hint. On Button and IconButton pass `title`; wrap anything else in <Tooltip>, which takes one trigger element.",
+    "A short hint that appears on hover or keyboard focus. Use it to name an icon-only control, or to add a detail about one.",
 };
 
 const SIDES = ["top", "right", "bottom", "left"] as const;

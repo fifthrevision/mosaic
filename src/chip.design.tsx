@@ -23,7 +23,7 @@ export const meta = {
   title: "Chip",
   group: "Objects",
   description:
-    "A state the view is in, like a review copy or an active filter, with an optional × to leave it",
+    "A removable token for a state the view is in, such as an active filter or a review copy. Use it when a person should see that state and be able to leave it.",
 };
 
 const TONES = ["neutral", "warning", "destructive"] as const;

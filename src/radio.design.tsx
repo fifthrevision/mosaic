@@ -6,7 +6,8 @@ import { Radio } from "./radio";
 export const meta = {
   title: "Radio",
   group: "Forms",
-  description: "Single-choice control with selected and disabled states",
+  description:
+    "A set of options where exactly one is chosen. Use it when every option should stay visible and each needs a full label.",
 };
 
 export const States = () => (

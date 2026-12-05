@@ -7,7 +7,7 @@ export const meta = {
   title: "Combobox",
   group: "Forms",
   description:
-    "Filterable single-select dropdown. Use for lists where a plain Select gets unwieldy (more than ~15 options, or any list users might want to search).",
+    "A dropdown you can type in to filter. Use it to pick one option from a long list (more than about 15), or from any list people will want to search.",
 };
 
 const BRANCHES: ComboboxOption[] = [

@@ -6,7 +6,7 @@ export const meta = {
   group: "Foundations",
   order: 4,
   description:
-    "Each shadow on the thing it belongs to, from the lowest elevation to the highest. Shadow colors deepen in dark mode, so use these in place of stock shadow-sm and shadow-md.",
+    "The shadows, each shown on the thing it belongs to, from the lowest elevation to the highest. Use them for depth, so shadows stay right in dark mode.",
 };
 
 const RAISED_CONTROL =

@@ -6,7 +6,7 @@ export const meta = {
   group: "Foundations",
   order: 1,
   description:
-    "What text looks like: the font families, weights, size ramp, colors, and how a paragraph sets. Page Structure shows the sizes at work.",
+    "What text looks like: the fonts, weights, sizes, roles and colors. Use it to choose a text style.",
 };
 
 export const Families = () => (

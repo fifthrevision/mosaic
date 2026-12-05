@@ -7,7 +7,7 @@ export const meta = {
   title: "Toaster",
   group: "Overlays",
   description:
-    "Transient feedback after an action, built on Sonner. Mount <Toaster> once at the root, then call toast(), toast.success(), or toast.error().",
+    "A brief message that appears after an action and goes away without being dismissed. Use it to confirm that something happened, or to report that it failed.",
 };
 
 const COLUMNS = ["title", "with description", "long text"] as const;

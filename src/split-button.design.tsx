@@ -17,7 +17,7 @@ export const meta = {
   title: "Split Button",
   group: "Actions",
   description:
-    "A button with a menu of related actions on an attached chevron. The main half runs the common action; the chevron offers alternatives to it.",
+    "A button with a second half that opens a menu. Use it when one action is the common one and a few alternatives belong beside it.",
 };
 
 const VARIANTS = ["default", "primary", "destructive"] as const;

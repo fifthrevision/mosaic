@@ -10,7 +10,7 @@ export const meta = {
   title: "Input & Textarea",
   group: "Forms",
   description:
-    "Single-line Input (with an optional leading icon) and multi-line Textarea, both sunken input wells",
+    "Fields for typed text, on one line or several. Use them for any free-text value in a form.",
 };
 
 const COLUMNS = ["placeholder", "filled", "disabled"] as const;

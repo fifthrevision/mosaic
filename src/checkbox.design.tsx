@@ -9,7 +9,7 @@ export const meta = {
   title: "Checkbox",
   group: "Forms",
   description:
-    "Selection control with checked, indeterminate, and disabled states",
+    "A box that is checked or not. Use it to choose any number of items from a list, or for an option that is saved with a form.",
 };
 
 const STATES: { column: string; checked: CheckedState }[] = [

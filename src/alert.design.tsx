@@ -8,7 +8,7 @@ export const meta = {
   title: "Alert",
   group: "Feedback",
   description:
-    "Inline alert for navigation outcomes and persistent page state. Use a toast for in-the-moment action feedback instead.",
+    "An inline message that stays on the page. Use it for the result of arriving somewhere, or for a state the page remains in.",
 };
 
 const VARIANTS = [

@@ -5,7 +5,7 @@ export const meta = {
   title: "Markdown",
   group: "Text",
   description:
-    "Renders agent text as read-only GitHub-flavored markdown in Mosaic type",
+    "Markdown displayed as formatted text. Use it for text an agent wrote: replies, summaries, reviews.",
 };
 
 export const Elements = () => (

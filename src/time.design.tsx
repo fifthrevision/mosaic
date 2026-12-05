@@ -7,7 +7,7 @@ export const meta = {
   title: "Time",
   group: "Text",
   description:
-    "Hydration-safe timestamp in relative, local, or UTC format, with a fallback for missing values; relative text keeps itself current",
+    "A date or time shown as relative (5 minutes ago), local or UTC. Use it for every timestamp, so they read the same way and stay current.",
 };
 
 function SinceMount({ offset }: { offset: number }) {

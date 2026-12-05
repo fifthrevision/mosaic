@@ -14,7 +14,7 @@ export const meta = {
   title: "Popover",
   group: "Overlays",
   description:
-    "Small anchored window for controls, dismissed by outside click or Escape. Content brings its own width and padding.",
+    "A small window anchored to the control that opened it. Use it for a few controls or details that belong to that control, such as filters or a quick edit.",
 };
 
 const SIDES = ["top", "right", "bottom", "left"] as const;

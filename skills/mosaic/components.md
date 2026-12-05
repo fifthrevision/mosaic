@@ -281,6 +281,8 @@ animation, the place to reset form state. Build it from its parts:
 - `Dialog.Actions` is `flex-row-reverse`: the first child sits rightmost, so
   the primary action goes first. `Dialog.Actions.Secondary` pins its
   buttons to the left.
+- A field label never leads the body. Show the `Dialog.Description`, or
+  start the body with a paragraph, so a form's first label has text above it.
 - The close button, overlay click, and Escape all dismiss, so no Cancel
   button is needed. `DialogClose` makes another button close it: pass the
   button as `render`, with its label inside the element

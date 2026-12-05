@@ -5,7 +5,7 @@ export const meta = {
   title: "Shortcut",
   group: "Text",
   description:
-    "The keys of a keyboard shortcut, one keycap each. The app passes the glyphs, so it decides how keys are named on each platform.",
+    "The keys of a keyboard shortcut, drawn as keycaps. Use it wherever a shortcut is shown: in menus, tooltips and help text.",
 };
 
 export const Keys = () => (

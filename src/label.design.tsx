@@ -10,7 +10,7 @@ export const meta = {
   title: "Label",
   group: "Forms",
   description:
-    "Form label. variant: field (above an input, default), inline (beside a toggle), hidden (screen readers only).",
+    "The text that names a form control. Use it above a field, beside a checkbox or switch, or hidden for screen readers when the control's purpose is already visible.",
 };
 
 export const States = () => (

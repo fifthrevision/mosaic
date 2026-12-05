@@ -11,7 +11,7 @@ export const meta = {
   title: "Markdown Editor",
   group: "Forms",
   description:
-    "CodeMirror markdown editor with autocomplete for variables ({{) and repos or files (@)",
+    "An editor for writing markdown, with autocomplete for variables and for repositories and files. Use it for prompts and instructions that refer to them.",
 };
 
 const SAMPLE_REPOS = [

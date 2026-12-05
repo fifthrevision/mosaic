@@ -9,7 +9,7 @@ export const meta = {
   title: "Entity",
   group: "Objects",
   description:
-    "A clickable object (a commit, an issue, a status, a person): its identity, not an action. A link with href, a button otherwise, and a menu trigger for picking a value.",
+    "An object you can click: a commit, an issue, a status, a person. Use it wherever such an object is mentioned, so it looks and behaves the same everywhere.",
 };
 
 const Hash = ({ children }: { children: string }) => (

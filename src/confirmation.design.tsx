@@ -12,7 +12,7 @@ export const meta = {
   title: "Confirmation",
   group: "Actions",
   description:
-    "confirmation on Button or IconButton says an invisible action worked (or didn't): a held-open tooltip, plus an icon swap when the button has an icon. The caller owns the timing; useCopyToClipboard supplies it for copy.",
+    "Feedback on the button itself that its action worked. Use it when the action has no visible result, such as copying to the clipboard.",
 };
 
 const COPIED: Confirmation = { icon: Check, title: "Copied" };

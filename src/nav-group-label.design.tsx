@@ -9,7 +9,7 @@ export const meta = {
   title: "Group Label",
   group: "Navigation",
   description:
-    "Names a group of NavItems in a sidebar: a 13px medium tertiary h3 with an optional trailing action, which can show only on hover; collapsible when given open and onOpenChange. On a page, use GroupHeader.",
+    "The label above a group of items in a sidebar. Use it to name the group; it can carry an action for the group and can collapse it.",
 };
 
 const ITEMS = [

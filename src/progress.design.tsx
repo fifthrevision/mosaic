@@ -7,7 +7,8 @@ import { Progress } from "./progress";
 export const meta = {
   title: "Progress",
   group: "Feedback",
-  description: "A fill on a track, for completion or a proportion",
+  description:
+    "A bar that fills along a track. Use it to show how far along something is, or one part of a whole.",
 };
 
 const VALUES = [

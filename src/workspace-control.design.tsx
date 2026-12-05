@@ -14,7 +14,7 @@ export const meta = {
   title: "Workspace Control",
   group: "Objects",
   description:
-    "Sidebar workspace switcher: initials badge, workspace name, and chevron. Use it as a Menu trigger.",
+    "The control at the top of a sidebar that shows the current workspace. Use it to open the menu for switching workspaces.",
 };
 
 const NAMES = [

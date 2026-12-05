@@ -9,7 +9,7 @@ export const meta = {
   group: "Foundations",
   order: 6,
   description:
-    "How a page is built from the foundations: three levels of heading, and the ways they stack over prose and cards",
+    "How a page is put together: the three levels of heading and how they sit over text and cards. Use it when laying out a new page.",
 };
 
 export const Levels = () => (

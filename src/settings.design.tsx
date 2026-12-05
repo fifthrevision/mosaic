@@ -18,7 +18,7 @@ export const meta = {
   title: "Settings",
   group: "Layout",
   description:
-    "SettingsGroup (a GroupHeader with title, description, an optional action, a Card of divided rows, capped at 720px) and SettingsRow (label and description on the left, control or value on the right; stacked for wide fields)",
+    "The layout for a settings page: groups of rows in cards, with the label on the left and the control on the right. Use it for any page of preferences.",
 };
 
 const APPEARANCE_OPTIONS = [

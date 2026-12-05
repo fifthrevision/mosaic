@@ -7,7 +7,7 @@ export const meta = {
   title: "Icon Toggle",
   group: "Actions",
   description:
-    "Icon-only on/off button (aria-pressed) for view state, like wrap lines or line numbers. Panels and actions use IconButton.",
+    "An icon button that stays on or off. Use it for a view setting, such as wrapping lines or showing line numbers.",
 };
 
 const VARIANTS = ["default", "subtle"] as const;

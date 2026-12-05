@@ -9,7 +9,7 @@ export const meta = {
   title: "Segmented Control",
   group: "Forms",
   description:
-    "Mutually exclusive choice across a handful of short options, all visible at once. Use where a Switch can't say enough — three states, or two whose labels aren't obviously on/off. Reach for a Select past ~4 options.",
+    "A row of two to four short options with one selected, all visible at once. Use it for a choice with three or four states, or two states whose labels say more than on and off.",
 };
 
 type Reasoning = "off" | "default" | "on";

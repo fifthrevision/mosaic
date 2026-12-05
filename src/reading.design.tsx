@@ -7,7 +7,7 @@ export const meta = {
   group: "Foundations",
   order: 7,
   description:
-    "A surface made to be read at length, such as an article or a generated review. It replaces the interface sizes and the page structure with larger type and its own spacing.",
+    "A surface for text that is read at length, such as an article or a generated review. Use it for long-form content; it sets larger type and looser spacing.",
 };
 
 const READING_ROLES = [

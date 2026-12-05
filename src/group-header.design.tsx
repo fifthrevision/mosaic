@@ -9,7 +9,7 @@ export const meta = {
   title: "Group Header",
   group: "Layout",
   description:
-    "Names the card or list below it: a small semibold secondary h3 with an optional description under it and an optional trailing action; collapsible when given open and onOpenChange",
+    "The title above a card or list. Use it to name a group of content on a page; it can carry a short description and an action for the group.",
 };
 
 function CollapsibleSample({

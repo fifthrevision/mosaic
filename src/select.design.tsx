@@ -9,7 +9,7 @@ export const meta = {
   title: "Select",
   group: "Forms",
   description:
-    "Styled native <select>. Matches Input styling with a chevron on the right; uses the system dropdown when opened.",
+    "A dropdown for picking one option from a short list. Use it for settings and form fields with a handful of fixed choices.",
 };
 
 const MODEL_OPTIONS = (

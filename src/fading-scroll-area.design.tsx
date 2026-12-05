@@ -8,7 +8,7 @@ export const meta = {
   title: "Fading Scroll Area",
   group: "Layout",
   description:
-    "Scrollable region with fade-out gradients that appear only while there is more content to scroll. Optional sticky footer anchored at the bottom.",
+    "A scrolling region whose edges fade while there is more to scroll. Use it for a list or body that scrolls inside a fixed frame, such as a dialog or a menu.",
 };
 
 function Frame({ children }: { children: React.ReactNode }) {

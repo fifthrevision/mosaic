@@ -22,7 +22,7 @@ export const meta = {
   title: "Icon Button",
   group: "Actions",
   description:
-    "Icon-only button for actions, square unless it has a dropdown chevron. For on/off, use IconToggle.",
+    "A button that shows only an icon. Use it for a familiar action where space is tight, such as in a toolbar or at the end of a row.",
 };
 
 const VARIANTS = ["default", "primary", "subtle", "destructive"] as const;

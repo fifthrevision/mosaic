@@ -5,7 +5,7 @@ export const meta = {
   group: "Foundations",
   order: 2,
   description:
-    "The surface layers and their states. Pick the surface by layer, not by the shade you want.",
+    "The background layers of the interface and their hover and selected states. Use it to choose a background by the layer something sits on.",
 };
 
 export const Layers = () => (

@@ -5,7 +5,7 @@ export const meta = {
   title: "Card",
   group: "Layout",
   description:
-    "Bordered container for a list, table, or panel in a page's text column. It hangs 8px past the column on each side, so content padded 16px inside lines up 8px in from the text around it. With render it becomes a link or a button and lifts on hover.",
+    "A bordered container for a list, a table or a panel. Use it to group related rows on a page; given a link or a click handler, the whole card becomes one clickable object.",
 };
 
 const MEMBERS: [string, string][] = [

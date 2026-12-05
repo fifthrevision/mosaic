@@ -13,7 +13,7 @@ export const meta = {
   title: "Dialog",
   group: "Overlays",
   description:
-    "Controlled modal built from Header, Title, Description, and Actions. No Cancel button: the close button, overlay click, and Escape all dismiss. A field label never leads the body: show the description, or start the body with a paragraph.",
+    "A modal window for a task that needs the person's full attention. Use it for short forms and focused choices, such as adding a host or renaming a document.",
 };
 
 const SIZES: DialogSize[] = ["small", "medium", "large", "xlarge"];

@@ -9,7 +9,7 @@ export const meta = {
   title: "EmptyState",
   group: "Feedback",
   description:
-    "Placeholder text for lists and panels with nothing to show. Use plain inside a container that already has a card border.",
+    "A short message where a list or panel has nothing to show. Use it to say what belongs there and how to add the first one.",
 };
 
 export const Variants = () => (

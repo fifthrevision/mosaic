@@ -5,7 +5,7 @@ export const meta = {
   title: "Avatar",
   group: "Objects",
   description:
-    "User avatar with an image or an initials fallback in a hue derived from the name",
+    "A person's picture, or their initials when there is no picture. Use it wherever a person is named.",
 };
 
 const IMAGE = "https://api.dicebear.com/9.x/thumbs/svg?seed=Aneka";

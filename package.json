@@ -50,6 +50,7 @@
     "./status": "./src/status.tsx",
     "./svg-icon": "./src/svg-icon.tsx",
     "./switch": "./src/switch.tsx",
+    "./table": "./src/table.tsx",
     "./tabs": "./src/tabs.tsx",
     "./tags-input": "./src/tags-input.tsx",
     "./text-stack": "./src/text-stack.tsx",

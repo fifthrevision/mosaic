@@ -21,6 +21,7 @@
     "./command-menu": "./src/command-menu.tsx",
     "./confirm-dialog": "./src/confirm-dialog.tsx",
     "./dialog": "./src/dialog.tsx",
+    "./disclosure": "./src/disclosure.tsx",
     "./email-input": "./src/email-input.tsx",
     "./empty-state": "./src/empty-state.tsx",
     "./entity": "./src/entity.tsx",

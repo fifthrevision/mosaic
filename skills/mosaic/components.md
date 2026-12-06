@@ -518,6 +518,7 @@ isn't clickable and doesn't hold user data or state. State is a `Status`.
 
 | Component           | Path                 | Use                                                                         |
 | ------------------- | -------------------- | --------------------------------------------------------------------------- |
+| `Disclosure`        | `disclosure`         | A row that opens to show more under it; it draws no surface, so stack them in a `Card` for one: `Disclosure` (`open` / `defaultOpen` / `onOpenChange`) wraps a `DisclosureTrigger` (the row: a chevron, then your content in a line) and a `DisclosurePanel` |
 | `Table`             | `table`              | Records in columns; it draws no surface, so wrap it in a `Card` for one: `Table` takes `columns` (a grid template such as `"1fr 9rem auto"`) and `rowSize` `md` (40px, default) / `lg` (48px); inside it an optional `TableHeader` and `TableRow`s of `TableCell`s. `TableCell` takes `align="end"` for numbers; `TableRow` takes `render` your router link when the row opens its record |
 | `TextStack`         | `text-stack`         | Heading plus description (see [SKILL.md](SKILL.md#spacing))                          |
 | `Card`              | `card`               | Bordered container for a list, table, or panel in a page's text column; `render` a link or button to make it clickable |

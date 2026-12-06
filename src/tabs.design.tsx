@@ -6,7 +6,7 @@ import {
   SlidersHorizontal,
 } from "lucide-react";
 import { useState } from "react";
-import { ColumnLabel, Example } from "../studio/DesignHelpers";
+import { ColumnLabel, Example, Rule } from "../studio/DesignHelpers";
 import { Button } from "./button";
 import { EmptyState } from "./empty-state";
 import { Tabs, TabsList, TabsPanel, TabsTrigger } from "./tabs";
@@ -120,6 +120,44 @@ function ClosableTabs({ size }: { size: "sm" | "md" }) {
     </Tabs>
   );
 }
+
+function LinkTabs() {
+  const [page, setPage] = useState("overview");
+  return (
+    <Tabs value={page} onValueChange={setPage}>
+      <TabsList>
+        <TabsTrigger
+          value="overview"
+          icon={FileText}
+          render={<a href="#/tabs" />}
+        >
+          Overview
+        </TabsTrigger>
+        <TabsTrigger value="runs" icon={History} render={<a href="#/tabs" />}>
+          Runs
+        </TabsTrigger>
+        <TabsTrigger
+          value="settings"
+          icon={SlidersHorizontal}
+          render={<a href="#/tabs" />}
+        >
+          Settings
+        </TabsTrigger>
+      </TabsList>
+    </Tabs>
+  );
+}
+
+export const Links = () => (
+  <div className="flex flex-col gap-4">
+    <Rule>
+      A tab that goes to another page is a link: pass render. Tabs takes its
+      value from the app's route, and the router shows the page, so there are no
+      panels.
+    </Rule>
+    <LinkTabs />
+  </div>
+);
 
 export const Closable = () => (
   <div className="flex flex-col gap-6">

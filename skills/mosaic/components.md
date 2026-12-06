@@ -623,12 +623,13 @@ isn't clickable and doesn't hold user data or state. State is a `Status`.
 
 **`Tabs`** wraps Base UI: `Tabs` (`value` / `defaultValue` / `onValueChange`),
 `TabsList`, `TabsTrigger` (`value`, `icon`, `size` `md` | `sm`, `onClose`
-adds a close button), `TabsPanel` (`value`). A tab activates when it
-receives focus, so arrow keys switch panels. Tabs cap at 240px (override with `className`); a label that
+adds a close button), `TabsPanel` (`value`). A click, or Enter or Space on the
+focused tab, selects it; arrow keys only move focus along the row. Tabs cap at 240px (override with `className`); a label that
 doesn't fit fades out, and scrolls to show the rest on hover or focus (a
-tooltip instead, under reduced motion). For tabs that
-are routes, don't use `Tabs`: put the exported recipes on your links, and
-wrap the label in `TabLabel` so it fades the same way.
+tooltip instead, under reduced motion). A tab that goes to
+another page takes `render` your router link
+(`<TabsTrigger value="runs" render={<Link to="runs" />}>`): set `Tabs`'
+`value` from the route, and leave out the panels.
 
 ```tsx
 import {

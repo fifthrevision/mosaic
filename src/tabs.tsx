@@ -12,7 +12,6 @@ export function TabsList({
 }: React.ComponentProps<typeof BaseTabs.List> & { className?: string }) {
   return (
     <BaseTabs.List
-      activateOnFocus
       {...props}
       // The padding/negative margin pair keeps overflow-x from clipping
       // control-shadow and focus rings on the triggers.
@@ -25,24 +24,11 @@ export function TabsList({
 }
 
 const tabShapeClassName =
-  "group group/scrolling-text inline-flex h-8 w-fit max-w-60 items-center gap-1.75 rounded-md px-3 text-body-md font-medium select-none focus-visible:control-focus-ring";
-
-export function tabClassName(active: boolean): string {
-  return cn(
-    tabShapeClassName,
-    active
-      ? "bg-state-destination text-label control-shadow"
-      : "text-label-secondary hover:bg-state-hover",
-  );
-}
-
-export function tabIconClassName(active: boolean): string {
-  return cn("shrink-0", active ? "text-shape-theme" : "text-shape-secondary");
-}
+  "group group/scrolling-text inline-flex h-8 w-fit max-w-60 items-center gap-1.75 rounded-md px-3 text-body-md font-medium no-underline select-none focus-visible:control-focus-ring";
 
 // leadingGapPx is the gap-1.75 after the icon; trailingGapPx defaults to the
 // md trigger's right padding (px-3).
-export function TabLabel({
+function TabLabel({
   children,
   trailingGapPx = 12,
 }: {
@@ -73,12 +59,17 @@ const sizeConfig = {
   },
 } as const;
 
+// With render the tab is the rendered element (a router link), which receives
+// the classes and the icon and label as children, so it has to spread unknown
+// props and forward its ref, and must not have children of its own. The app
+// sets Tabs' value from its route; following the link is what changes it.
 export function TabsTrigger({
   icon: Icon,
   size = "md",
   children,
   className,
   onClose,
+  render,
   ...props
 }: {
   icon?: LucideIcon;
@@ -101,6 +92,8 @@ export function TabsTrigger({
 
   const trigger = (
     <BaseTabs.Tab
+      render={render}
+      nativeButton={render === undefined}
       {...props}
       className={cn(
         tabShapeClassName,

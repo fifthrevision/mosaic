@@ -89,15 +89,15 @@ const noLineHeight = classStringRule({
   },
 });
 
-const noCaption = classStringRule({
+const noBodyXs = classStringRule({
   meta: {
     messages: {
-      caption:
+      bodyXs:
         "`{{token}}` is reserved for mosaic component internals (badges, tooltips, code). App text uses text-body-sm or larger. See mosaic's skills/mosaic/SKILL.md.",
     },
   },
   check({ base }) {
-    return base === "text-body-xs" ? "caption" : null;
+    return base === "text-body-xs" ? "bodyXs" : null;
   },
 });
 
@@ -125,7 +125,7 @@ const plugin = {
   rules: {
     "type-scale": typeScale,
     "no-line-height": noLineHeight,
-    "no-caption": noCaption,
+    "no-body-xs": noBodyXs,
     "form-label": formLabel,
   },
 };
@@ -137,7 +137,7 @@ plugin.configs = {
     rules: {
       "mosaic/type-scale": "error",
       "mosaic/no-line-height": "error",
-      "mosaic/no-caption": "error",
+      "mosaic/no-body-xs": "error",
       "mosaic/form-label": "error",
     },
   },

@@ -21,7 +21,7 @@ export default [
   },
   {
     files: ["src/**", "studio/**", "eslint-plugin.js"],
-    rules: { "mosaic/no-caption": "off" },
+    rules: { "mosaic/no-body-xs": "off" },
   },
   {
     files: ["**/*.{js,jsx,ts,tsx}"],

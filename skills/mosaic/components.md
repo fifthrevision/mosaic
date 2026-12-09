@@ -454,6 +454,8 @@ as the trigger and give the element `pointer-events-none`. On `Button` and `Icon
 they do this for you.
 
 **`toast`** (`toaster`): `toast.success(…)`, `toast.error(…)`, `toast(…)`.
+Each takes a title and optional `{ description, duration, position }`;
+nothing else from Sonner's `toast` is supported.
 Import it from `@fifthrevision/mosaic/toaster`, not `sonner`. For a
 message that should stay on the page, use `Alert`.
 

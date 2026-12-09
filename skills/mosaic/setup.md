@@ -55,7 +55,7 @@ export default [
 | --------------------------------------- | ----------------------------------------------------------- |
 | `mosaic/type-scale`                     | Tailwind size names and arbitrary sizes (`text-[13px]`)     |
 | `mosaic/no-line-height`                 | `leading-*` and `/n` line-height modifiers on roles         |
-| `mosaic/no-caption`                     | `text-body-xs` outside Mosaic                               |
+| `mosaic/no-body-xs`                     | `text-body-xs` outside Mosaic                               |
 | `mosaic/form-label`                     | A bare `<label>` instead of `Label`                         |
 | `better-tailwindcss/no-unknown-classes` | Any class Tailwind doesn't generate, e.g. a misspelled token |
 

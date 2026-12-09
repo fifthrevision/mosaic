@@ -17,7 +17,7 @@ const LONG_TEXT =
 
 export const Variants = () => (
   <>
-    <Toaster theme="system" />
+    <Toaster />
     <div className="grid grid-cols-[6rem_repeat(3,9rem)] items-center gap-y-4">
       <span />
       {COLUMNS.map((column) => (

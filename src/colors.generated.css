@@ -206,6 +206,7 @@
   --surface-card-subdued: var(--color-light-3);
   --surface-stage: var(--color-light-1);
   --surface-floating: var(--surface-card);
+  --surface-glass: var(--color-theme-100);
   --surface-scrim: rgba(0, 0, 0, 0.07);
   --surface-button: var(--color-light-6_5);
   --surface-input: rgba(0, 26, 40, 0.015);
@@ -264,6 +265,7 @@
   --surface-card-subdued: var(--color-dark-0);
   --surface-stage: var(--color-dark-2);
   --surface-floating: var(--surface-card);
+  --surface-glass: var(--color-dark-1);
   --surface-scrim: rgba(0, 0, 0, 0.1);
   --surface-button: var(--color-dark-8);
   --surface-input: rgba(250, 253, 255, 0.02);
@@ -321,6 +323,7 @@
   --surface-card-subdued: var(--color-midnight-2_5);
   --surface-stage: var(--color-midnight-5);
   --surface-floating: var(--surface-card);
+  --surface-glass: var(--color-midnight-5);
   --surface-button: var(--color-midnight-14);
   --surface-input: rgba(250, 253, 255, 0.04);
   --surface-toggle: rgba(250, 253, 255, 0.15);
@@ -384,6 +387,7 @@
   --color-surface-card-subdued: var(--surface-card-subdued);
   --color-surface-stage: var(--surface-stage);
   --color-surface-floating: var(--surface-floating);
+  --color-surface-glass: var(--surface-glass);
   --color-surface-scrim: var(--surface-scrim);
   --color-surface-button: var(--surface-button);
   --color-surface-input: var(--surface-input);

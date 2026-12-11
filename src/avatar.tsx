@@ -29,12 +29,16 @@ function hueClassesForName(name: string): string {
 }
 
 const sizeClasses = {
-  sm: "h-6 w-6 text-body-xs",
+  // eslint-disable-next-line mosaic/type-scale -- initials scale with the avatar box, below the smallest type step
+  xs: "h-4.5 w-4.5 text-[8px]",
+  // eslint-disable-next-line mosaic/type-scale -- initials scale with the avatar box, below the smallest type step
+  sm: "h-6 w-6 text-[10px]",
   md: "h-8 w-8 text-body-xs",
   lg: "h-16 w-16 text-heading-lg",
 } as const;
 
 const squareRadiusClasses = {
+  xs: "rounded-sm",
   sm: "rounded-h6",
   md: "rounded-md",
   lg: "rounded-xl",

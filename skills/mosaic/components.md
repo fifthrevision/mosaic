@@ -535,9 +535,10 @@ isn't clickable and doesn't hold user data or state. State is a `Status`.
 | `Alert`             | `alert`              | Inline message: `variant` `info` (default) / `success` / `error`, `onDismiss` |
 | `Progress`          | `progress`           | A fill on a track: `value` 0–1, width from `className`. Give it `aria-label`, or `aria-hidden` when the value is already shown as text |
 | `EmptyState`        | `empty-state`        | "Nothing here" text: `variant` `card` (default) / `plain`                   |
+| `StaticBackdrop`    | `static-backdrop`    | Television static behind an empty area; flickers only while the pointer moves over its parent |
 | `FadingScrollArea`  | `fading-scroll-area` | Scroll region with edge fades, optional sticky `footer`; `fade="mask"` on translucent backgrounds |
 | `TruncatedText`     | `truncated-text`     | Clamp to `maxHeight` (px) with a bottom fade                                |
-| `Avatar`            | `avatar`             | `src`, `name` (initials when there's no `src` or it fails to load, in a hue derived from the name), `size` `sm` / `md` / `lg`, `shape` `circle` (default; a person) / `square` (a workspace) |
+| `Avatar`            | `avatar`             | `src`, `name` (initials when there's no `src` or it fails to load, in a hue derived from the name), `size` `xs` (18px) / `sm` / `md` / `lg`, `shape` `circle` (default; a person) / `square` (a workspace) |
 | `WorkspaceControl`  | `workspace-control`  | Sidebar workspace switcher; use as a `Menu` trigger                         |
 
 - `Card` hangs 8px past the text column on each side, so content padded
@@ -615,6 +616,10 @@ isn't clickable and doesn't hold user data or state. State is a `Status`.
   `plain` inside a container that already has a card border. The default
   `card` is a `Card`, so it overhangs like the list it stands in for; don't
   give it a width.
+- `StaticBackdrop` goes first inside the container it fills, and that
+  container needs `relative isolate overflow-hidden` (`Card` already clips,
+  so add `relative isolate`). It draws no surface of its own. `className`
+  changes the strength (`opacity-15`).
 - `FadingScrollArea` needs a bounded height (`min-h-0 flex-1` in a flex
   column, or `max-h-*`). `fadeClassName` is a **`bg-*`** class matching
   what's behind it (default `bg-surface-card`). Padding goes on children.

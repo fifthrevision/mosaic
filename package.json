@@ -48,6 +48,7 @@
     "./shortcut": "./src/shortcut.tsx",
     "./select": "./src/select.tsx",
     "./split-button": "./src/split-button.tsx",
+    "./static-backdrop": "./src/static-backdrop.tsx",
     "./status": "./src/status.tsx",
     "./svg-icon": "./src/svg-icon.tsx",
     "./switch": "./src/switch.tsx",

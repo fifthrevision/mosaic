@@ -82,3 +82,32 @@
     background-position: -100% 0;
   }
 }
+
+/* Offsets must stay within the 128px the backdrop overhangs its parent
+   (NOISE_TILE_SIZE in static-backdrop.tsx), or an edge shows through. */
+@keyframes static-flicker {
+  0% {
+    transform: translate(0, 0);
+  }
+  12.5% {
+    transform: translate(-37px, 91px);
+  }
+  25% {
+    transform: translate(64px, -23px);
+  }
+  37.5% {
+    transform: translate(-101px, -58px);
+  }
+  50% {
+    transform: translate(19px, 113px);
+  }
+  62.5% {
+    transform: translate(88px, 42px);
+  }
+  75% {
+    transform: translate(-71px, 7px);
+  }
+  87.5% {
+    transform: translate(45px, -97px);
+  }
+}

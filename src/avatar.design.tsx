@@ -10,7 +10,7 @@ export const meta = {
 
 const IMAGE = "https://api.dicebear.com/9.x/thumbs/svg?seed=Aneka";
 
-const SIZES = ["sm", "md", "lg"] as const;
+const SIZES = ["xs", "sm", "md", "lg"] as const;
 
 const COLUMNS = ["two names", "one name", "image", "no name"] as const;
 
@@ -89,6 +89,40 @@ const MEMBERS = [
   { name: "Jane Doe", email: "jane@sunnyday.dev", role: "Editor", src: IMAGE },
   { name: "Theo Park", email: "theo@sunnyday.dev", role: "Viewer" },
 ];
+
+const NAMED_SIZES = [
+  {
+    label: "xs, 13px secondary",
+    size: "xs",
+    row: "gap-1.5 text-body-sm text-label-secondary",
+  },
+  {
+    label: "xs, 13px text",
+    size: "xs",
+    row: "gap-1.5 text-body-sm text-label",
+  },
+  { label: "sm, 13px text", size: "sm", row: "gap-2 text-body-sm text-label" },
+  { label: "sm, 14px text", size: "sm", row: "gap-2 text-body-md text-label" },
+] as const;
+
+const NAMED_PEOPLE = ["Alan West", "Maya Okafor", "Wren Hale", "Alice"];
+
+export const WithNames = () => (
+  <div className="flex gap-12">
+    {NAMED_SIZES.map(({ label, size, row }) => (
+      <Example key={label} label={label}>
+        <div className="flex flex-col gap-2">
+          {NAMED_PEOPLE.map((name) => (
+            <div key={name} className={`flex items-center ${row}`}>
+              <Avatar name={name} size={size} />
+              {name}
+            </div>
+          ))}
+        </div>
+      </Example>
+    ))}
+  </div>
+);
 
 export const InContext = () => (
   <div className="flex flex-col gap-6">

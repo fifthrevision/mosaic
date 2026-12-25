@@ -19,7 +19,7 @@ Surfaces are layers. Each sits on the one before it:
 | `bg-surface-shell`        | The app frame: sidebars, top bars                                       |
 | `bg-surface-canvas`       | Page content (set on `body`). Cards nest inside it                      |
 | `bg-surface-card`         | Cards and list containers on the canvas                                 |
-| `bg-surface-card-subdued` | A region inside a card: code blocks, nested blocks, chips               |
+| `bg-surface-card-subdued` | A region inside a card, such as a nested block                          |
 
 Above the page:
 
@@ -31,6 +31,17 @@ Above the page:
 | `bg-surface-floating-translucent` | The floating color (card color) at 80%, opaque under `prefers-reduced-transparency`. On its own, without a blur, for small markers that let the surface behind show through: `Chip` |
 | `glass-surface`       | Glanceable and launcher overlays (`Tooltip`, toasts, `CommandMenu`): `surface-glass` (theme-tinted in light mode) at 40% with a 12px backdrop blur, opaque under `prefers-reduced-transparency`. Pair with a `separator-primary-translucent` border, so it stays apart from busy content behind it, and `overlay-shadow` (`command-shadow` for `CommandMenu`) |
 | `bg-surface-scrim`    | The backdrop behind a modal: translucent black, darker in dark mode. `Dialog` and `ConfirmDialog` use it |
+
+`bg-surface-inset` is the resting fill of a small region set into a layer: an
+icon box, inline code, a code block, a keycap. It's translucent, so it works on
+any layer and stays visible on a hovered row. Don't use `bg-state-hover` as a
+resting fill. `Markdown` and `Shortcut` use it already; by hand:
+
+- Icon box: `flex size-6 shrink-0 items-center justify-center rounded-sm
+  bg-surface-inset` around a 14px icon.
+- Inline code: `rounded-sm bg-surface-inset px-1 py-0.5 font-mono`.
+- Code block: `overflow-x-auto rounded-md bg-surface-inset p-4 font-mono
+  text-body-sm`, no border.
 
 `bg-surface-bubble` is a theme-tinted chat bubble, placed on any layer.
 Controls have their own surfaces; see [Controls](#controls).

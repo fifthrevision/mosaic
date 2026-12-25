@@ -1,4 +1,6 @@
+import { Blocks, FlaskConical, Rocket } from "lucide-react";
 import { ColumnLabel, Rule } from "../studio/DesignHelpers";
+import { cn } from "./cn";
 
 export const meta = {
   title: "Surfaces",
@@ -59,6 +61,58 @@ export const Layers = () => (
           </div>
         </div>
       </div>
+    </div>
+  </div>
+);
+
+const INSET_ICONS = [Blocks, FlaskConical, Rocket];
+
+const LAYERS_BEHIND_INSET = [
+  { name: "on surface-shell", className: "bg-surface-shell" },
+  { name: "on surface-canvas", className: "bg-surface-canvas" },
+  { name: "on surface-card", className: "bg-surface-card" },
+  { name: "on a hovered row", className: "bg-state-hover" },
+];
+
+export const Inset = () => (
+  <div className="flex flex-col gap-6">
+    <Rule>
+      surface-inset is the resting fill of a small region set into a layer: an
+      icon box, inline code, a code block, a keycap. It is translucent, so it
+      works on any layer and stays visible on a hovered row.
+    </Rule>
+    <div className="grid gap-4 md:grid-cols-2">
+      {LAYERS_BEHIND_INSET.map(({ name, className }) => (
+        <div
+          key={name}
+          className={cn(
+            "flex min-w-0 flex-col gap-4 rounded-md border border-separator-secondary p-6",
+            className,
+          )}
+        >
+          <ColumnLabel>{name}</ColumnLabel>
+          <div className="flex items-center gap-2">
+            {INSET_ICONS.map((Icon, index) => (
+              <span
+                key={index}
+                className="flex size-6 shrink-0 items-center justify-center rounded-sm bg-surface-inset text-label"
+              >
+                <Icon size={14} />
+              </span>
+            ))}
+            <p className="ml-2 text-body-md text-label">
+              Set{" "}
+              <code className="rounded-sm bg-surface-inset px-1 py-0.5 font-mono">
+                output:
+              </code>{" "}
+              first
+            </p>
+          </div>
+          <pre className="overflow-x-auto rounded-md bg-surface-inset p-4 font-mono text-body-sm text-label">
+            {"output:\n  exporter: otlp\n  write_deadline: 5s"}
+          </pre>
+        </div>
+      ))}
     </div>
   </div>
 );

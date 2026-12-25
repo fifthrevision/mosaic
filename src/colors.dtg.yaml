@@ -143,6 +143,8 @@ roles:
     dialog: [surface.canvas, surface.canvas, surface.canvas]
     card: [sky(1), night(1), midnight(5)]
     card-subdued: [sky(3), night(0), midnight(2.5)]
+    # Unflattened so one fill works over any surface.
+    inset: [sky(4.5 tint), night(6 tint), midnight(8.5 tint)]
     stage: [sky(1), night(2), midnight(5)]
     floating: [surface.card, surface.card, surface.card]
     glass: [theme(100), night(1), midnight(5)]

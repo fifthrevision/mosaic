@@ -273,6 +273,8 @@ Surfaces are layers: `bg-surface-shell` (app frame) → `bg-surface-canvas`
 layer, not by shade. Details, plus the floating, panel, and elevated
 surfaces, are in [tokens.md](tokens.md#surfaces).
 
+- Icon boxes, inline code and code blocks fill with `bg-surface-inset` on any
+  layer. See [tokens.md](tokens.md#surfaces).
 - Strips tint, surfaces lift: rows, menu items, nav items, and subtle
   buttons hover with `bg-state-hover`; a clickable card uses
   `card-interactive` instead of a tint.

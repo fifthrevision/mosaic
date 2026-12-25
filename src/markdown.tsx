@@ -38,12 +38,12 @@ const components: Components = {
     </h4>
   ),
   code: ({ children }) => (
-    <code className="rounded-sm bg-surface-card-subdued px-1 py-0.5 font-mono text-body-xs">
+    <code className="rounded-sm bg-surface-inset px-1 py-0.5 font-mono text-body-xs">
       {children}
     </code>
   ),
   pre: ({ children }) => (
-    <pre className="overflow-x-auto rounded-md bg-surface-card-subdued p-3 text-body-xs [&_code]:bg-transparent [&_code]:p-0">
+    <pre className="overflow-x-auto rounded-md bg-surface-inset p-3 text-body-xs [&_code]:bg-transparent [&_code]:p-0">
       {children}
     </pre>
   ),

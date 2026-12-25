@@ -204,6 +204,7 @@
   --surface-dialog: var(--surface-canvas);
   --surface-card: var(--color-light-1);
   --surface-card-subdued: var(--color-light-3);
+  --surface-inset: rgba(0, 26, 40, 0.045);
   --surface-stage: var(--color-light-1);
   --surface-floating: var(--surface-card);
   --surface-glass: var(--color-theme-100);
@@ -263,6 +264,7 @@
   --surface-dialog: var(--surface-canvas);
   --surface-card: var(--color-dark-1);
   --surface-card-subdued: var(--color-dark-0);
+  --surface-inset: rgba(250, 253, 255, 0.06);
   --surface-stage: var(--color-dark-2);
   --surface-floating: var(--surface-card);
   --surface-glass: var(--color-dark-1);
@@ -321,6 +323,7 @@
   --surface-dialog: var(--surface-canvas);
   --surface-card: var(--color-midnight-5);
   --surface-card-subdued: var(--color-midnight-2_5);
+  --surface-inset: rgba(250, 253, 255, 0.085);
   --surface-stage: var(--color-midnight-5);
   --surface-floating: var(--surface-card);
   --surface-glass: var(--color-midnight-5);
@@ -385,6 +388,7 @@
   --color-surface-dialog: var(--surface-dialog);
   --color-surface-card: var(--surface-card);
   --color-surface-card-subdued: var(--surface-card-subdued);
+  --color-surface-inset: var(--surface-inset);
   --color-surface-stage: var(--surface-stage);
   --color-surface-floating: var(--surface-floating);
   --color-surface-glass: var(--surface-glass);

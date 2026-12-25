@@ -17,8 +17,8 @@
 #   another decision.
 # - Raw hex is legal ONLY inside `systems`. The roles tier points and
 #   derives; every color must trace back to an anchor.
-# - A role maps to one ref per mode, in `modes` order. That is the entire
-#   role grammar — no flags, no options.
+# - A role is `refs`, one per mode in `modes` order, and a `description` of
+#   how to use it.
 
 dtg: 1
 
@@ -137,82 +137,273 @@ defaults:
 
 roles:
   surface:
-    canvas: [sky(2.5), night(0), midnight(0)]
-    shell: [sky(5), night(1.5), midnight(3.5)]
-    panel: [surface.shell, surface.shell, surface.shell]
-    dialog: [surface.canvas, surface.canvas, surface.canvas]
-    card: [sky(1), night(1), midnight(5)]
-    card-subdued: [sky(3), night(0), midnight(2.5)]
-    # Unflattened so one fill works over any surface.
-    inset: [sky(4.5 tint), night(6 tint), midnight(8.5 tint)]
-    stage: [sky(1), night(2), midnight(5)]
-    floating: [surface.card, surface.card, surface.card]
-    glass: [theme(100), night(1), midnight(5)]
-    scrim: [shadow(7), shadow(10)]
-    button: [sky(6.5), night(8), midnight(14)]
-    input: [sky(1.5 tint), night(2 tint), midnight(4 tint)]
-    toggle: [sky(12 tint), night(12 tint), midnight(15 tint)]
-    track: [surface.toggle, surface.toggle, surface.toggle]
-    bubble: [theme(150), theme(700)]
+    description: Backgrounds. Pick by the layer something sits on, not by shade.
+    canvas:
+      refs: [sky(2.5), night(0), midnight(0)]
+      description: Page content; set on the body. Cards nest inside it.
+    shell:
+      refs: [sky(5), night(1.5), midnight(3.5)]
+      description: >-
+        The app frame: sidebars and top bars.
+    panel:
+      refs: [surface.shell, surface.shell, surface.shell]
+      description: >-
+        The frame of a persistent window, such as a docked assistant. Its
+        content area is a card. Pair with panel-shadow.
+    dialog:
+      refs: [surface.canvas, surface.canvas, surface.canvas]
+      description: >-
+        Windows that hold content: dialogs and popovers. Cards nest inside. Pair
+        with dialog-shadow.
+    card:
+      refs: [sky(1), night(1), midnight(5)]
+      description: >-
+        Cards and list containers on the canvas. Pair with a separator.secondary
+        border and card-shadow.
+    card-subdued:
+      refs: [sky(3), night(0), midnight(2.5)]
+      description: >-
+        A region inside a card, such as a nested block. Use it instead of a card
+        inside a card.
+    inset:
+      refs: [sky(4.5 tint), night(6 tint), midnight(8.5 tint)]
+      description: >-
+        The resting fill of a small region set into a layer: an icon box, inline
+        code, a code block, a keycap. Translucent, so it works on any layer and
+        on a hovered row.
+    stage:
+      refs: [sky(1), night(2), midnight(5)]
+      description: >-
+        A content area that fills the canvas edge to edge, such as the area
+        under a 40px bar.
+    floating:
+      refs: [surface.card, surface.card, surface.card]
+      description: >-
+        The color behind menus and choice lists. Apply it through menu-surface,
+        or surface-floating-translucent for small markers such as chips.
+    glass:
+      refs: [theme(100), night(1), midnight(5)]
+      description: >-
+        The tint behind tooltips, toasts and the command menu. Apply it through
+        glass-surface, which adds the translucency and blur.
+    scrim:
+      refs: [shadow(7), shadow(10)]
+      description: The backdrop behind a modal.
+    button:
+      refs: [sky(6.5), night(8), midnight(14)]
+      description: >-
+        The fill of raised controls. Pair with state.button-hover and
+        control-shadow.
+    input:
+      refs: [sky(1.5 tint), night(2 tint), midnight(4 tint)]
+      description: >-
+        The fill of sunken wells: inputs, selects and segmented control tracks.
+        Pair with separator.input-hover, separator.input-focus and input-shadow.
+    toggle:
+      refs: [sky(12 tint), night(12 tint), midnight(15 tint)]
+      description: >-
+        The unchecked fill of checkboxes, radios and switches. Pair with
+        separator.toggle-hover.
+    track:
+      refs: [surface.toggle, surface.toggle, surface.toggle]
+      description: >-
+        The track behind a fill, such as a progress bar. Follows toggle, but can
+        diverge.
+    bubble:
+      refs: [theme(150), theme(700)]
+      description: The user's message in a chat. Works on any layer.
 
   state:
-    # Unflattened so hover is a relative shift over any surface. Steps were
-    # solved against the sidebar's lightness step per mode — dark needs the
-    # larger step to read the same.
-    hover: [sky(3 tint), night(4 tint), midnight(6.5 tint)]
-    destination: [sky(0), night(6.5), midnight(12)]
-    selected: [theme(100), theme(900), theme(950)]
-    active: [sky(8), night(8), midnight(16)]
-    button-hover: [sky(8.5), night(12), midnight(14)]
+    description: >-
+      Fills for interaction and selection. Strips such as rows and nav items
+      tint; a clickable card uses card-interactive instead.
+    hover:
+      refs: [sky(3 tint), night(4 tint), midnight(6.5 tint)]
+      description: >-
+        Hover on flat things: rows, nav items, menu items, subtle buttons.
+        Translucent, so it works over any surface. Not a resting fill; use
+        surface.inset for that. Steps are matched to the sidebar's lightness
+        step in each mode, and dark needs a larger one to read the same.
+    destination:
+      refs: [sky(0), night(6.5), midnight(12)]
+      description: >-
+        Where you are: the current tab, segment or place in the navigation. Pair
+        with control-shadow and the primary label.
+    selected:
+      refs: [theme(100), theme(900), theme(950)]
+      description: >-
+        What you picked: one item out of a collection, such as a list or table
+        row. Pair with a separator.selected border and the primary label.
+    active:
+      refs: [sky(8), night(8), midnight(16)]
+      description: >-
+        Pressed or open, such as a flat trigger while its menu is open.
+    button-hover:
+      refs: [sky(8.5), night(12), midnight(14)]
+      description: >-
+        Hover on raised controls, and their color while a menu is open. Pair
+        with surface.button.
 
-  # Labels draw from the opposite mode's ramp: text on a sky surface is a
-  # point on the night ramp, and vice versa.
   label:
-    # omit drops the segment: emits --label / Figma "label", beside
-    # label-secondary etc.
+    description: >-
+      Text. Icons use shape instead. Labels draw from the opposite mode's ramp:
+      text on a sky surface is a point on the night ramp, and vice versa.
     $root:
       refs: [night(0), sky(0)]
-    secondary: [night(30), sky(40), sky(44)]
-    tertiary: [night(45), sky(60), sky(65)]
-    shimmer: [theme(400), sky(0)]
-    theme: [theme(700), theme(150)]
-    link: [theme(600), theme(400)]
-    destructive: [ruby(700), ruby(150)]
+      description: >-
+        Primary text: content, titles and values. Published as label, with no
+        suffix.
+    secondary:
+      refs: [night(30), sky(40), sky(44)]
+      description: >-
+        Supporting text people read: descriptions, help text, metadata, table
+        headers, timestamps.
+    tertiary:
+      refs: [night(45), sky(60), sky(65)]
+      description: >-
+        Sidebar group labels, and rarely placeholders. Never a sentence or value
+        someone has to read; use secondary.
+    shimmer:
+      refs: [theme(400), sky(0)]
+      description: >-
+        The moving highlight in loading text. Apply it through shimmer-text.
+    theme:
+      refs: [theme(700), theme(150)]
+      description: >-
+        Theme-tinted text: primary button labels and accents.
+    link:
+      refs: [theme(600), theme(400)]
+      description: Links.
+    destructive:
+      refs: [ruby(700), ruby(150)]
+      description: Destructive actions and error text.
 
   theme:
-    primary: [theme(600), theme(400)]
+    primary:
+      refs: [theme(600), theme(400)]
+      description: >-
+        The theme accent for details that are neither text nor a general icon:
+        the active nav item's icon, the text caret, native form controls.
 
   shape:
-    primary: [night(30), sky(40), sky(44)]
-    secondary: [night(45), sky(60), sky(65)]
-    theme: [theme(600), theme(400)]
-    tertiary: [night(60), sky(60)]
-    destructive: [ruby(600), ruby(400)]
-    constructive: [emerald(600), emerald(400)]
-    warning: [yellow(600), yellow(400)]
+    description: >-
+      Icons and glyphs, and small solid fills such as status dots. Text uses
+      label instead.
+    primary:
+      refs: [night(30), sky(40), sky(44)]
+      description: >-
+        Strong neutral: icons on actions such as buttons, and in navigation.
+    secondary:
+      refs: [night(45), sky(60), sky(65)]
+      description: >-
+        The default icon color: icons in inputs, rows, menus and other content.
+    theme:
+      refs: [theme(600), theme(400)]
+      description: >-
+        The theme accent: primary actions, checked controls, progress fills, and
+        confirming something the user just did.
+    tertiary:
+      refs: [night(60), sky(60)]
+      description: >-
+        De-emphasized icons, such as breadcrumb chevrons, and neutral status
+        dots.
+    destructive:
+      refs: [ruby(600), ruby(400)]
+      description: Destructive actions and errors.
+    constructive:
+      refs: [emerald(600), emerald(400)]
+      description: >-
+        Positive status: a run that passed, a healthy connection. To confirm a
+        user's action, use theme.
+    warning:
+      refs: [yellow(600), yellow(400)]
+      description: >-
+        Needs a look: something changed that the user may want to act on.
 
   separator:
-    primary: [sky(15), night(16), midnight(16)]
-    primary-translucent: [sky(15 tint), night(16 tint), midnight(16 tint)]
-    secondary: [sky(8), night(8), midnight(10)]
-    secondary-translucent: [sky(8 tint), night(8 tint), midnight(10 tint)]
-    card-hover: [theme(300), theme(800), ~]
-    input-hover: [theme(200), theme(800), ~]
-    input-focus: [theme(400), theme(600)]
-    toggle-hover: [theme(200), theme(800), ~]
-    toggle-selected: [theme(300), theme(700)]
-    selected: [theme(200), theme(800), theme(850)]
-    warning: [yellow(300), yellow(800)]
-    destructive: [ruby(300), ruby(700)]
+    description: Borders, dividers and outlines.
+    primary:
+      refs: [sky(15), night(16), midnight(16)]
+      description: >-
+        Stronger lines: checkbox, radio and switch outlines, and the rule under
+        a table header.
+    primary-translucent:
+      refs: [sky(15 tint), night(16 tint), midnight(16 tint)]
+      description: >-
+        The strong border over content of unknown color. Pair with
+        glass-surface.
+    secondary:
+      refs: [sky(8), night(8), midnight(10)]
+      description: >-
+        The default: card, control and menu borders, and row dividers.
+    secondary-translucent:
+      refs: [sky(8 tint), night(8 tint), midnight(10 tint)]
+      description: >-
+        The default border over content of unknown color, such as avatars and
+        images.
+    card-hover:
+      refs: [theme(300), theme(800), ~]
+      description: >-
+        The border of a clickable card on hover. Apply it through
+        card-interactive.
+    input-hover:
+      refs: [theme(200), theme(800), ~]
+      description: The border of an input well on hover.
+    input-focus:
+      refs: [theme(400), theme(600)]
+      description: The border of a focused text field, in place of a focus ring.
+    toggle-hover:
+      refs: [theme(200), theme(800), ~]
+      description: The border of a checkbox, radio or switch on hover.
+    toggle-selected:
+      refs: [theme(300), theme(700)]
+      description: The border of a checked radio or a pressed toggle.
+    selected:
+      refs: [theme(200), theme(800), theme(850)]
+      description: The outline of a selected item. Pair with state.selected.
+    warning:
+      refs: [yellow(300), yellow(800)]
+      description: A warning-toned outline, such as a warning chip.
+    destructive:
+      refs: [ruby(300), ruby(700)]
+      description: A destructive-toned outline, such as a destructive chip.
 
   shadow:
-    "1": [shadow(5), shadow(30), shadow(40)]
-    "2": [shadow(10), shadow(40), shadow(50)]
-    "3": [shadow(15), shadow(50), shadow(60)]
-    "4": [shadow(20), shadow(60), shadow(70)]
+    description: >-
+      Shadow colors, lightest to darkest; they deepen in dark modes. Prefer the
+      shadow utilities, such as card-shadow, and use these only for a shadow
+      none of them covers.
+    "1":
+      refs: [shadow(5), shadow(30), shadow(40)]
+      description: >-
+        The lightest: wide, soft blurs.
+    "2":
+      refs: [shadow(10), shadow(40), shadow(50)]
+      description: >-
+        The second lightest: contact edges and soft blurs.
+    "3":
+      refs: [shadow(15), shadow(50), shadow(60)]
+      description: >-
+        The second darkest: tight contact edges, and the deep blur that lifts
+        the command menu.
+    "4":
+      refs: [shadow(20), shadow(60), shadow(70)]
+      description: >-
+        The darkest: the tight edge under raised controls.
 
   diff:
-    added-line: [emerald(100), emerald(950)]
-    added-text: [emerald(200), emerald(700)]
-    removed-line: [ruby(100), ruby(950)]
-    removed-text: [ruby(200), ruby(700)]
+    description: >-
+      Diff backgrounds. The line roles mark a whole changed line; the text roles
+      mark the changed span within it.
+    added-line:
+      refs: [emerald(100), emerald(950)]
+      description: An added line.
+    added-text:
+      refs: [emerald(200), emerald(700)]
+      description: The added span within an added line.
+    removed-line:
+      refs: [ruby(100), ruby(950)]
+      description: A removed line.
+    removed-text:
+      refs: [ruby(200), ruby(700)]
+      description: The removed span within a removed line.

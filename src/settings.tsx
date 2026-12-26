@@ -29,7 +29,7 @@ export function SettingsGroup({
 // Inline rows size their fields so every field in a card shares one left
 // edge; these descendant selectors outrank a width className on the field.
 const inlineFieldWidths =
-  "[&_input:not([type=checkbox],[type=radio],[type=number])]:w-60 [&_input[type=number]]:w-24 [&_select]:w-60";
+  "[&_input:not([type=checkbox],[type=radio],[type=number],[data-number-input]_*)]:w-60 [&_input[type=number]]:w-24 [&_[data-number-input]]:w-24 [&_select]:w-60";
 
 type ControlProps = { id?: string; "aria-describedby"?: string };
 

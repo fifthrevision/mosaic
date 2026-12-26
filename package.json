@@ -39,6 +39,7 @@
     "./nav-empty-state": "./src/nav-empty-state.tsx",
     "./nav-group-label": "./src/nav-group-label.tsx",
     "./nav-item": "./src/nav-item.tsx",
+    "./number-input": "./src/number-input.tsx",
     "./popover": "./src/popover.tsx",
     "./progress": "./src/progress.tsx",
     "./radio": "./src/radio.tsx",

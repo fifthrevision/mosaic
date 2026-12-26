@@ -7,6 +7,7 @@ import { Dialog } from "./dialog";
 import { IconButton } from "./icon-button";
 import { Input } from "./input";
 import { Label } from "./label";
+import { NumberInput } from "./number-input";
 import { SegmentedControl } from "./segmented-control";
 import { Select } from "./select";
 import { SettingsRow, SettingsGroup } from "./settings";
@@ -277,6 +278,11 @@ function RemoteHosts() {
   );
 }
 
+function MarkdownFontSize() {
+  const [size, setSize] = useState<number | null>(15);
+  return <NumberInput id="settings-md-size" value={size} onChange={setSize} />;
+}
+
 export const InContext = () => (
   <div className="flex w-200 flex-col gap-8 px-4">
     <Example label="profile page (editable and read-only rows)">
@@ -316,7 +322,7 @@ export const InContext = () => (
             <Switch id="settings-md-preview" defaultChecked />
           </SettingsRow>
           <SettingsRow label="Font size" htmlFor="settings-md-size">
-            <Input id="settings-md-size" type="number" defaultValue={15} />
+            <MarkdownFontSize />
           </SettingsRow>
         </SettingsGroup>
       </div>

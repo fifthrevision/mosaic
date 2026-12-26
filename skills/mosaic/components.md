@@ -181,6 +181,7 @@ Pair each with a `Label` (`htmlFor`), stacked with `gap`.
 | Component          | Path                | Key props / notes                                                                 |
 | ------------------ | ------------------- | --------------------------------------------------------------------------------- |
 | `Input`            | `input`             | Native `<input>` props, plus `icon` for a leading icon. Full width                |
+| `NumberInput`      | `number-input`      | `value: number \| null`, `onChange(value)`, `min`, `max`, `step`. See below       |
 | `Textarea`         | `textarea`          | Native `<textarea>` props. Not resizable; set `rows`                              |
 | `Select`           | `select`            | Native `<select>` with `<option>` children                                        |
 | `Combobox`         | `combobox`          | `options` `{ value, label, description?, disabled? }[]`, `value`, `onValueChange`, `loading`, `id` (for `Label htmlFor`) |
@@ -210,6 +211,10 @@ Gotchas:
   `onChange`, and post to a form only through `name` (a hidden input is
   added while checked). `SegmentedControl`'s `onChange` gets the value, not
   an event.
+- `NumberInput` calls `onChange` with each number in range as it is typed
+  or stepped to, so it can save on change. On leaving the field, a number
+  out of range becomes the nearest limit and an empty field reports `null`;
+  restore a default there if the setting has one.
 - `TagsInput` holds free-text values as Chips. It commits on Enter, Tab,
   blur, paste, and any character in `separators` (default `[","]`, so a
   tag can contain spaces). Duplicates are dropped. `validate(tag)` returns

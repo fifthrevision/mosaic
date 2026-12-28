@@ -664,7 +664,8 @@ import {
 
 - **`Time`** (`time`): `value` (`Date`, ISO string, or `null`), `format`
   `relative` (default) / `local` / `utc`, `fallback` (default "—", also
-  shown for an invalid date). Use it
+  shown for an invalid date). A relative time more than `relativeWithinDays`
+  away (default 364, 52 weeks) shows as a date, "Apr 30, 2026". Use it
   instead of formatting dates yourself; it's hydration-safe (relative time
   renders empty on the server). Relative text keeps itself current: it
   updates when its wording would change and when the page becomes visible

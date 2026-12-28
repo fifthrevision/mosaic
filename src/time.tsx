@@ -19,6 +19,14 @@ const UNITS: Array<[Intl.RelativeTimeFormatUnit, number]> = [
   ["second", 1],
 ];
 
+const MILLISECONDS_PER_DAY = 24 * 60 * 60 * 1000;
+
+const dateFormat = new Intl.DateTimeFormat("en", {
+  year: "numeric",
+  month: "short",
+  day: "numeric",
+});
+
 function formatRelative(date: Date): string {
   const rtf = new Intl.RelativeTimeFormat("en", {
     numeric: "auto",
@@ -83,10 +91,13 @@ export type TimeFormat = "relative" | "local" | "utc";
 export function Time({
   value,
   format = "relative",
+  relativeWithinDays = 52 * 7,
   fallback = "—",
 }: {
   value: Date | string | null | undefined;
   format?: TimeFormat;
+  /** How far from now a relative time stays relative. Beyond it, the date is shown. */
+  relativeWithinDays?: number;
   fallback?: React.ReactNode;
 }) {
   const date =
@@ -113,7 +124,12 @@ export function Time({
 
     let timeout: ReturnType<typeof setTimeout>;
     const refresh = () => {
-      setText(formatRelative(parsed));
+      const daysAway = Math.abs(Date.now() - time) / MILLISECONDS_PER_DAY;
+      setText(
+        daysAway < relativeWithinDays
+          ? formatRelative(parsed)
+          : dateFormat.format(parsed),
+      );
       clearTimeout(timeout);
       timeout = setTimeout(
         refresh,
@@ -130,7 +146,7 @@ export function Time({
       clearTimeout(timeout);
       document.removeEventListener("visibilitychange", refreshWhenVisible);
     };
-  }, [time, format]);
+  }, [time, format, relativeWithinDays]);
 
   if (!validDate) return <>{fallback}</>;
 

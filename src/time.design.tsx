@@ -7,7 +7,7 @@ export const meta = {
   title: "Time",
   group: "Text",
   description:
-    "A date or time shown as relative (5 minutes ago), local or UTC. Use it for every timestamp, so they read the same way and stay current.",
+    "A date or time shown as relative (5 minutes ago, or the date past 52 weeks), local or UTC. Use it for every timestamp, so they read the same way and stay current.",
 };
 
 function SinceMount({ offset }: { offset: number }) {
@@ -81,8 +81,17 @@ export const EdgeCases = () => (
     <Example label="date-only ISO string (parsed as UTC midnight)">
       <Time value="2026-01-15" format="local" />
     </Example>
-    <Example label="relative, far past">
+    <Example label="relative, 51 weeks ago (still relative)">
+      <Time value={ago(51 * 7 * DAY)} />
+    </Example>
+    <Example label="relative, over 52 weeks ago (shows the date)">
       <Time value={ago(800 * DAY)} />
+    </Example>
+    <Example label="8 days ago with relativeWithinDays={7}">
+      <Time value={ago(8 * DAY)} relativeWithinDays={7} />
+    </Example>
+    <Example label="relativeWithinDays={Infinity} (never a date)">
+      <Time value={ago(800 * DAY)} relativeWithinDays={Infinity} />
     </Example>
   </div>
 );

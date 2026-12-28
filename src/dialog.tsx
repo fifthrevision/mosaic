@@ -17,15 +17,20 @@ const sizeClass = {
 
 export type DialogSize = keyof typeof sizeClass;
 
-interface DialogProps {
+// A dialog that is not dismissible has no close button and ignores Escape and
+// clicks outside it, so its own buttons are the only way on.
+type DialogDismissal =
+  | { dismissible?: true; onOpenChange: (open: boolean) => void }
+  | { dismissible: false; onOpenChange?: never };
+
+type DialogProps = DialogDismissal & {
   open: boolean;
-  onOpenChange: (open: boolean) => void;
   onClosed?: () => void;
   initialFocus?: BaseDialog.Popup.Props["initialFocus"];
   children: React.ReactNode;
   className?: string;
   size?: DialogSize;
-}
+};
 
 function DialogHeader({
   className,
@@ -107,6 +112,7 @@ const DialogImpl = ({
   children,
   className,
   size = "medium",
+  dismissible = true,
 }: DialogProps) => {
   return (
     <BaseDialog.Root
@@ -128,16 +134,18 @@ const DialogImpl = ({
             className,
           )}
         >
-          <BaseDialog.Close
-            render={
-              <IconButton
-                icon={X}
-                variant="subtle"
-                aria-label="Close"
-                className="absolute top-4 right-4"
-              />
-            }
-          />
+          {dismissible && (
+            <BaseDialog.Close
+              render={
+                <IconButton
+                  icon={X}
+                  variant="subtle"
+                  aria-label="Close"
+                  className="absolute top-4 right-4"
+                />
+              }
+            />
+          )}
           {children}
         </BaseDialog.Popup>
       </BaseDialog.Portal>

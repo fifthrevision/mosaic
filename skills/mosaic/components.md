@@ -288,6 +288,9 @@ animation, the place to reset form state. Build it from its parts:
   buttons to the left.
 - A field label never leads the body. Show the `Dialog.Description`, or
   start the body with a paragraph, so a form's first label has text above it.
+- `dismissible={false}` is for when nothing can go on until a choice is made:
+  there is no close button, Escape and overlay clicks do nothing, and
+  `onOpenChange` is not passed. Give it an action for every way out.
 - The close button, overlay click, and Escape all dismiss, so no Cancel
   button is needed. `DialogClose` makes another button close it: pass the
   button as `render`, with its label inside the element

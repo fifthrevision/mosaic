@@ -260,6 +260,29 @@ function RunWithInputsDialog() {
   );
 }
 
+function FolderRemovedDialog() {
+  const [open, setOpen] = useState(false);
+  return (
+    <>
+      <Button onClick={() => setOpen(true)}>Remove folder</Button>
+      <Dialog size="small" open={open} dismissible={false}>
+        <Dialog.Header>
+          <Dialog.Title>This folder was removed</Dialog.Title>
+          <Dialog.Description>
+            Open another folder to keep working in this window.
+          </Dialog.Description>
+        </Dialog.Header>
+        <Dialog.Actions>
+          <Button variant="primary" onClick={() => setOpen(false)}>
+            Open folder
+          </Button>
+          <Button onClick={() => setOpen(false)}>Close window</Button>
+        </Dialog.Actions>
+      </Dialog>
+    </>
+  );
+}
+
 export const InContext = () => (
   <div className="flex flex-col gap-6">
     <Example label="run with inputs (medium, DialogClose on the action)">
@@ -270,6 +293,11 @@ export const InContext = () => (
     <Example label="settings form (large, destructive secondary action)">
       <div>
         <AgentSettingsDialog />
+      </div>
+    </Example>
+    <Example label="a choice that must be made (small, not dismissible)">
+      <div>
+        <FolderRemovedDialog />
       </div>
     </Example>
   </div>

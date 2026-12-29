@@ -13,6 +13,7 @@ function isWithin(value: number, min: number, max: number) {
 export function NumberInput({
   value,
   onChange,
+  onCommit,
   min = -Infinity,
   max = Infinity,
   step = 1,
@@ -27,7 +28,14 @@ export function NumberInput({
    * the field reports the nearest limit for a number out of range, and null
    * for an empty field.
    */
-  onChange: (value: number | null) => void;
+  onChange?: (value: number | null) => void;
+  /**
+   * Called with a new number once it is settled: on leaving the field, on
+   * Enter, or on letting go of a stepper. Use it in place of onChange where
+   * the numbers on the way, such as the 1 of 180, must not take effect. Out
+   * of range and empty are reported as onChange does.
+   */
+  onCommit?: (value: number | null) => void;
   min?: number;
   max?: number;
   step?: number;
@@ -43,10 +51,13 @@ export function NumberInput({
   // value saved asynchronously comes back while more is typed.
   const [draft, setDraft] = useState<number | null | undefined>(undefined);
 
+  const inRange = (next: number | null) =>
+    next === null ? null : Math.min(Math.max(next, min), max);
+
   const settle = () => {
     if (draft === undefined) return;
-    const settled = draft === null ? null : Math.min(Math.max(draft, min), max);
-    if (settled !== value) onChange(settled);
+    const settled = inRange(draft);
+    if (settled !== value) onChange?.(settled);
     setDraft(undefined);
   };
 
@@ -57,7 +68,11 @@ export function NumberInput({
       onValueChange={(next) => {
         setDraft(next);
         if (next !== null && next !== value && isWithin(next, min, max))
-          onChange(next);
+          onChange?.(next);
+      }}
+      onValueCommitted={(next) => {
+        const settled = inRange(next);
+        if (settled !== value) onCommit?.(settled);
       }}
       // Clamping while typing would report the minimum for the 1 of 18.
       allowOutOfRange

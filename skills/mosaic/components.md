@@ -214,7 +214,10 @@ Gotchas:
 - `NumberInput` calls `onChange` with each number in range as it is typed
   or stepped to, so it can save on change. On leaving the field, a number
   out of range becomes the nearest limit and an empty field reports `null`;
-  restore a default there if the setting has one.
+  restore a default there if the setting has one. Where the numbers typed on
+  the way must not take effect, such as the 1 of 180 for a delay, use
+  `onCommit`: it reports the number once the field is left, on Enter, or when
+  a stepper is let go.
 - `TagsInput` holds free-text values as Chips. It commits on Enter, Tab,
   blur, paste, and any character in `separators` (default `[","]`, so a
   tag can contain spaces). Duplicates are dropped. `validate(tag)` returns

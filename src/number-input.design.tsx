@@ -49,6 +49,22 @@ export const Controlled = () => {
   );
 };
 
+export const Committed = () => {
+  const [seconds, setSeconds] = useState<number | null>(180);
+  return (
+    <div className="flex w-32 flex-col gap-2">
+      <NumberInput
+        aria-label="Wait"
+        value={seconds}
+        onCommit={setSeconds}
+        min={0}
+        step={30}
+      />
+      <ColumnLabel>once left · value: {seconds ?? "null"}</ColumnLabel>
+    </div>
+  );
+};
+
 export const EdgeCases = () => {
   const [ratio, setRatio] = useState<number | null>(1.7);
   const [budget, setBudget] = useState<number | null>(1250000);

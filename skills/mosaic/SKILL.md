@@ -256,6 +256,12 @@ Build settings pages from `SettingsGroup` and `SettingsRow`
 - The page is a page title over groups, `gap-8` apart. Each group
   draws its own `GroupHeader`, with the description under the title and
   an optional `action` at the right, so the page needs no `h2` level.
+- Give a group a title only when it says something the page title and the
+  rows don't. A setting alone in its group, or a group the page title
+  already names, goes without one.
+- A list the user adds to starts with a `SettingsRow` holding its name,
+  description and an "Add…" button. Its entries, or a line saying there are
+  none yet, follow in the same card.
 - Labels on the left, controls on the right, as on macOS and iOS. The
   row fixes field widths and the group caps its width at 720px; don't
   override either to fill a wider page.

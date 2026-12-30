@@ -536,7 +536,7 @@ isn't clickable and doesn't hold user data or state. State is a `Status`.
 | `TextStack`         | `text-stack`         | Heading plus description (see [SKILL.md](SKILL.md#spacing))                          |
 | `Card`              | `card`               | Bordered container for a list, table, or panel in a page's text column; `render` a link or button to make it clickable |
 | `GroupHeader`       | `group-header`       | Names the list or card below it: `title`, optional `description` and `action`; collapsible with `open` / `onOpenChange` |
-| `SettingsGroup`     | `settings`           | A group of settings: `title`, optional `description` and `action`, rows in a `Card`. See below |
+| `SettingsGroup`     | `settings`           | A group of settings: rows in a `Card`, with optional `title` (and with it `description` and `action`) and `footer`. See below |
 | `SettingsRow`       | `settings`           | One setting: `label`, `description`, `htmlFor`, `layout` `inline` / `stacked`, control or value as children |
 | `Breadcrumb`        | `breadcrumb`         | The parents of a page, as links, over its title: `Breadcrumb` wraps `BreadcrumbItem`s, each with `href` or `render` your router link. The page's own name is the title below, not an item |
 | `NavEmptyState`     | `nav-empty-state`    | The line under a `NavGroupLabel` whose group has no items yet; `size` `md` / `sm` matches the `NavItem` rows it stands in for |
@@ -588,10 +588,14 @@ isn't clickable and doesn't hold user data or state. State is a `Status`.
   side. They don't decide when a value is saved: a control can save on
   change, a row can hold a Save button, or groups can sit in a `<form>`.
   - The group's `title`, `description` and `action` go to a `GroupHeader`
-    above the card.
-  - `action` sits at the right of the header. Use it for the one action
-    on the group's list, such as a `sm` `Button` with a `Plus` icon that
-    opens a `Dialog` to add a row. The card then holds only the rows.
+    above the card. Without a `title` there is no header, so the other two
+    need one.
+  - `action` sits at the right of the header, for one action on the whole
+    group. To add to a list, put the button in the list's first row
+    instead: a `SettingsRow` with the list's name and an "Add…" `Button`
+    with a `Plus` icon, which opens a `Dialog`.
+  - `footer` is a line of text under the card, about the group as a whole.
+    What concerns one setting is that row's `description`.
   - The group caps itself at 720px, so the gap between a label and
     its control never opens up. Don't widen it; put groups in a column
     of their own and let them be narrower than the page if they have to.

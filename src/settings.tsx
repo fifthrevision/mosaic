@@ -4,24 +4,37 @@ import { cn } from "./cn";
 import { GroupHeader } from "./group-header";
 import { Label } from "./label";
 
+type SettingsGroupHeader =
+  | {
+      title: string;
+      description?: React.ReactNode;
+      /** Sits at the right of the header, e.g. a `sm` Button. */
+      action?: React.ReactNode;
+    }
+  | { title?: undefined; description?: undefined; action?: undefined };
+
 export function SettingsGroup({
   title,
   description,
   action,
+  footer,
   children,
   className,
-}: {
-  title: string;
-  description?: React.ReactNode;
-  /** Sits at the right of the header, e.g. a `sm` Button that adds a row. */
-  action?: React.ReactNode;
+}: SettingsGroupHeader & {
+  /** A line of text under the card, about the group as a whole. */
+  footer?: React.ReactNode;
   children: React.ReactNode;
   className?: string;
 }) {
   return (
     <section className={cn("flex max-w-180 flex-col gap-1", className)}>
-      <GroupHeader title={title} description={description} action={action} />
+      {title !== undefined && (
+        <GroupHeader title={title} description={description} action={action} />
+      )}
       <Card className="divide-y divide-separator-secondary">{children}</Card>
+      {footer !== undefined && (
+        <p className="pt-1 type-description">{footer}</p>
+      )}
     </section>
   );
 }

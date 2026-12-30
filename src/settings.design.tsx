@@ -109,8 +109,28 @@ export const Variants = () => (
         </SettingsRow>
       </SettingsGroup>
     </Example>
+    <Example label="no title (one setting, or a group the page title names)">
+      <SettingsGroup>
+        <SettingsRow
+          label="Launch automatically on login"
+          htmlFor="settings-launch"
+        >
+          <Switch id="settings-launch" />
+        </SettingsRow>
+      </SettingsGroup>
+    </Example>
+    <Example label="footer">
+      <SettingsGroup footer="AI services are used to write reviews and commit messages.">
+        <SettingsRow label="Provider" htmlFor="settings-provider">
+          <Select id="settings-provider" defaultValue="anthropic">
+            <option value="anthropic">Anthropic</option>
+            <option value="openai">OpenAI</option>
+          </Select>
+        </SettingsRow>
+      </SettingsGroup>
+    </Example>
     <Example label='layout="stacked" (long-form field)'>
-      <SettingsGroup title="Instructions">
+      <SettingsGroup>
         <SettingsRow
           label="System prompt"
           description="Sent before every run."
@@ -231,15 +251,15 @@ function RemoteHosts() {
   return (
     <div className="flex flex-col gap-6">
       <h1 className="text-heading-lg text-label">Remote Hosts</h1>
-      <SettingsGroup
-        title="Known Hosts"
-        description="Other machines whose codebases this one can open."
-        action={
-          <Button icon={Plus} size="sm" onClick={() => setAdding(true)}>
-            Add host
+      <SettingsGroup>
+        <SettingsRow
+          label="Known hosts"
+          description="Other machines whose codebases this one can open."
+        >
+          <Button icon={Plus} onClick={() => setAdding(true)}>
+            Add…
           </Button>
-        }
-      >
+        </SettingsRow>
         {hosts.length === 0 ? (
           <p className="px-4 py-3 text-body-md text-label-secondary">
             No remote hosts yet.
@@ -288,7 +308,7 @@ export const InContext = () => (
     <Example label="profile page (editable and read-only rows)">
       <div className="flex flex-col gap-6">
         <h1 className="text-heading-lg text-label">Profile</h1>
-        <SettingsGroup title="Account">
+        <SettingsGroup>
           <SettingsRow
             label="Profile photo"
             description="PNG, JPEG, or WebP, up to 10MB."
@@ -305,13 +325,13 @@ export const InContext = () => (
         </SettingsGroup>
       </div>
     </Example>
-    <Example label="a list with an action on the heading (add in a dialog; remove them all for the empty state)">
+    <Example label="a list under its own row (add in a dialog; remove them all for the empty state)">
       <RemoteHosts />
     </Example>
     <Example label="several sections on a page">
       <div className="flex flex-col gap-8">
         <h1 className="text-heading-lg text-label">Appearance</h1>
-        <SettingsGroup title="Theme">
+        <SettingsGroup>
           <AppearanceRow />
         </SettingsGroup>
         <SettingsGroup
